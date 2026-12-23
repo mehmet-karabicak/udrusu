@@ -1,0 +1,9 @@
+.private/
+node_modules/
+.next/
+.env*
+*.sqlite*
+*.db
+*.log
+.railway/
+*.pem

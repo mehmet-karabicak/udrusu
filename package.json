@@ -1,0 +1,19 @@
+{
+  "name": "udrusu",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1 -p 3417",
+    "build": "next build --webpack",
+    "start": "node local.mjs",
+    "local": "node local.mjs",
+    "test": "node --test test.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "next": "16.5.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  }
+}
