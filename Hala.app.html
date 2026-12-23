@@ -358,7 +358,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
 <script>
 const acct=(()=>{
 const $=id=>document.getElementById(id),modal=$('account'),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-let user=null,data={},pending=false,writing=false,failed=false,timer,ready=false
+let mail=false,user=null,data={},pending=false,writing=false,failed=false,timer,ready=false
 const defaults={english:18,arabic:32,question:23,answer:20,vowels:'full',goal:15,language:'',motivation:'Understand the Qur’an'}
 let pref={...defaults}
 const store={getItem:k=>data[k]||null,setItem(k,v){data[k]=v;changed()},get halaMeaning(){return data.halaMeaning},set halaMeaning(v){this.setItem('halaMeaning',v)}}
@@ -395,26 +395,59 @@ $('accountForm').onsubmit=async e=>{e.preventDefault();let b=e.submitter;if(b)b.
 try{await callback?.(Object.fromEntries(new FormData(e.target)))}catch(err){$('accError').textContent=err.message;$('accError').scrollIntoView({block:'nearest'})}finally{if(b)b.disabled=false}}
 }
 function dismiss(){modal.close()}
+modal.addEventListener('close',()=>{if(!modal.open)modal.replaceChildren()})
+const emailField=()=>field('email','Email address','email','autocomplete=username maxlength=254')
+const pinField=()=>field('emailCode','8-digit code','text','inputmode=numeric autocomplete=one-time-code pattern="[0-9]{8}" maxlength=8')
+function signedIn(a){
+ sessionStorage.removeItem('guestStudy')
+ if(a.recovery)sessionStorage.setItem('recovery:'+a.user.id,a.recovery)
+ reload()
+}
+function confirmEmail(email,registration){
+ box('Check your email','<p>Enter the code sent to <strong>'+esc(email)+'</strong>. It expires in 15 minutes.</p>'+pinField()+'<p>Check your spam folder if it hasn’t arrived.</p>'+btn('Send another code','resendCode()','switch')+btn('Back',registration?'auth()':'profile()'),'Verify email',async f=>{
+  if(registration)return signedIn(await call('register',{...registration,...f,progress:data}))
+  await call('verifyExisting',{code:f.emailCode});user.verified=true;profile()
+ })
+ $('accountForm').dataset.recipient=email
+}
+async function resendCode(){
+ const form=$('accountForm')
+ try{
+  await call('requestVerification',{email:form.dataset.recipient})
+  if(form===$('accountForm'))$('accError').textContent='A new code was sent. Use the most recent email.'
+ }catch(e){if(form===$('accountForm'))$('accError').textContent=e.message}
+}
+async function verifyAccount(){
+ try{await call('requestVerification');confirmEmail(user.email)}
+ catch(e){$('accError').textContent=e.message}
+}
+function passwordHelp(){
+ box('Reset your password','<p>Enter the email address you used to sign up. We’ll send a code if the account exists.</p>'+emailField()+btn('Use a saved recovery code', "auth('legacy')",'switch')+btn('Back to sign in',"auth('login')"),'Send reset code',async ({email})=>{
+  await call('requestReset',{email})
+  box('Choose a new password','<p>If <strong>'+esc(email)+'</strong> has an account, a code will arrive shortly. It expires in 15 minutes.</p>'+pinField()+field('password','New password · at least 12 characters','password','minlength=12 maxlength=256 autocomplete=new-password')+btn('Request another code',"auth('reset')",'switch'),'Reset password',async f=>signedIn(await call('reset',{email,...f})))
+ })
+}
 function auth(action='register'){
+if(action==='reset'&&mail)return passwordHelp()
+if(action==='legacy')action='reset'
 const join=action==='register',reset=action==='reset'
 box(join?'Create your account':reset?'Recover your account':'Welcome back',
-'<p>'+(join?'Your progress and study preferences stay on this computer. Choose a unique password for udrusu.':reset?'Use the recovery code you saved when you signed up.':'Sign in to continue studying on this computer.')+'</p>'+
+'<p>'+(join?'Your progress and study preferences stay on this computer. Choose a unique password for udrusu.'+(mail?' We’ll send you a verification code.':'')+'':reset?'Use the recovery code you saved when you signed up.':'Sign in to continue studying on this computer.')+'</p>'+
 (join?field('name','What should we call you?','text','maxlength=48 autocomplete=given-name'):'')+
 field('email','Email address','email','autocomplete=username maxlength=254')+
 (reset?field('code','Recovery code'):'')+field('password',action==='login'?'Password':'Password · at least 12 characters','password','minlength=12 maxlength=256 autocomplete='+(action==='login'?'current-password':'new-password'))+
 '<div class=row>'+btn(join?'Already registered? Sign in':'Create account',join?"auth('login')":"auth()",'switch')+(action==='login'?btn('Forgot password?', "auth('reset')",'switch'):reset?btn('Sign in',"auth('login')"):'')+'</div>',
-join?'Create free account':reset?'Reset password':'Sign in',async f=>{
+join?(mail?'Send verification code':'Create free account'):reset?'Reset password':'Sign in',async f=>{
 const a=await call(action,{...f,progress:join?data:undefined})
-sessionStorage.removeItem('guestStudy')
-if(a.recovery)sessionStorage.setItem('recovery:'+a.user.id,a.recovery)
-reload()})
+if(a.pending)return confirmEmail(f.email,f)
+signedIn(a)})
 }
 function codeView(code){modal.oncancel=e=>e.preventDefault();
 box('Keep this recovery code','<p>Save this private code in a password manager. You’ll need it if you forget your password. It won’t be shown again after you continue.</p><code>'+esc(code)+'</code><p>Local accounts don’t send email. Already used udrusu? After setup, select your name and choose Import progress.</p>', 'I’ve saved it · Continue',()=>{modal.oncancel=null;sessionStorage.removeItem('recovery:'+user.id);dismiss();if(!user.settings.goal)onboard();else profile()});modal.querySelector(".top button").hidden=true
 }
 function profile(){
 if(!user)return auth('login')
-box(esc(user.name),(user.courseAdmin?'<p>Course administrator</p>':'')+btn(user.settings.goal?'Edit study plan':'Finish setup','revisit()','go')+'<p>'+esc(user.email)+'</p><div class=prev><strong>'+esc(user.plan)+' membership</strong><p>All current lessons and reading settings are included.</p>'+btn('About Premium','premium()')+'</div><div class=row>'+btn('Reading & goals','settings()')+btn('Password','security()')+'</div><div class=row>'+btn('Import progress','transfer()')+btn('Export progress','backup()')+'</div><div class=row>'+btn('Delete account','security(true)','danger')+btn('Sign out','logout()','go')+'</div><p>Saved in the local udrusu database on this computer.</p>')
+box(esc(user.name),(user.courseAdmin?'<p>Course administrator</p>':'')+btn(user.settings.goal?'Edit study plan':'Finish setup','revisit()','go')+'<p>'+esc(user.email)+'</p>'+(mail?(user.verified?'<p>✓ Email verified</p>':btn('Verify my email','verifyAccount()','switch')):'')+'<div class=prev><strong>'+esc(user.plan)+' membership</strong><p>All current lessons and reading settings are included.</p>'+btn('About Premium','premium()')+'</div><div class=row>'+btn('Reading & goals','settings()')+btn('Password','security()')+'</div><div class=row>'+btn('Import progress','transfer()')+btn('Export progress','backup()')+'</div><div class=row>'+btn('Delete account','security(true)','danger')+btn('Sign out','logout()','go')+'</div><p>Saved in the local udrusu database on this computer.</p>')
 }
 function premium(){box('udrusu Premium','<p>Premium is planned. There’s no paid subscription or checkout yet. Your reading settings and all current course features remain available for free.</p>'+btn('Back to account','profile()'))}
 async function logout(){await flush();try{await call('logout');reload()}catch(e){$('accError').textContent=e.message}}
@@ -567,7 +600,7 @@ function remember(i,queue,score,attempts){if(user&&!window.grammar?.previewing)s
 function resume(){return JSON.parse(data.halaResume||'{}')}
 async function boot(){
 try{
-user=(await call('load')).user
+const account=await call('load');mail=account.mail;user=account.user
 data=user?user.progress:JSON.parse(sessionStorage.getItem('guestStudy')||'{}')
 pref={...defaults,...user?.settings};apply(document.documentElement,pref)
 for(let script of document.querySelectorAll('script[type="text/hala"]')){const node=document.createElement('script');node.textContent=script.textContent;document.body.append(node)}
@@ -578,7 +611,7 @@ if(user){let k='recovery:'+user.id,code=sessionStorage.getItem(k);if(code){codeV
 }catch(e){document.documentElement.style.visibility='visible';$('syncNote').textContent='Could not load udrusu. Check that the local server is running, then refresh.'}
 }
 window.addEventListener('DOMContentLoaded',boot)
-return {get admin(){return user?.courseAdmin===true},get plan(){return pref},display:text=>strip(text,pref.vowels),revisit:()=>{draft=null;onboard()},focusWord,article,previous,onboard,store,auth,logout,profile,security,premium,settings,dismiss,trial,backup,transfer,resetSizes,decorate,remember,resume,get active(){return !!user}}
+return {get admin(){return user?.courseAdmin===true},get plan(){return pref},display:text=>strip(text,pref.vowels),revisit:()=>{draft=null;onboard()},focusWord,article,previous,onboard,store,resendCode,verifyAccount,auth,logout,profile,security,premium,settings,dismiss,trial,backup,transfer,resetSizes,decorate,remember,resume,get active(){return !!user}}
 })()
 </script>
 <style>

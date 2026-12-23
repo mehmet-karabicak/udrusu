@@ -13,6 +13,53 @@ async function hash(p,s){
  try{return await derive(p,s)}finally{hashing--}
 }
 export const hosted=Boolean(process.env.RAILWAY_PROJECT_ID||process.env.UDRUSU_HOSTED)
+import {deliver} from './mail.mjs'
+import {randomInt} from 'node:crypto'
+const mailEnabled=()=>Boolean(process.env.RESEND_API_KEY&&(hosted||process.env.NODE_ENV==='test'))
+const mailSchema=`
+ CREATE TABLE IF NOT EXISTS email_codes(
+  purpose TEXT NOT NULL, address TEXT NOT NULL, secret TEXT NOT NULL,
+  expires BIGINT NOT NULL, tries INTEGER NOT NULL, PRIMARY KEY(purpose,address));
+ CREATE TABLE IF NOT EXISTS verified_emails(
+  uid TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE);
+ CREATE INDEX IF NOT EXISTS email_expiry ON email_codes(expires);`
+const verified=async u=>!!(await sql('SELECT uid FROM verified_emails WHERE uid=?').get(u.id))
+async function markVerified(u){
+ return (await sql('INSERT INTO verified_emails(uid) VALUES(?) ON CONFLICT(uid) DO NOTHING').run(u.id)).changes
+}
+async function notify(kind,email,code){
+ try{await deliver(kind,email,code)}catch{console.error('Unable to deliver',kind)}
+}
+async function issue(email,purpose,ip){
+ const now=Date.now(),address=digest(email)
+ if(!/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email)||email.length>254)fail('Enter a valid email address.')
+ await sql('DELETE FROM attempts WHERE expires<?').run(now)
+ await sql('DELETE FROM email_codes WHERE expires<?').run(now)
+ for(const [key,limit] of [['mail-ip:'+ip,25],['mail-to:'+address,5]]){
+  const row=await sql('INSERT INTO attempts VALUES(?,1,?) ON CONFLICT(bucket) DO UPDATE SET n=n+1 RETURNING n').get(digest(key),now+900000)
+  if(row.n>limit)fail('Too many requests. Try again in 15 minutes.',429)
+ }
+ const u=await sql('SELECT id FROM users WHERE email=?').get(email)
+ const code=String(randomInt(100000000)).padStart(8,'0')
+ const secret=digest(purpose+address+code)
+ const result=await sql('INSERT INTO email_codes VALUES(?,?,?,?,0) ON CONFLICT(purpose,address) DO UPDATE SET secret=excluded.secret,expires=excluded.expires,tries=0 WHERE email_codes.expires<=?').run(purpose,address,secret,now+900000,now+840000)
+ if(!result.changes)fail('Please wait a minute before requesting another code.',429)
+ if(purpose==='reset'){
+  if(u)void notify('reset',email,code)
+  return
+ }
+ try{await deliver('verify',email,code)}catch{
+  await sql('DELETE FROM email_codes WHERE secret=?').run(secret)
+  fail('We couldn’t send your code. Please try again shortly.',503)
+ }
+}
+async function consume(email,purpose,code){
+ const address=digest(email)
+ const row=await sql('UPDATE email_codes SET tries=tries+1 WHERE purpose=? AND address=? AND expires>? AND tries<5 RETURNING secret').get(purpose,address,Date.now())
+ const secret=digest(purpose+address+String(code||'').trim())
+ if(!row||row.secret!==secret||!(await sql('DELETE FROM email_codes WHERE secret=? AND address=? AND purpose=?').run(secret,address,purpose)).changes)fail('Invalid or expired code. Request a new code if needed.')
+}
+
 let db,pool,ready
 async function connect(){
  if(!hosted){init();return}
@@ -27,7 +74,8 @@ async function connect(){
  CREATE TABLE IF NOT EXISTS attempts(bucket TEXT PRIMARY KEY,n INTEGER,expires BIGINT);
  CREATE INDEX IF NOT EXISTS sessions_expiry ON sessions(expires);
  CREATE INDEX IF NOT EXISTS sessions_user ON sessions(uid);
- CREATE INDEX IF NOT EXISTS attempts_expiry ON attempts(expires);`)
+ CREATE INDEX IF NOT EXISTS attempts_expiry ON attempts(expires);
+ ${mailSchema}`)
 }
 export async function health(){
  await (ready??=connect())
@@ -43,12 +91,13 @@ function init(){
  CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY,email TEXT UNIQUE NOT NULL,name TEXT NOT NULL,salt TEXT NOT NULL,password BLOB NOT NULL,recovery TEXT,plan TEXT NOT NULL DEFAULT 'Free' CHECK(plan IN ('Free','Premium')),settings TEXT NOT NULL DEFAULT '{}',progress TEXT NOT NULL DEFAULT '{}',revision INTEGER NOT NULL DEFAULT 0);
  CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY,uid TEXT REFERENCES users(id) ON DELETE CASCADE,expires INTEGER);
  CREATE TABLE IF NOT EXISTS course_admins(uid TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE);
- CREATE TABLE IF NOT EXISTS attempts(bucket TEXT PRIMARY KEY,n INTEGER,expires INTEGER);`)
+ CREATE TABLE IF NOT EXISTS attempts(bucket TEXT PRIMARY KEY,n INTEGER,expires INTEGER);
+ ${mailSchema}`)
 }
 function sql(statement){
  if(!hosted)return db.prepare(statement)
  let index=0
- const query=statement.replaceAll('?',()=>String.fromCharCode(36)+(++index)).replace('SET n=n+1','SET n=attempts.n+1')
+ const query=statement.replaceAll('?',()=>'$'+(++index)).replace('SET n=n+1','SET n=attempts.n+1')
  return {
   get:async(...args)=>(await pool.query(query,args)).rows[0],
   run:async(...args)=>({changes:(await pool.query(query,args)).rowCount})
@@ -112,8 +161,20 @@ export async function api(req){
  const token=digest((req.headers.get('cookie')||'').match(/(?:^|; *)hala_session=([^;]+)/)?.[1]||'')
  if(now>cleanup){cleanup=now+60000;(await sql('DELETE FROM sessions WHERE expires<?').run(now))}
  const me=(await sql('SELECT u.* FROM users u JOIN sessions s ON s.uid=u.id WHERE s.token=? AND s.expires>?').get(token,now))
- const publicData=async u=>({courseAdmin:!!(await sql("SELECT 1 FROM course_admins WHERE uid=?").get(u.id)),id:u.id,name:u.name,email:u.email,plan:u.plan,settings:JSON.parse(u.settings),progress:JSON.parse(u.progress),rev:u.revision})
- if(act==='load')return send({user:me?await publicData(me):null})
+ const publicData=async u=>({verified:await verified(u),courseAdmin:!!(await sql("SELECT 1 FROM course_admins WHERE uid=?").get(u.id)),id:u.id,name:u.name,email:u.email,plan:u.plan,settings:JSON.parse(u.settings),progress:JSON.parse(u.progress),rev:u.revision})
+ if(act==='load')return send({mail:mailEnabled(),user:me?await publicData(me):null})
+ if(['requestReset','requestVerification','verifyExisting'].includes(act)){
+  if(!mailEnabled())fail('Email is currently unavailable.',503)
+  if(act==='verifyExisting'){
+   if(!me||me.id!==body.id)fail('Please sign in again.',401)
+   await consume(me.email,'verify',body.code)
+   if(await markVerified(me))await notify('welcome',me.email)
+  }else{
+   if(me&&act==='requestReset')fail('Please sign out first.')
+   await issue(me?.email||emailOf(body.email),act==='requestReset'?'reset':'verify',req.headers.get('x-real-ip'))
+  }
+  return send({ok:true})
+ }
  if(act==='logout'){(await sql('DELETE FROM sessions WHERE token=?').run(token));cookie='-';return send({ok:true})}
  if(['register','login','reset','password','delete'].includes(act)){
  const email=me?.email||emailOf(body.email)
@@ -135,27 +196,46 @@ export async function api(req){
  let recovery
  if(act==='register'||act==='reset'||act==='password'){
  if(p.length<12)fail('Use at least 12 characters for your new password.')
+ if(act==='register'&&mailEnabled()){
+  if(!String(body.name||'').trim())fail('Enter a display name.')
+  if(!body.emailCode){
+   await issue(email,'verify',req.headers.get('x-real-ip'))
+   return send({pending:true})
+  }
+  await consume(email,'verify',body.emailCode)
+ }
  if(act==='register'&&u)fail('This email is already registered. Sign in instead.')
- if(act==='reset'&&(!u||digest(String(body.code||'').trim())!==u.recovery))fail('The recovery code or email is incorrect.')
+ if(act==='reset'&&body.emailCode&&mailEnabled()){
+  await consume(email,'reset',body.emailCode)
+  if(!u)fail('Invalid or expired code.')
+ }else if(act==='reset'&&(!u||digest(String(body.code||'').trim())!==u.recovery))fail('The recovery code or email is incorrect.')
  if(act==='password'&&!timingSafeEqual(await hash(String(body.current||''),u.salt),u.password))fail('Your current password is incorrect.')
  let salt=random(),pw=await hash(p,salt)
- recovery=random()
+ recovery=mailEnabled()?null:random()
  if(act==='register'){
  const name=String(body.name||'').trim().slice(0,48)
  if(!name)fail('Enter a display name.')
- await sql('INSERT INTO users(id,email,name,salt,password,recovery,progress) VALUES(?,?,?,?,?,?,?)').run(random(),email,name,salt,pw,digest(recovery),progress(body.progress||{}))
+ await sql('INSERT INTO users(id,email,name,salt,password,recovery,progress) VALUES(?,?,?,?,?,?,?)').run(random(),email,name,salt,pw,recovery?digest(recovery):null,progress(body.progress||{}))
  }else{
- if(!(await sql('UPDATE users SET salt=?,password=?,recovery=? WHERE id=? AND salt=?').run(salt,pw,digest(recovery),u.id,u.salt)).changes)fail('Please try again.')
+ if(act==='password'&&mailEnabled()&&!await verified(u))fail('Verify your email in My account before changing your password.')
+ if(!(await sql('UPDATE users SET salt=?,password=?,recovery=? WHERE id=? AND salt=?').run(salt,pw,recovery?digest(recovery):null,u.id,u.salt)).changes)fail('Please try again.')
  await sql('DELETE FROM sessions WHERE uid=?').run(u.id)
+ await sql('DELETE FROM email_codes WHERE address=?').run(digest(email))
  }
  u=(await sql('SELECT * FROM users WHERE email=?').get(email))
+ if(mailEnabled()){
+  if(act==='register'||(act==='reset'&&body.emailCode))await markVerified(u)
+  if(act==='register')await notify('welcome',email)
+  else await notify('changed',email)
+ }
  }else{
  const pw=await hash(p,u?.salt||random())
  if(!u||!timingSafeEqual(pw,u.password)||!(await sql('SELECT id FROM users WHERE id=? AND salt=?').get(u.id,u.salt)))fail('Incorrect email or password.',401)
- if(act==='delete'){(await sql('DELETE FROM users WHERE id=?').run(me.id));cookie='-';return send({ok:true})}
+ if(act==='delete'){await sql('DELETE FROM email_codes WHERE address=?').run(digest(email));(await sql('DELETE FROM users WHERE id=?').run(me.id));cookie='-';return send({ok:true})}
  }
  await sql('DELETE FROM attempts WHERE bucket=?').run(bucket)
- cookie=random();(await sql('INSERT INTO sessions VALUES(?,?,?)').run(digest(cookie),u.id,now+2592000000))
+ cookie=random()
+ if(!(await sql('INSERT INTO sessions(token,uid,expires) SELECT ?,id,? FROM users WHERE id=? AND salt=?').run(digest(cookie),now+2592000000,u.id,u.salt)).changes){cookie='-';fail('Please sign in again.',401)}
  return send({user:await publicData(u),recovery})
  }
  if(!me||me.id!==body.id)fail('Your session changed. Reload and sign in.',401)

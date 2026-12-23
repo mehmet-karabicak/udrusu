@@ -32,3 +32,49 @@ test('origin, registration, sync conflict, profile, logout and login',async()=>{
  assert.deepEqual(login.user.progress,data.progress)
  await call('delete',credentials)
 })
+
+test('email verification, welcome, reset, revocation and security notices',async t=>{
+ process.env.NODE_ENV='test'
+ process.env.RESEND_API_KEY='mock'
+ const mails=[]
+ t.mock.method(globalThis,'fetch',async(url,req)=>{
+  assert.equal(url,'https://api.resend.com/emails')
+  mails.push(JSON.parse(req.body))
+  return Response.json({id:'test'})
+ })
+ const origin='http://localhost:3417'
+ let cookie=''
+ const credentials={name:'Demo',email:'demo@example.org',password:crypto.randomUUID()}
+ async function call(action,data={},status=200,session=cookie){
+  const r=await api(new Request(origin+'/api',{method:'POST',headers:{host:'localhost:3417',origin,cookie:session,'content-type':'application/json'},body:JSON.stringify({action,...data})}))
+  const result=await r.json()
+  assert.equal(r.status,status,action+' '+result.error)
+  cookie=r.headers.get('set-cookie')?.split(';')[0]||cookie
+  return result
+ }
+ const pin=()=>mails.at(-1).text.match(/\b\d{8}\b/)[0]
+ assert.equal((await call('register',credentials)).pending,true)
+ assert.equal((await call('load')).user,null)
+ const emailCode=pin()
+ await call('register',{...credentials,emailCode:'incorrect'},400)
+ await call('requestVerification',{email:credentials.email},429)
+ const result=await call('register',{...credentials,emailCode})
+ assert.equal(result.user.verified,true)
+ assert.equal(result.recovery,null)
+ assert.match(mails[1].from,/hello@udrusu.com/)
+ const old=cookie
+ cookie=''
+ await call('register',{...credentials,emailCode},400)
+ await call('requestReset',{email:credentials.email})
+ const code=pin()
+ const reset={email:credentials.email,emailCode:code,password:crypto.randomUUID()}
+ await call('reset',reset)
+ assert.match(mails.at(-1).from,/security@udrusu.com/)
+ assert.equal((await call('load',{},200,old)).user,null)
+ await call('reset',reset,400,'')
+ await call('password',{current:reset.password,password:crypto.randomUUID()})
+ assert.equal(mails.length,5)
+ await call('requestReset',{email:'unknown@example.org'},200,'')
+ assert.equal(mails.length,5)
+ delete process.env.RESEND_API_KEY
+})

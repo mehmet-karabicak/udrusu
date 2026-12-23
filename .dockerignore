@@ -5,3 +5,5 @@
 !server.mjs
 !local.mjs
 !Dockerfile
+
+!mail.mjs
