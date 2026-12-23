@@ -1,15 +1,22 @@
+import {readFileSync} from 'node:fs'
 import {createServer} from 'node:http'
 import {page,api,health,hosted} from './server.mjs'
 import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('.',import.meta.url)))
 const port=Number(process.env.PORT||3417)
 if(hosted) await health()
+const icons=new Map([['/favicon.ico','image/x-icon'],['/favicon.svg','image/svg+xml'],['/apple-touch-icon.png','image/png']])
 const server=createServer(async(req,res)=>{
  try{
  res.setHeader('X-Content-Type-Options','nosniff')
  if(hosted)res.setHeader('Strict-Transport-Security','max-age=86400')
  const path=req.url.split('?')[0]
  let out
+ if(icons.has(path)&&['GET','HEAD'].includes(req.method)){
+  const icon=readFileSync('public'+path)
+  res.writeHead(200,{'Content-Type':icons.get(path),'Cache-Control':'public, max-age=86400'})
+  res.end(icon);return
+ }
  if(path==='/healthz'){
    await health()
    res.writeHead(200,{'Cache-Control':'no-store'});res.end('ok');return
