@@ -1043,7 +1043,6 @@ body .go,#front nav .go{border-radius:32px;padding-inline:26px}
 #topics .overview h2{margin:7px 0;font-size:30px}
 #topics .overview p{font-size:17px;line-height:1.6;max-width:720px;margin:0 0 10px}
 .overview [lang=ar]{width:fit-content}
-#front .banklink{margin-right:12px}
 #bank{box-sizing:border-box;width:min(680px,94vw);max-height:86dvh;border:none;border-radius:24px;background:#faf9f4;color:#193932;padding:24px;text-align:left}
 #bank::backdrop{background:#0c292672}
 #bank input,#bank select{min-height:46px;background:white;border:1px solid #ccd9d1;padding:10px;border-radius:12px;min-width:0;font:inherit;color:inherit}
@@ -9601,9 +9600,22 @@ body.exercising #chapter{min-height:0}
 #desk{padding-inline:clamp(28px,5vw,96px)}
 #desk nav{max-width:840px;margin:auto}
 #desk section{margin-top:clamp(24px,4vh,48px)}
-#front:not(.visitor) nav #dashLinks{gap:6px}
 }
-@media(max-width:1050px){
+#front:not(.visitor) nav #dashLinks{gap:8px}
+#front:not(.visitor) nav #dashLinks>:is(button,a){
+ width:100%;max-width:100%;min-width:0;height:44px;margin:0;padding:0 6px;
+ border:0;border-radius:6px;font:500 15px/44px 'Source Sans 3',sans-serif;
+ text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none
+}
+@media(min-width:1201px){
+#front:not(.visitor) nav #dashLinks{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));flex:0 1 924px;min-width:0}
+#front:not(.visitor) nav{flex-wrap:nowrap;gap:22px}
+#front:not(.visitor) nav #homeMark{flex:none}
+}
+@media(min-width:1201px) and (max-width:1340px){
+#front:not(.visitor) nav #dashLinks>:is(button,a){padding-inline:2px;font-size:14px}
+}
+@media(max-width:1200px){
 #front:not(.visitor) nav{display:grid;grid-template-columns:1fr auto;gap:0;padding:12px 0}
 #front:not(.visitor) nav #dashToggle{display:block}
 #front:not(.visitor) nav #dashLinks{display:none}
@@ -9951,6 +9963,19 @@ body{--ink:#102d28;--vellum:#faf6eb;--rule:#d6c9ac;--brass:#d8bf83;--arabic:Amir
 .night #desk #response p,.night #studio .feedback p{color:inherit!important}
 .night #account .stepMeter i:not(.lit){background:var(--line)}
 .night #account input[type=range]{accent-color:var(--gold)}
+.night #front #topics .checkpoint,.night #studio .checkpoint,.night #desk .previewNotice,.night #bank{
+ background:var(--panel);color:var(--text);border-color:var(--line);opacity:1
+}
+.night #front #topics .checkpoint:disabled{color:var(--quiet)!important}
+.night #front #topics .checkpoint:not(:disabled){border-color:#948052}
+.night #syllabus .module .seal.finished,.night #topics .module .seal.finished{background:#326756;color:#fff!important;border-color:#94cbb6}
+.night #front #topics .checkpoint:not(:disabled):hover,
+.night #studio :is(#glist,#afList) .afrow:is(:hover,:focus-visible),
+.night #studio .fixWords button.arab:hover:not(:disabled){background:#335449;color:var(--text)}
+.night #studio .afpairs [data-pair]:not([data-pair=""]),.night #desk .paired{
+ background:var(--active);color:var(--text)!important
+}
+.night #studio button.go:disabled,.night #desk button.go:disabled{background:var(--line);color:var(--quiet)!important}
 .memberView body{display:block!important;overflow:auto!important;height:auto!important}
 .memberView body>:is(#front,#studyBar,#chapter,#rail,main,#wordTip){display:none!important}
 #memberPage{--surface:#fffdf7;--muted:#52685e;--accent:#875e1f;color:var(--ink);max-width:1160px;padding:0 5vw 72px;margin:auto;font-size:18px;overflow-wrap:anywhere}
