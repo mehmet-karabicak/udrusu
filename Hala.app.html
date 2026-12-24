@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" style="visibility:hidden"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>udrusu · Learn Arabic</title><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!doctype html><html lang="en" style="visibility:hidden"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>udrusu · Learn Arabic</title><link rel="icon" href="/favicon.ico?v=stamp1" sizes="16x16 32x32 48x48"><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=stamp1" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=stamp1">
 <style>
 /* Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
 
@@ -649,7 +649,7 @@ const faqs=[
 ['What can I try without signing up?','The first set includes an explanation and six exercises. If you create an account in this tab afterwards, your completed set comes with you. All 23 lessons in Book 1 are free.'],
 ['Where is my progress saved?','This edition runs on your computer. Your local account saves progress here, and you can export a backup from your profile. If you used the earlier offline file, export your progress there and choose Import progress in your new account.'],
 ['Can I hide the vowel marks?','Yes. You can choose full harakat, shaddah only or no marks for reading. Exercises keep the vowel clues needed to answer. Arabic, English, questions and answer buttons each have their own size control.']]
-const star=$('brand').querySelector('svg')?.outerHTML||''
+
 const finished=!!JSON.parse(data.halaMadinaB1L1||'{}')[0]
 $('course').innerHTML=`
 
@@ -874,7 +874,7 @@ let u=Math.min(state.done,5),stepNo=0,d,selected,count,tiles,order,review=false
 state.finished??=Array.from({length:state.done},(_,i)=>i)
 const num=i=>String(i+1).padStart(2,'0')
 function sidebar(){
-rail.innerHTML='<header><svg width="44" height="44" viewBox="-24 -24 48 48" stroke="#dfbf83" fill="none">'+Array.from({length:8},(_,i)=>'<path transform="rotate('+i*45+')" d="M0 -22L8 -8L0 0L-8 -8Z"/>').join('')+'</svg>udrusu</header><small>Arabic in context</small>'+units.map(([name],i)=>'<button class="'+(i===u&&!review?'current':'')+'" onclick="begin('+i+')"><span>'+num(i)+'</span>'+name+(state.finished.includes(i)?' ✓':'')+'</button>').join('')+'<button onclick="begin(u,true)" class="'+(review?'current':'')+'">Mixed review</button><p>'+state.finished.length+' of 6 lessons complete</p>'
+rail.innerHTML='<header>udrusu</header><small>Arabic in context</small>'+units.map(([name],i)=>'<button class="'+(i===u&&!review?'current':'')+'" onclick="begin('+i+')"><span>'+num(i)+'</span>'+name+(state.finished.includes(i)?' ✓':'')+'</button>').join('')+'<button onclick="begin(u,true)" class="'+(review?'current':'')+'">Mixed review</button><p>'+state.finished.length+' of 6 lessons complete</p>'
 }
 function begin(i,r=false){document.body.className="";window.scrollTo(0,0);u=i;review=r;stepNo=0;render()}
 function entries(ids){return ids.map(i=>'<div class="entry row"><b lang=ar>'+all[i][0]+'</b><span>'+all[i][1]+'</span>'+all[i][2]+'<button onclick="say('+i+',this)">▷ Listen</button></div>').join('')}
@@ -1076,7 +1076,7 @@ body .go,#front nav .go{border-radius:32px;padding-inline:26px}
 @media(max-width:600px){#topics .module summary{padding:14px 10px;gap:8px}.lessonname{font-size:18px}.module .count{font-size:11px}#syllabus .module[open]{display:block}}
 </style><style>
 #studyBar{display:none}
-@media(max-width:460px){#front nav #homeMark{padding:0}#front #brand{font-size:26px;gap:7px}#front #brand svg{width:26px}}
+@media(max-width:460px){#front nav #homeMark{padding:0}#front #brand{font-size:26px;gap:7px}}
 body.studying.exercising{display:flex;flex-direction:column;height:100dvh;min-height:0;overflow:hidden}
 .exercising #studyBar{flex:none}
 body.exercising #chapter{flex:1;min-height:0;grid-template-rows:minmax(0,1fr);width:100%}
@@ -9531,7 +9531,7 @@ window.addEventListener('resize',hide)
 #account h2:focus{outline:none}
 @media(max-width:960px){#front.visitor nav>div{gap:10px}#front.visitor .leadGrid{grid-template-columns:1fr 1fr;gap:3vw}#front.visitor .folio{padding:20px}#front.visitor h1{font-size:4.95vw}}
 @media(max-width:790px){#front.visitor{padding:0 5vw 25px}#front.visitor nav>div>a{display:none}#front.visitor nav button:not(.go){border:0;padding:8px}#front.visitor nav{padding:14px 0;flex-wrap:nowrap}#front.visitor nav>div{gap:4px}#front.visitor nav .go{padding:10px 14px}#front.visitor .leadGrid,.steps,.split,#front .methodBlock{grid-template-columns:1fr;gap:26px;padding:40px 0}#front.visitor h1{font-size:clamp(34px,9.5vw,60px)}#front.visitor .leadGrid>div:first-child p{font-size:17px}#front .methodBlock{padding:32px 22px}.demo{border:0;border-top:1px solid #ffffff33;padding:22px 0 0}.actions{gap:16px;margin-top:20px}#front.visitor .actions a{font-size:14px}#front.visitor .actions .go{padding:14px 17px}#front #phrase button{font-size:clamp(30px,10vw,50px)}#account{padding:20px}.steps{gap:10px}.split summary{font-size:16px}#front.visitor h2{font-size:35px}#front.visitor footer{flex-wrap:wrap}#front.visitor .folio{padding:18px}#wordGuide{min-height:134px}}
-@media(max-width:390px){#front.visitor header{font-size:26px}#front.visitor header svg{width:27px}#front.visitor nav .go{font-size:13px}#front.visitor nav>div{flex-wrap:nowrap}#front.visitor nav button{white-space:nowrap}}
+@media(max-width:390px){#front.visitor header{font-size:26px}#front.visitor nav .go{font-size:13px}#front.visitor nav>div{flex-wrap:nowrap}#front.visitor nav button{white-space:nowrap}}
 </style>
 <style id="interface">
 :where(button,a,summary,input,select):focus-visible{outline:3px solid #976821;outline-offset:3px}
@@ -9804,7 +9804,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #front.visitor nav,#front.visitor .entrance,#reader #plan{background:var(--pine);color:var(--paper);padding-inline:var(--edge)}
 #front.visitor nav{padding-block:16px;border-bottom:1px solid #d8bf834d}
 #front.visitor nav #brand{margin:0;color:inherit;display:flex;align-items:center;gap:10px;font:500 34px Newsreader,Georgia}
-#front.visitor nav #brand svg{stroke:var(--gilt);width:36px}
+
 #front.visitor nav #homeMark,#front.visitor nav #dashLinks button{color:var(--paper)}
 #front.visitor nav .signature{font:29px/1.55 Amiri;color:var(--gilt);border-left:1px solid #d8bf8377;padding-left:15px;margin-left:5px}
 #front.visitor nav #dashLinks{display:flex;align-items:center;gap:24px}
@@ -9892,7 +9892,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 
 
-:root{--seal:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii00OCAtNDggOTYgOTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2I0OTQ1NCIgc3Ryb2tlLXdpZHRoPSIyIj48cGF0aCB0cmFuc2Zvcm09InJvdGF0ZSgwKSIgZD0iTTAgLTQ2IDEwIC0yNCAwIC0xNCAtMTAgLTI0WiBNMCAtMTQgNiAtNiAwIDAgLTYgLTZaIE0wIC00NiAxNyAtNDEgMzMgLTMzIDEwIC0yNCIvPjxwYXRoIHRyYW5zZm9ybT0icm90YXRlKDQ1KSIgZD0iTTAgLTQ2IDEwIC0yNCAwIC0xNCAtMTAgLTI0WiBNMCAtMTQgNiAtNiAwIDAgLTYgLTZaIE0wIC00NiAxNyAtNDEgMzMgLTMzIDEwIC0yNCIvPjxwYXRoIHRyYW5zZm9ybT0icm90YXRlKDkwKSIgZD0iTTAgLTQ2IDEwIC0yNCAwIC0xNCAtMTAgLTI0WiBNMCAtMTQgNiAtNiAwIDAgLTYgLTZaIE0wIC00NiAxNyAtNDEgMzMgLTMzIDEwIC0yNCIvPjxwYXRoIHRyYW5zZm9ybT0icm90YXRlKDEzNSkiIGQ9Ik0wIC00NiAxMCAtMjQgMCAtMTQgLTEwIC0yNFogTTAgLTE0IDYgLTYgMCAwIC02IC02WiBNMCAtNDYgMTcgLTQxIDMzIC0zMyAxMCAtMjQiLz48cGF0aCB0cmFuc2Zvcm09InJvdGF0ZSgxODApIiBkPSJNMCAtNDYgMTAgLTI0IDAgLTE0IC0xMCAtMjRaIE0wIC0xNCA2IC02IDAgMCAtNiAtNlogTTAgLTQ2IDE3IC00MSAzMyAtMzMgMTAgLTI0Ii8+PHBhdGggdHJhbnNmb3JtPSJyb3RhdGUoMjI1KSIgZD0iTTAgLTQ2IDEwIC0yNCAwIC0xNCAtMTAgLTI0WiBNMCAtMTQgNiAtNiAwIDAgLTYgLTZaIE0wIC00NiAxNyAtNDEgMzMgLTMzIDEwIC0yNCIvPjxwYXRoIHRyYW5zZm9ybT0icm90YXRlKDI3MCkiIGQ9Ik0wIC00NiAxMCAtMjQgMCAtMTQgLTEwIC0yNFogTTAgLTE0IDYgLTYgMCAwIC02IC02WiBNMCAtNDYgMTcgLTQxIDMzIC0zMyAxMCAtMjQiLz48cGF0aCB0cmFuc2Zvcm09InJvdGF0ZSgzMTUpIiBkPSJNMCAtNDYgMTAgLTI0IDAgLTE0IC0xMCAtMjRaIE0wIC0xNCA2IC02IDAgMCAtNiAtNlogTTAgLTQ2IDE3IC00MSAzMyAtMzMgMTAgLTI0Ii8+PC9zdmc+")}
+:root{--seal:url("/favicon.svg?v=stamp1")}
+#front nav #brand,#rail header,#studyHome,#front.visitor footer strong{display:inline-flex;align-items:center;gap:.28em}
+#studyHome{padding-top:0}
+#front nav #brand::before,#rail header::before,#studyHome::before,#front.visitor footer strong::before,#memberPage nav .wordmark::before{content:"";display:inline-block;flex:none;width:1em;height:1em;background:var(--seal) center/contain no-repeat}
 /* Study surfaces share the entrance palette, with quieter reading pages. */
 body{--ink:#102d28;--vellum:#faf6eb;--rule:#d6c9ac;--brass:#d8bf83;--arabic:Amiri,'Segoe UI',Arial;background:#faf8f1}
 #account,#studio{color:var(--ink);background:#fdfbf5;border-radius:10px;border-top:4px solid var(--brass)}
@@ -10020,7 +10023,7 @@ body{--ink:#102d28;--vellum:#faf6eb;--rule:#d6c9ac;--brass:#d8bf83;--arabic:Amir
 #memberPage a{color:inherit;text-decoration:none;padding:10px 0}
 #memberPage a:is(:hover,[aria-current]){color:var(--accent);text-decoration:underline;text-underline-offset:7px}
 #memberPage .wordmark{display:flex;gap:10px;align-items:center;margin-right:auto;font:500 34px Newsreader,Georgia}
-#memberPage .wordmark:before{content:'';width:36px;height:36px;background:var(--seal) center/contain no-repeat}
+
 #memberPage .return{display:inline-block;margin:20px 24px 12px 0;font-size:16px;color:var(--muted)}
 #memberPage .identity{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#102d28;color:#faf6eb;padding:clamp(24px,4vw,52px);margin:8px 0 42px;border-bottom:3px double #cfb170}
 #memberPage .identity :is(a,small){color:#e7cb8c;flex:none}
@@ -10062,7 +10065,7 @@ body{--ink:#102d28;--vellum:#faf6eb;--rule:#d6c9ac;--brass:#d8bf83;--arabic:Amir
 @media(max-width:760px){
  #memberPage nav{gap:15px;padding:12px 0;font-size:16px}
  #memberPage .wordmark{font-size:25px;gap:5px}
- #memberPage .wordmark:before{width:23px;height:23px}
+
  #memberPage .ledger,#memberPage .tune{display:block}
  #memberPage .identity{display:block;margin-bottom:30px}
  #memberPage .identity a{display:inline-block;margin-top:14px}
