@@ -109,6 +109,8 @@ function prefs(x){
  let o={}
  for(let [k,min,max] of [['arabic',24,56],['english',15,24],['question',18,34],['answer',16,32],['goal',5,60]]){let n=Number(x[k]);if(!Number.isInteger(n)||n<min||n>max)fail('Check your size and goal settings.');o[k]=n}
  if(!['full','guided','hidden'].includes(x.vowels))fail('Choose a vowel setting.')
+ if(x.theme!==undefined&&!['light','dark'].includes(x.theme))fail('Choose a display theme.')
+ o.theme=x.theme??'light'
  o.vowels=x.vowels;o.motivation=String(x.motivation||'').slice(0,50);o.language=String(x.language||'').slice(0,50)
  return o
 }

@@ -426,7 +426,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 const acct=(()=>{
 const $=id=>document.getElementById(id),modal=$('account'),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 let mail=false,user=null,data={},pending=false,writing=false,failed=false,timer,ready=false
-const defaults={english:18,arabic:32,question:23,answer:20,vowels:'full',goal:15,language:'',motivation:'Understand the Qur’an'}
+const defaults={theme:'light',english:18,arabic:32,question:23,answer:20,vowels:'full',goal:15,language:'',motivation:'Understand the Qur’an'}
 let pref={...defaults}
 const store={getItem:k=>data[k]||null,setItem(k,v){data[k]=v;changed()},get halaMeaning(){return data.halaMeaning},set halaMeaning(v){this.setItem('halaMeaning',v)}}
 async function call(action,params={}){
@@ -512,32 +512,104 @@ signedIn(a)})
 function codeView(code){modal.oncancel=e=>e.preventDefault();
 box('Keep this recovery code','<p>Save this private code in a password manager. You’ll need it if you forget your password. It won’t be shown again after you continue.</p><code>'+esc(code)+'</code><p>Local accounts don’t send email. Already used udrusu? After setup, select your name and choose Import progress.</p>', 'I’ve saved it · Continue',()=>{modal.oncancel=null;sessionStorage.removeItem('recovery:'+user.id);dismiss();if(!user.settings.goal)onboard();else profile()});modal.querySelector(".top button").hidden=true
 }
-function profile(){
-if(!user)return auth('login')
-box(esc(user.name),(user.courseAdmin?'<p>Course administrator</p>':'')+btn(user.settings.goal?'Edit study plan':'Finish setup','revisit()','go')+'<p>'+esc(user.email)+'</p>'+(mail?(user.verified?'<p>✓ Email verified</p>':btn('Verify my email','verifyAccount()','switch')):'')+'<div class=prev><strong>'+esc(user.plan)+' membership</strong><p>All current lessons and reading settings are included.</p>'+btn('About Premium','premium()')+'</div><div class=row>'+btn('Reading & goals','settings()')+btn('Password','security()')+'</div><div class=row>'+btn('Import progress','transfer()')+btn('Export progress','backup()')+'</div><div class=row>'+btn('Delete account','security(true)','danger')+btn('Sign out','logout()','go')+'</div><p>Saved in the local udrusu database on this computer.</p>')
+function profile(){openAccount('profile')}
+function settings(){openAccount('settings')}
+function openAccount(page){
+ if(!user)return auth('login')
+ if(modal.open)dismiss()
+ if(location.hash==='#'+page)accountRoute()
+ else location.hash=page
 }
+function duration(seconds){
+ const minutes=Math.floor(seconds/60)
+ return minutes>=60?Math.floor(minutes/60)+'h '+minutes%60+'m':minutes?minutes+' min':seconds?'Under 1 min':'0 min'
+}
+function recordPage(){
+ const r=H.records(),times=JSON.parse(data.halaTime||'{}')
+ const week=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()+i-6);return {label:d.toLocaleDateString('en',{weekday:'short'}),seconds:times[d.toDateString()]||0}})
+ const max=Math.max(pref.goal*60,...week.map(d=>d.seconds))
+ const row=(a,b)=>'<div><dt>'+a+'</dt><dd>'+esc(String(b))+'</dd></div>'
+ return `<div class=identity><div><small>My profile</small><h1>${esc(user.name)}</h1><p>${esc(pref.motivation)} · ${pref.goal} minutes a day</p></div><a href="#settings">Edit profile & settings →</a></div>
+ <div class=ledger>
+ <div><h2>Madina Arabic <em>Book 1</em></h2>
+ <progress value="${r.sets}" max="${r.total}" aria-label="Sets completed"></progress>
+ <dl>${row('Sets completed',r.sets+' of '+r.total)}${row('Lessons completed',r.lessons+' of '+r.lessonCount)}${row('Perfect sets',r.perfect)}${row('Checkpoints passed',r.passed+' of '+r.tests.length)}</dl>
+ <h2>Study activity</h2><p>Last seven days · ${duration(week.reduce((s,d)=>s+d.seconds,0))}</p>
+ <div class=week>${week.map(d=>'<div><span>'+ (d.seconds&&d.seconds<60?'&lt;1':Math.floor(d.seconds/60))+'m</span><i><b style="height:'+100*d.seconds/max+'%"></b></i>'+d.label+'</div>').join('')}</div>
+ <dl>${row('Total study time',duration(Object.values(times).reduce((s,t)=>s+Number(t),0)))}${row('Days studied',Object.values(times).filter(t=>t>0).length)}</dl></div>
+ <div><h2>Personal details</h2><dl>${row('Email',user.email)}${mail?row('Email status',user.verified?'Verified':'Not verified'):''}${row('Native language',pref.language||'Not set')}${row('Membership',user.plan)}${user.courseAdmin?row('Role','Course administrator'):''}</dl>
+ <h2>My library</h2><dl>${row('Vocabulary entries',r.words)}${row('Words mastered',r.mastered)}${row('Starred words',r.starred)}${row('Grammar notes',r.sets)}</dl>
+ <h2>Checkpoint records</h2>${r.tests.some(t=>t.tries)?'<dl>'+r.tests.map((t,i)=>t.tries?row('Checkpoint '+(i+1),t.best+'/20 best · '+t.tries+(t.tries===1?' attempt':' attempts')):'').join('')+'</dl>':'<p>Your best scores and attempts will appear here after your first checkpoint.</p>'}</div></div>`
+}
+function accountRoute(){
+ if(!user)return
+ const editing=location.hash==='#settings',visible=editing||location.hash==='#profile'
+ let root=$('memberPage')
+ if(!visible){root?.remove();document.documentElement.classList.remove('memberView');return}
+ if(!root){root=document.createElement('div');root.id='memberPage';document.body.append(root)}
+ document.documentElement.classList.add('memberView')
+ root.innerHTML=`<nav aria-label="Account"><a href="#" class=wordmark onclick="grammar.home()">udrusu</a><a href="#profile" ${editing?'':'aria-current=page'}>Profile</a><a href="#settings" ${editing?'aria-current=page':''}>Settings</a></nav>
+ <div role=main><a href="#" class=return onclick="grammar.home()">← Dashboard</a>
+ ${document.body.classList.contains('studying')?'<a class=return href="#">Return to lesson →</a>':''}
+ ${editing?'<h1>Settings</h1><form id=preferences></form>':recordPage()}
+ <div id=memberError role=alert></div></div>`
+ if(editing)renderSettings()
+ root.querySelector('h1').tabIndex=-1
+ root.querySelector('h1').focus({preventScroll:true})
+ window.scrollTo(0,0)
+}
+window.addEventListener('hashchange',accountRoute)
 function premium(){box('udrusu Premium','<p>Premium is planned. There’s no paid subscription or checkout yet. Your reading settings and all current course features remain available for free.</p>'+btn('Back to account','profile()'))}
-async function logout(){await flush();try{await call('logout');reload()}catch(e){$('accError').textContent=e.message}}
+async function logout(){await flush();try{await call('logout');history.replaceState(null,'',location.pathname);reload()}catch(e){($('accError')||$('memberError')).textContent=e.message}}
 function security(del=false){
-box(del?'Delete your account?':'Change your password',(del?'<p>This permanently removes your account, progress and study history from the local database. You can export a copy first.</p>':'')+field(del?'password':'current','Current password','password','autocomplete=current-password')+(del?'':field('password','New password','password','minlength=12 autocomplete=new-password')),del?'Permanently delete account':'Save password',async f=>{
+box(del?'Delete your account?':'Change your password',(del?'<p>This permanently removes your account, progress and study history from udrusu. You can export a copy first.</p>':'')+field(del?'password':'current','Current password','password','autocomplete=current-password')+(del?'':field('password','New password','password','minlength=12 autocomplete=new-password')),del?'Permanently delete account':'Save password',async f=>{
 await flush();const a=await call(del?'delete':'password',f);if(a.recovery)sessionStorage.setItem('recovery:'+user.id,a.recovery);reload()})
 }
 const ranges=[['english','English lesson text',15,24],['arabic','Arabic passages',24,56],['question','Question text',18,34],['answer','Answer buttons',16,32]]
-function settings(){
-box('Make udrusu yours',field('name','Display name','text','maxlength=48 value="'+esc(user.name)+'"')+
-'<div class=prev><div class=previewEn>Where is the book?</div><div class=previewAr id=arabicSample dir=rtl lang=ar></div><div class=previewQ>Which word means “book”?</div><button type=button class=previewBtn>Book · كِتَابٌ</button></div>'+
-ranges.map(([id,label,min,max])=>'<label>'+label+'<output id="'+id+'Size"></output><input type=range min='+min+' max='+max+' name='+id+' value='+pref[id]+'></label>').join('')+
-'<label>Arabic vowel marks (harakat)<select name=vowels><option value=full>Show all</option><option value=guided>Keep shaddah only</option><option value=hidden>Hide vowel marks</option></select></label><p>Applies to reading examples, vocabulary and passages. Explanations and exercises retain the marks you need to answer.</p>'+
-'<label>Daily goal in minutes<input type=number name=goal min=5 max=60 value='+pref.goal+' required></label><label>Why are you learning Arabic?<select name=motivation>'+['Understand the Qur’an','Understand my Salah','Read hadith','Study grammar','Speak Arabic'].map(x=>'<option>'+x+'</option>').join('')+'</select></label><label>Native language (optional)<input name=language maxlength=50 value="'+esc(pref.language)+'"></label>'+btn('Default reading sizes','resetSizes()'),'Save preferences',async f=>{
-const name=f.name.trim();delete f.name;for(let k of [...ranges.map(x=>x[0]),'goal'])f[k]=Number(f[k])
-await call('profile',{name,settings:f});user.name=name;pref=f;apply(document.documentElement,pref);H.dashboard();decorate();refresh();dismiss()})
-const form=$('accountForm');form.elements.vowels.value=pref.vowels;form.elements.motivation.value=pref.motivation
-form.oninput=preview;preview()
+function renderSettings(){
+ const form=$('preferences')
+ const select=(name,label,items)=>'<label>'+label+'<select name="'+name+'">'+items.map(([v,t])=>'<option value="'+esc(v)+'">'+esc(t)+'</option>').join('')+'</select></label>'
+ form.innerHTML=`<fieldset><legend>Personal information</legend>
+ ${field('name','Display name','text','maxlength=48 value="'+esc(user.name)+'"')}
+ <label>Native language (optional)<input name=language maxlength=50 value="${esc(pref.language)}"></label>
+ <p>${esc(user.email)} ${mail?(user.verified?'· Verified':btn('Verify email','verifyAccount()')):''}</p></fieldset>
+ <fieldset><legend>Study plan</legend>
+ ${select('motivation','Learning goal',goals.map(g=>[g,g]))}
+ <label>Daily goal in minutes<input type=number name=goal min=5 max=60 value="${pref.goal}" required></label></fieldset>
+ <fieldset><legend>Appearance & reading</legend>
+ ${select('theme','Appearance',[['light','Light mode'],['dark','Dark mode']])}
+ ${select('vowels','Arabic vowel marks (harakat)',[['full','Show all'],['guided','Keep shaddah only'],['hidden','Hide vowel marks']])}
+ <p>Exercises keep the marks you need to answer.</p>
+ <div class=tune><div>${ranges.map(([id,label,min,max])=>'<label>'+label+'<output id="'+id+'Size"></output><input type=range min='+min+' max='+max+' name='+id+' value='+pref[id]+'></label>').join('')}${btn('Default reading sizes','resetSizes()')}</div>
+ <div class=readingSample><div class=previewEn>Where is the book?</div><div id=arabicSample lang=ar dir=rtl></div><div class=previewQ>Which word means “book”?</div><span class=previewBtn>Book · <bdi lang=ar>كِتَابٌ</bdi></span></div></div></fieldset>
+ <div class=saveBar><button type=submit class=go>Save changes</button><span role=status id=saveStatus></span></div>
+ <fieldset><legend>Account & security</legend>
+ <p>${esc(user.plan)} membership</p>
+ ${btn('About Premium','premium()')}${btn('Change password','security()')}${btn('Sign out','logout()')}</fieldset>
+ <fieldset><legend>Study data</legend>${btn('Export progress','backup()')}${btn('Import progress','transfer()')}${btn('Delete account','security(true)','danger')}</fieldset>`
+ for(const k of ['theme','vowels','motivation'])form.elements[k].value=pref[k]
+ form.oninput=preview;preview()
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  const f=Object.fromEntries(new FormData(form)),name=f.name.trim()
+  if(!name){form.elements.name.focus();$('saveStatus').textContent='Please enter your name.';return}
+  delete f.name
+  for(const k of [...ranges.map(x=>x[0]),'goal'])f[k]=Number(f[k])
+  const submit=form.querySelector('[type=submit]'),status=form.querySelector('#saveStatus')
+  submit.disabled=true;status.textContent='Saving…'
+  try{
+   await call('profile',{name,settings:f})
+   user.name=name;user.settings=pref=f;draft=null
+   apply(document.documentElement,pref);H.dashboard();decorate();refresh()
+   status.textContent='Changes saved'
+  }catch(error){status.textContent=error.message}
+  finally{submit.disabled=false}
+ }
 }
-function apply(node,p){for(const [k,v] of Object.entries({english:'ens',arabic:'ars',question:'qs',answer:'bs'}))node.style.setProperty('--'+v,p[k]+'px')}
+function apply(node,p){if(node===document.documentElement)node.classList.toggle("night",!!user&&p.theme==="dark");for(const [k,v] of Object.entries({english:'ens',arabic:'ars',question:'qs',answer:'bs'}))node.style.setProperty('--'+v,p[k]+'px')}
 function strip(s,mode){return mode==='full'?s:s.replace(mode==='guided'?/[ً-ِْٰ]/g:/[ً-ْٰ]/g,'')}
-function preview(){let p=Object.fromEntries(new FormData($('accountForm')));apply(modal,p);for(let [id] of ranges)$(id+'Size').textContent=p[id]+' px';$('arabicSample').textContent=strip('أَيْنَ الْكِتَابُ؟',p.vowels)}
-function resetSizes(){for(let [k] of ranges)$('accountForm').elements[k].value=defaults[k];preview()}
+function preview(){const form=$('preferences'),p=Object.fromEntries(new FormData(form));$('saveStatus').textContent='';apply(form,p);form.querySelector('.readingSample').classList.toggle('dim',p.theme==='dark');for(let [id] of ranges)$(id+'Size').textContent=p[id]+' px';$('arabicSample').textContent=strip('أَيْنَ الْكِتَابُ؟',p.vowels)}
+function resetSizes(){for(let [k] of ranges)$('preferences').elements[k].value=defaults[k];preview()}
 const originals=new WeakMap()
 function refresh(){
 for(let e of document.querySelectorAll('.specimen [lang=ar],.usage .meaning,.afreading .meaning,.verseAF .meaning,.afword [lang=ar],#example b[lang=ar],#studio>.arab')){
@@ -612,15 +684,15 @@ ${btn(finished?'Save my progress →':'Begin learning →',finished?'auth()':'tr
 <div><h2>Two letters change the meaning.</h2><p>Arabic can express a whole sentence in two words. See how adding the word for “the” changes what you’re saying.</p></div>
 <div id=discovery aria-live=polite></div>
 </section>
-<section class=verse><div><h2>In the Qur’an</h2>
+<section class=verse><div><h2>In the Qur’an</h2><p>Choose any Arabic word to see what it means and how it fits into the verse.</p>
 <a target=_blank rel=noopener href="https://quran.com/21/50">Qur’an 21:50 · excerpt ↗</a></div><div>
 <div dir=rtl lang=ar>${['وَهَذَا','ذِكْرٌ','مُبَارَكٌ'].map((w,i)=>btn(w,'glossDemo('+i+')')).join(' ')}</div>
 <div class=translation>“And this is a blessed reminder.”</div>
-<p id=verseNote aria-live=polite>Can you find the word for “this”? Choose any Arabic word to explore its meaning.</p></div>
+<div id=verseNote aria-live=polite aria-atomic=true></div></div>
 </section>
 <section class=journey>
 <header><h2>Madina Arabic</h2><p>Book 1 &nbsp; / &nbsp; 23 lessons</p></header><div class=contents>
-${[['01–08','Build a sentence','Start with “this” and “that”. Learn how two letters turn a sentence into a phrase, as you saw above.'],['09–16','Follow a conversation','See how endings change when you speak to a friend, a sister or a group.'],['17–23','Read a passage','Work out who did what, count objects and follow a story across several sentences.']].map(([n,t,p])=>'<div><small>'+n+'</small><h3>'+t+'</h3><p>'+p+'</p></div>').join('')}
+${[['01–08','Build a sentence','Start with “this” and “that”. Learn how two letters turn a sentence into a phrase.'],['09–16','Follow a conversation','See how endings change when you speak to a friend, a sister or a group.'],['17–23','Read a passage','Work out who did what, count objects and follow a story across several sentences.']].map(([n,t,p])=>'<div><small>'+n+'</small><h3>'+t+'</h3><p>'+p+'</p></div>').join('')}
 <a href="#curriculum">Explore all 23 lessons →</a></div></section>
 <section id=plan><div><h2>What brings you to Arabic?</h2><p>Choose a focus for your study plan. You can change it as you learn.</p></div><div>
 <div>${goals.map((g,i)=>btn(g,'pickGoal('+i+')')).join('')}</div>
@@ -635,6 +707,7 @@ ${btn(finished?'Save my progress →':'Create a free account →','auth()','go')
 </div>
 <footer><strong>udrusu</strong><span>Arabic for Muslim learners</span><a href="#brand">Back to top ↑</a></footer>`
 discover(0)
+glossDemo(0)
 showPage()
 }
 function showPage(){
@@ -658,7 +731,12 @@ if(n)$('discovery').querySelector('button').focus({preventScroll:true})
 function hintDemo(i){$('tryNote').textContent='That would mean “This book is '+(i?'old':'big')+'.” Which word means “new”?'}
 function glossDemo(i){
 document.querySelectorAll('.verse button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
-$('verseNote').innerHTML=['<bdi>وَ</bdi> means “and”. Right beside it is <bdi>هَذَا</bdi>, the same “this” you saw in “This is a book.”','<bdi>ذِكْرٌ</bdi> means “a reminder”. It plays the same role here as “a book” in the opening sentence.','<bdi>مُبَارَكٌ</bdi> means “blessed”. It describes the reminder. You’ll learn how descriptions like this work in Lesson 9.'][i]
+const [parts,note]=[
+ [[['وَ','and'],['هَذَا','this']],'In Arabic, “and” attaches to the next word. Here the two parts mean “and this”.'],
+ [[['ذِكْرٌ','a reminder']],'The verse calls the Qur’an a reminder. The next word tells us what kind of reminder it is.'],
+ [[['مُبَارَكٌ','blessed']],'In Arabic, “blessed” comes after “reminder”. In English, we say “a blessed reminder”.']
+][i]
+$('verseNote').innerHTML='<div class=glossParts dir=rtl>'+parts.map(([ar,en])=>'<span dir=ltr><bdi lang=ar dir=rtl>'+ar+'</bdi>'+en+'</span>').join('')+'</div><p>'+note+'</p>'
 }
 const goals=['Understand the Qur’an','Understand my Salah','Read hadith','Study grammar','Speak Arabic']
 function pickGoal(i){
@@ -709,7 +787,7 @@ $('front').querySelector('nav>div').innerHTML='<a href="#course">Curriculum</a>'
 $('startBtn').textContent='Try a free lesson →';$('startBtn').onclick=trial
 $('hub').hidden=true;$('welcome').hidden=false;guest();return
 }
-let b=$('member');if(!b){b=document.createElement('button');b.id='member';b.onclick=profile;$('front').querySelector('nav>div').append(b)}b.textContent=user.name;b.setAttribute('aria-label','My account · '+user.name)
+let b=$('member');if(!b){b=document.createElement('button');b.id='member';b.onclick=()=>profile();$('front').querySelector('nav>div').append(b)}b.textContent=user.name;b.setAttribute('aria-label','My profile · '+user.name)
 let h=$('hub').querySelector('h1');if(h){h.textContent='Assalamu alaikum, '+user.name
 if(!$('goalView'))h.insertAdjacentHTML('afterend','<div id=goalView></div>');goal()}
 }
@@ -723,7 +801,7 @@ $('dayLabel').textContent=seconds>=60*pref.goal?'Daily goal reached':'Today’s 
 }
 let last=Date.now()
 for(let event of ['pointerdown','keydown','scroll'])document.addEventListener(event,()=>last=Date.now(),true)
-setInterval(()=>{if(user&&!window.grammar?.previewing&&!document.hidden&&Date.now()-last<60000&&(document.body.classList.contains('studying')||$('studio')?.open)){
+setInterval(()=>{if(user&&!$('memberPage')&&!window.grammar?.previewing&&!document.hidden&&Date.now()-last<60000&&(document.body.classList.contains('studying')||$('studio')?.open)){
 let t=JSON.parse(data.halaTime||'{}');t[day()]=(t[day()]||0)+15;store.setItem('halaTime',JSON.stringify(t));goal()}},15000)
 function remember(i,queue,score,attempts){if(user&&!window.grammar?.previewing)store.setItem('halaResume',JSON.stringify({i,queue,score,attempts}))}
 function resume(){return JSON.parse(data.halaResume||'{}')}
@@ -733,7 +811,7 @@ const account=await call('load');mail=account.mail;user=account.user
 data=user?user.progress:JSON.parse(sessionStorage.getItem('guestStudy')||'{}')
 pref={...defaults,...user?.settings};apply(document.documentElement,pref)
 for(let script of document.querySelectorAll('script[type="text/hala"]')){const node=document.createElement('script');node.textContent=script.textContent;document.body.append(node)}
-ready=true;decorate();refresh()
+ready=true;decorate();refresh();accountRoute()
 new MutationObserver(refresh).observe(document.body,{childList:true,subtree:true})
 document.documentElement.style.visibility='visible'
 if(user){let k='recovery:'+user.id,code=sessionStorage.getItem(k);if(code){codeView(code)}else if(!user.settings.goal)onboard()}
@@ -1048,7 +1126,7 @@ body.exercising #studyBar{max-height:35dvh;overflow-y:auto}
 <a href="#" id=studyHome aria-label="udrusu home" onclick="grammar.home();window.scrollTo(0,0);return false">udrusu</a>
 <button id=lessonToggle aria-controls=syllabus aria-expanded=false>Lessons</button><button id=menuToggle aria-expanded=false aria-controls=studyLinks onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')!=='true')">Menu ☰</button>
 <div id=studyLinks onclick="document.getElementById('menuToggle').setAttribute('aria-expanded','false')">
-<button onclick="grammar.bank()">Vocabulary bank</button><button onclick="H.review()">Review</button><button onclick="H.library()">Grammar</button><button onclick="H.quran()">Qur’an</button><button onclick="acct.profile()">My account</button></div>
+<button onclick="grammar.bank()">Vocabulary bank</button><button onclick="H.review()">Review</button><button onclick="H.library()">Grammar</button><button onclick="H.quran()">Qur’an</button><button onclick="acct.profile()">My profile</button></div>
 <button id=trialSave onclick="acct.auth()">Create free account</button>
 </nav><div id=chapter><aside id=syllabus></aside><div id=desk></div></div>
 <script type="text/hala">
@@ -8064,7 +8142,14 @@ const notes=(i=lesson)=>'<div class="studytext explanation">'+isolateArabic(cour
 
 function home(){
 el('dashToggle').setAttribute('aria-expanded','false');previewing=false
-if(!el('topics'))el('course').innerHTML='<div id=topics></div>';landingBase()
+const leavingStudy=document.body.classList.contains('studying')
+if(!el('topics'))el('course').innerHTML='<div id=topics></div>'
+landingBase()
+if(!acct.active){
+ if(leavingStudy&&location.hash)history.replaceState(history.state,'',location.pathname+location.search)
+ acct.decorate()
+ return
+}
 el('course').innerHTML='<small>Madina · Book 1</small><h2>Course outline</h2><p>'+Object.keys(saved).length+' of '+course.length+' sets complete'+(Object.keys(saved).length===course.length?' · Revisit any set below.':' · Complete each set to unlock the next.')+'</p><div id=topics>'+H.road()+'</div><details id=extra><summary>Extra practice · Original vocabulary lessons</summary>'+units.map(([name],i)=>'<button onclick="begin('+i+')">'+name+'</button>').join('')+'</details>'
 let first=course.findIndex((_,i)=>!saved[i])
 for(let b of [el('startBtn'),el('front').querySelector('nav button.go')])b.onclick=()=>H.resume();H.dashboard()
@@ -9102,10 +9187,31 @@ let [j,a,p,options,b,r]=passages[today()%passages.length]
 return {set:j,a,prompt:p,kind:'select',options:options.split('|'),b:options.split('|')[b],reason:r,key:'daily'+j}
 }
 function readToday(){const t=reading();if(t)start([t],'Daily reading')}
+function dashboardNotes(i,tips){
+ // Set and lesson numbers are independent. Only link to notes the learner has earned.
+ const refs=new Map()
+ for(const match of tips.join(' ').matchAll(/\b(Set|Lesson)\s+(\d+)\b/gi)){
+  const lesson=match[1].toLowerCase()==='lesson',n=Number(match[2])
+  const first=lesson?(n-1)*4:n-1
+  if(first<0||first>=course.length||(!lesson&&first===i))continue
+  const indices=Array.from({length:lesson?4:1},(_,k)=>first+k)
+  const done=indices.filter(k=>saved[k])
+  const label=lesson?'Lesson '+n:'Set '+num(first)
+  const title=lesson?outlines[n-1][0]:course[first][0]
+  const text=label+' · '+title
+  const underway=done.length>0||indices.some(k=>started[k])
+  const status=underway?'In progress'+(lesson?' · '+done.length+'/4':''):'Ahead'
+  refs.set(label,done.length===indices.length?button('Review '+text+' →','note('+first+')','relatedNote'):'<div class=relatedNote>'+status+' · '+text+'</div>')
+ }
+ const explanation=i===4?'The double vowel mark on <bdi lang=ar>رَجْعٌ</bdi> helps you recognise “a return”. The adjective <bdi lang=ar>بَعِيدٌ</bdi> (“far-fetched”) has the same ending because it describes that return.':tips[1]
+ const timeless=text=>text.split(/(?<=[.!?])\s+/).filter(line=>!/(?:you’ll|we’ll|you will|we will|later|next (?:set|lesson)|(?:set|lesson)\s+\d+)/i.test(line)).join(' ')
+ const notes=[timeless(tips[0]),timeless(explanation)].filter(Boolean)
+ return notes.map(note=>'<p>'+note+'</p>').join('')+([...refs.values()].join('')|| (saved[i]?button('Review Set '+num(i)+' →','note('+i+')','relatedNote'):''))
+}
 function highlight(i){
 let [ref,ar,en,tips]=extracts[i],had=/^[a-z]/.test(ref)
 const [src,url]=citationFor(ref)
-return '<div class="afreading '+(had?'sea':'gold')+'"><div class=row><small>From Set '+num(i)+'</small><a target="_blank" rel="noopener" href="'+url+'">'+src+' ↗</a></div><div class="arab '+(had?'hadith':'')+'" dir=rtl lang=ar>'+ar.split(' ').map((w,j)=>'<button class="meaning" data-gloss="'+meanings[i][j]+'">'+w+'</button>').join(' ')+'</div><details><summary>Translation</summary><div class=translated>'+en+'</div></details><details><summary>Grammar notes</summary><p>'+tips[0]+'</p><details><summary>Coming up later</summary><p>'+tips[1]+'</p></details></details></div>'
+return '<div class="afreading '+(had?'sea':'gold')+'"><div class=row><small>From Set '+num(i)+'</small><a target="_blank" rel="noopener" href="'+url+'">'+src+' ↗</a></div><div class="arab '+(had?'hadith':'')+'" dir=rtl lang=ar>'+ar.split(' ').map((w,j)=>'<button class="meaning" data-gloss="'+meanings[i][j]+'">'+w+'</button>').join(' ')+'</div><details><summary>Translation</summary><div class=translated>'+en+'</div></details><details><summary>Grammar notes</summary>'+dashboardNotes(i,tips)+'</details></div>'
 }
 Object.assign(roots,{
 'صلاة':['ص ل و','Feminine','صَلَوَات',''],
@@ -9200,7 +9306,15 @@ el('hub').querySelector('.focusGrid h2').textContent=focus
 }
 function road(){return previewMenu()+outlines.map((_,j)=>outline(j)+(checkpoints.some(c=>c.end===4*(j+1))?checkpoint(checkpoints.findIndex(c=>c.end===4*(j+1))+1):'')).join('')}
 function exitStudio(){if(document.body.classList.contains('home')){dashboard();if(el('topics'))el('topics').innerHTML=road();acct.decorate()}else if(document.body.classList.contains('studying')){el('syllabus').innerHTML=acct.active?previewMenu()+outlines.map((_,j)=>outline(j,true)).join(''):''}}
-return {gate,roman,library,searchG,note,train,readToday,dashboard,exitStudio,road,path,resume,blocked,checkpoint,review,practice,log,bank,filterBank,star,detail,listen,drill,quran,word,close,done,take,beginTest,repair,lesson:lessonLink,next,mark,grade,hint,insert,key:keypress,pair,vowel,spot,option,reveal,retry}
+function records(){
+ const done=sets(),vocab=ids()
+ return {sets:done.length,total:course.length,lessonCount:outlines.length,
+ lessons:outlines.filter((_,j)=>[0,1,2,3].every(k=>saved[j*4+k])).length,
+ perfect:done.filter(i=>saved[i].best===course[i][6].length).length,
+ words:vocab.length,mastered:vocab.filter(mastery).length,starred:vocab.filter(i=>state.stars[i]).length,
+ tests:checkpoints.map((_,i)=>state.tests[i+1]||{}),passed:checkpoints.filter((_,i)=>passed(i+1)).length}
+}
+return {records,gate,roman,library,searchG,note,train,readToday,dashboard,exitStudio,road,path,resume,blocked,checkpoint,review,practice,log,bank,filterBank,star,detail,listen,drill,quran,word,close,done,take,beginTest,repair,lesson:lessonLink,next,mark,grade,hint,insert,key:keypress,pair,vowel,spot,option,reveal,retry}
 })()
 
 const landingBase=window.landing
@@ -9316,6 +9430,8 @@ window.addEventListener('resize',hide)
 #front.visitor nav>div{gap:20px}
 #front.visitor nav button:not(.go){border-left:1px solid #d7dbd0;border-radius:0;padding-left:25px}
 #front.visitor #course{padding:0}
+#front.visitor #course:has(> #topics){padding:clamp(32px,5vw,72px) var(--edge)}
+#front:not(.visitor) #course:has(> #topics){padding-block-start:clamp(32px,5vw,72px)}
 #front.visitor .leadGrid{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:5vw;padding:clamp(60px,6vw,94px) 0}
 #front.visitor .kicker{display:flex;align-items:center;gap:13px;letter-spacing:2px}
 .kicker:before{content:'';width:30px;height:1px;background:#ae8445}
@@ -9674,7 +9790,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #front #reader section.verse{background:#f3ead2;border-block:3px double #cbb17a;color:#493716}
 #front #reader .verse button{border-bottom:2px solid transparent}
 #front #reader .verse button:is(:hover,[aria-pressed=true]){border-color:#946c27;color:#805514}
-#front #reader #verseNote{color:#634c28;min-height:4.65em;margin-bottom:0}
+#front #reader #verseNote{color:#513914;max-width:480px;margin:24px auto 0;border-top:1px solid #ceb886;padding-top:14px}
+#verseNote .glossParts,#verseNote .glossParts span{display:flex;align-items:center;justify-content:center}
+#verseNote .glossParts span{gap:14px;font-size:21px;font-weight:500;padding:0 clamp(14px,2vw,28px)}
+#verseNote .glossParts span+span{border-right:1px solid #ceb886}
+#verseNote bdi{font:32px/1.65 Amiri,serif}
+#front #reader .verse p{color:#604a27;text-wrap:pretty}
+#front #reader #verseNote p{font-size:18px;line-height:1.5;margin:8px auto 0;min-height:3em;text-wrap:balance}
+@media(max-width:480px){#front #reader #verseNote p{min-height:4.5em}#verseNote .glossParts span{font-size:18px;gap:10px}}
 #front #reader .journey{border:0}
 #reader .journey header{display:block;font:inherit}
 #reader .contents>div{display:grid;grid-template-columns:86px 1fr;padding:24px 0;border-top:1px solid var(--line)}
@@ -9786,6 +9909,107 @@ body{--ink:#102d28;--vellum:#faf6eb;--rule:#d6c9ac;--brass:#d8bf83;--arabic:Amir
  #account .top small:before,#studio .cap small:before{width:18px;height:18px}
 }
 @media(max-width:380px){#front:not(.visitor) #brand:after{display:none}}
+#hub .afreading .relatedNote{display:block;text-align:left;width:100%;padding:13px 0;border-top:1px solid #947e524d;border-radius:0;color:inherit;line-height:1.5;font-size:16px}
+#hub .afreading button.relatedNote{text-decoration:underline;text-underline-offset:4px}
+.night{color-scheme:dark;--page:#101d1b;--panel:#192c29;--raised:#243c36;--text:#f5efdf;--quiet:#bbcec6;--gold:#e7cb8c;--line:#40564d;--active:#326756}
+.night body{--ink:var(--text);--rule:var(--line);--vellum:var(--text)}
+.night body,.night #front,.night #desk,.night #studyBar,.night #panel,.night main{background:var(--page);color:var(--text)}
+.night :is(#front,#studyBar,#desk,#studio,#account,#panel,#syllabus) :is(h1,h2,h3,p,b,strong,span,small,label,summary,a,button,output,.question,.instruction,.context,.explanation,.studytext,.ar,.arab,.opt,.lessonname,.caption,.row,.relatedNote,.previewEn,.previewQ,.unit,.afrow,.hint,em){color:inherit!important;border-color:var(--line)}
+.night :is(#front,#studyBar,#desk,#studio,#account,#panel) :is(p,.instruction,.context,.caption,em,.hint){color:var(--quiet)!important}
+.night :is(#front,#studyBar,#desk,#studio,#account,#panel,#syllabus) :is(small,a,output,.star),.night #front #brand:after{color:var(--gold)!important}
+.night :is(#account,#studio,#syllabus),.night #account .top,.night #studio .cap,.night #hub .afstats,.night #topics .module[open],.night #front .checkpoint,.night #desk details[open],.night #studio .afrow,.night #studio .feedback,.night #studio .pill,.night #studio .afreading,.night #front #extra,.night #studyBar #menuToggle,.night #studyBar #lessonToggle,.night #front #dashToggle,.night #front #dashLinks>*{background:var(--panel);color:var(--text);border-color:var(--line)}
+.night #front #dashLinks>*{background:transparent}
+.night #hub .afnext{background:#183e35}
+.night #syllabus{background:#122521}
+.night #account .setup .option,.night #topics .module button,.night #hub .dayBox,.night #studio #afList .afrow,.night #studio #glist .afrow{background:transparent;color:var(--text)}
+.night #account :is(.prev,.plan),.night #account .setup .option:has(input:checked),.night #topics .module[open] summary,.night #studio :is(.specimen,.pitfall,.afkeys button,.fixWords button.arab),.night #desk :is(.specimen,.line,.opt,section>button:not(.go)),.night #account .previewBtn,.night #hub .afreading.personal,.night #studio #afbody .afrow{background:var(--raised);color:var(--text);border-color:var(--line);box-shadow:none}
+.night :is(#account,#studio,#desk,#front,#syllabus) :is(input:not([type=range],[type=radio],[type=checkbox]),select,textarea,code){background:#0d1a18;color:var(--text);border-color:#5b756b;accent-color:var(--gold)}
+.night :is(input,textarea)::placeholder{color:#a8bdb4}
+.night :is(#front,#account,#desk,#studio,#studyBar,#panel) button.go,.night #front #dashLinks button.go,.night #hub .afnext .go{background:var(--gold);color:#102d28!important}
+.night :is(#front,#studio,#desk,#account,#studyBar,#syllabus) button:not(:disabled):hover,.night #account .setup .option:hover,.night #topics .module button:not(:disabled):hover,.night #studio :is(#glist,#afList) button.afrow:hover{background:#335449!important;color:var(--text)!important}
+.night #desk button.chosen,.night #desk #placed button,.night #studio #afbody button:is(.selected,.chosen,[aria-pressed=true]),.night #syllabus button.current{background:var(--active)!important;color:white!important;border-color:#abdabf!important}
+.night #desk #response:not(:empty),.night #studio .feedback{background:#1d4436;color:#d7f6dd}
+.night #desk #response.miss,.night #studio .feedback.wrong,.night #studio .wrong{background:#512e27;color:#ffdcc8}
+.night #accError{color:#ffbda4}
+.night #hub .focusGrid .afreading:not(.personal),.night #desk .usage,.night #studio .gpage .usage,.night #studio .verseAF{--tone:#f8e5ba;--source:#342f20;--edgeInk:#9f854c;--rule:#85734c;--ink:var(--tone);background:var(--source);color:var(--tone);border-color:var(--edgeInk)}
+.night #hub .focusGrid .afreading.sea,.night #desk .usage.hadith,.night #studio .gpage .usage.hadith{--tone:#c0f5e8;--source:#103632;--edgeInk:#468b80;--rule:#468b80}
+.night :is(#hub,#desk,#studio) :is(.usage,.afreading,.verseAF) :is(p,a,small,button.meaning,details,.translated,.rendering){color:inherit!important;background:transparent;border-color:var(--edgeInk)}
+.night :is(#hub,#desk,#studio) button.meaning:is(.activeWord,.showing,:focus-visible){background:#ffffff20!important}
+.night #studio .afword .star[aria-pressed=true]{background:#504327}
+.night :focus-visible{outline-color:#edca7a}
+.night #desk .meter i:not(.fill){background:#54665e}
+.night #desk .meter i.fill{background:var(--gold)}
+
+.night #account .top button,.night #studio .cap button,.night #studyBar #studyLinks button,.night #front:not(.visitor) #dashLinks>:is(button,a):not(.go),.night #studio .afkeys button:not(.go),.night #desk .tray button:not(.chosen){background:var(--raised);color:var(--text)!important}
+.night #studio .afkeys button.go,.night #studio #afbody button.go,.night #front #dashLinks button.go{background:var(--gold);color:#102d28!important}
+.night #hub #dayRing{background:radial-gradient(circle,var(--page) 56%,transparent 58%),conic-gradient(var(--gold) var(--arc,0deg),var(--line) 0)}
+.night #hub .afstats button.unit:hover,.night #hub .afreading .meaning:hover,.night #account .setup .option:has(input:checked){background:#345449}
+.night #account .setup .option:has(input:checked){box-shadow:inset 3px 0 var(--gold)}
+.night #desk #placed button.chosen,.night #desk .tray button.chosen,.night #studio .afkeys button.chosen{background:var(--active);color:white!important}
+.night #desk #submitAnswer:disabled{background:var(--line);color:var(--quiet)!important}
+.night #desk .usage details[open],.night #studio .citation details[open]{background:transparent}
+.night #desk #response p,.night #studio .feedback p{color:inherit!important}
+.night #account .stepMeter i:not(.lit){background:var(--line)}
+.night #account input[type=range]{accent-color:var(--gold)}
+.memberView body{display:block!important;overflow:auto!important;height:auto!important}
+.memberView body>:is(#front,#studyBar,#chapter,#rail,main,#wordTip){display:none!important}
+#memberPage{--surface:#fffdf7;--muted:#52685e;--accent:#875e1f;color:var(--ink);max-width:1160px;padding:0 5vw 72px;margin:auto;font-size:18px;overflow-wrap:anywhere}
+.night #memberPage{--surface:var(--panel);--muted:var(--quiet);--accent:var(--gold)}
+#memberPage nav{display:flex;gap:26px;align-items:center;border-bottom:1px solid var(--rule);padding:20px 0}
+#memberPage a{color:inherit;text-decoration:none;padding:10px 0}
+#memberPage a:is(:hover,[aria-current]){color:var(--accent);text-decoration:underline;text-underline-offset:7px}
+#memberPage .wordmark{display:flex;gap:10px;align-items:center;margin-right:auto;font:500 34px Newsreader,Georgia}
+#memberPage .wordmark:before{content:'';width:36px;height:36px;background:var(--seal) center/contain no-repeat}
+#memberPage .return{display:inline-block;margin:20px 24px 12px 0;font-size:16px;color:var(--muted)}
+#memberPage .identity{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#102d28;color:#faf6eb;padding:clamp(24px,4vw,52px);margin:8px 0 42px;border-bottom:3px double #cfb170}
+#memberPage .identity :is(a,small){color:#e7cb8c;flex:none}
+#memberPage h1{font:500 clamp(40px,5vw,64px)/1.12 Newsreader,Georgia;margin:16px 0 0;color:inherit;outline:none}
+#memberPage p{color:var(--muted);margin:10px 0 18px}
+#memberPage .identity p{margin:6px 0 0;color:#e4e5d8}
+#memberPage .ledger,#memberPage .tune{display:grid;grid-template-columns:1fr 1fr;gap:7%}
+#memberPage .ledger>div,#memberPage .tune>div{min-width:0}
+#memberPage h2,#preferences legend{font:500 32px/1.15 Newsreader,Georgia;margin:0 0 16px;color:inherit;letter-spacing:-.02em}
+#memberPage em{color:var(--accent);font-size:.78em}
+#memberPage progress{width:100%;height:8px;accent-color:#ac883f}
+#memberPage dl{margin:0 0 40px}
+#memberPage dl>div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding:14px 0}
+#memberPage dt{color:var(--muted);flex-shrink:0}
+#memberPage dd{margin:0;text-align:right;font-weight:600}
+#memberPage .week{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:14px;color:var(--muted);margin-bottom:12px}
+#memberPage .week i{display:flex;align-items:end;background:#87988426;height:86px;margin:8px auto;width:48%}
+#memberPage .week b{background:var(--accent);width:100%}
+#preferences{max-width:850px}
+#preferences fieldset{min-width:0;border:0;margin:36px 0 0;padding:0}
+#preferences legend{border-bottom:1px solid var(--rule);width:100%;padding-bottom:12px}
+#preferences label{display:block;font-size:17px;font-weight:600;margin:12px 0}
+#preferences :is(input,select){width:100%;display:block;min-height:44px;padding:9px 12px;background:var(--surface);border:1px solid var(--rule);border-radius:5px;color:inherit;font:400 18px 'Source Sans 3',sans-serif;margin:6px 0}
+#preferences input[type=range]{padding:0;accent-color:var(--accent);min-height:28px}
+#preferences output{float:right;color:var(--muted)}
+#preferences button{padding:12px 16px;border:1px solid var(--rule);border-radius:5px;background:var(--surface);color:inherit;margin:4px 10px 4px 0;font-size:17px}
+#preferences button:hover{border-color:var(--accent)}
+#preferences button.go{background:#184b40;color:white}
+.night #preferences button.go{color:#102d28;background:var(--gold)}
+#preferences button.danger,#memberError{color:#a23924}
+.night #preferences button.danger,.night #memberError{color:#ffb9a7}
+#preferences .saveBar{display:flex;align-items:center;gap:10px;margin:20px 0}
+#preferences .readingSample{background:#f3eddf;color:#173832;align-self:center;padding:24px;text-align:center;line-height:1.6}
+#preferences .readingSample.dim{background:#243c36;color:#f5efdf}
+#preferences #arabicSample{font:var(--ars)/2 Amiri}
+#preferences .previewEn{font-size:var(--ens)}
+#preferences .previewQ{font-size:var(--qs)}
+#preferences .previewBtn{font-size:var(--bs);border:1px solid currentColor;padding:8px;display:block;margin-top:12px}
+@media(max-width:760px){
+ #memberPage nav{gap:15px;padding:12px 0;font-size:16px}
+ #memberPage .wordmark{font-size:25px;gap:5px}
+ #memberPage .wordmark:before{width:23px;height:23px}
+ #memberPage .ledger,#memberPage .tune{display:block}
+ #memberPage .identity{display:block;margin-bottom:30px}
+ #memberPage .identity a{display:inline-block;margin-top:14px}
+ #memberPage{font-size:16px}
+ #memberPage .week{font-size:13px}
+ #memberPage h2,#preferences legend{font-size:28px}
+ #preferences .readingSample{margin-top:16px}
+}
 </style>
 <script>
 (()=>{
