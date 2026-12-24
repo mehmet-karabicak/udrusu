@@ -1,11 +1,12 @@
 import {readFileSync} from 'node:fs'
 import {createServer} from 'node:http'
-import {page,api,health,hosted} from './server.mjs'
+import {page,api,health,hosted,lessonAudio} from './server.mjs'
 import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('.',import.meta.url)))
 const port=Number(process.env.PORT||3417)
 if(hosted) await health()
 const icons=new Map([['/favicon.ico','image/x-icon'],['/favicon.svg','image/svg+xml'],['/apple-touch-icon.png','image/png']])
+for(const path of lessonAudio)icons.set(path,'audio/mpeg')
 const server=createServer(async(req,res)=>{
  try{
  res.setHeader('X-Content-Type-Options','nosniff')

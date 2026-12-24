@@ -1,7 +1,7 @@
 import { DatabaseSync } from 'node:sqlite'
 import { randomBytes, createHash, timingSafeEqual, scrypt } from 'node:crypto'
 import { promisify } from 'node:util'
-import { mkdirSync, readFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 const random=()=>randomBytes(32).toString('base64url')
 const digest=x=>createHash('sha256').update(x).digest('hex')
@@ -139,8 +139,11 @@ if(!data||typeof data!=='object'||Array.isArray(data))fail('Invalid record.')
  }
  return JSON.stringify(x)
 }
+export const lessonAudio=new Set([0,14,24,36,57,65].flatMap((start,unit)=>Array.from({length:[14,10,12,21,8,5][unit]},(_,i)=>'/audio/lesson-0'+(unit+1)+'/word-'+String(start+i+1).padStart(2,'0')+'.mp3'))
+ .filter(path=>existsSync(join(process.cwd(),'public',path))))
 export function page(){
  let html=readFileSync(join(process.cwd(),'Hala.app.html'),'utf8')
+ html=html.replace('/*lessonAudio*/[]',JSON.stringify([...lessonAudio]))
  if(hosted)html=html.replace('Local accounts don’t send email','We don’t send recovery emails').replace('Local accounts','Accounts')
  .replace('Your progress and study preferences stay on this computer.', 'Your account saves your progress and study preferences across devices.')
  .replace('Sign in to continue studying on this computer.', 'Sign in to continue studying.')

@@ -8137,9 +8137,44 @@ guides[85][4]="نُوحٌ has only three letters and no short vowel on its middl
 guides[88][4]="مِنْ أَحْمَدَ and مِنْ بِلَالٍ both contain a genitive name. The fatḥah on أَحْمَدَ tells you which kind of noun it is. The preposition tells you its case."
 guides[91][4]="In ثَلَاثُ حَقَائِبَ, the singular حَقِيبَةٌ explains the form of the number. The diptote plural حَقَائِبَ explains the fatḥah. These are two separate decisions."
 const isolateArabic=text=>text.replace(/[\u0600-\u06ff]+(?: [\u0600-\u06ff]+)*/g,word=>'<bdi dir=rtl>'+word+'</bdi>')
+const lessonClips=new Set(/*lessonAudio*/[])
+
+function wordList(){
+ if(!words.some((w,i)=>w.set===lesson&&lessonClips.has(wordPath(i))))return ''
+ const rows=words.map((w,i)=>w.set===lesson?'<div><dt lang=ar dir=rtl>'+w.ar+'</dt><dd>'+w.en+'</dd>'+wordAudio(i)+'</div>':'').join('')
+ return '<details open class=setGloss><summary>'+'Words in this set'+'</summary><dl>'+rows+'</dl></details>'
+}
+const wordPath=i=>'/audio/lesson-'+num(words[i].unit)+'/word-'+num(i)+'.mp3'
+function wordAudio(i){
+ const path=wordPath(i)
+ if(!lessonClips.has(path))return ''
+ const label=i===6?'Listen to question':'Listen'
+ const example={6:'أَهَذَا كِتَابٌ؟',18:'وَقَلَمٌ',24:'الْكِتَابُ'}[i]
+ const target=example||words[i].ar
+ return '<div class=recording dir=ltr>'+(example?'<bdi lang=ar dir=rtl>'+example+'</bdi>':'')+'<audio preload=none src="'+path+'"></audio><button type=button data-rate="1" aria-label="'+label+' · '+target+'">▷ '+label+'</button><button type=button data-rate="0.75" aria-label="'+label+' · '+target+' · 0.75×">0.75×</button><span role=status></span></div>'
+}
+let playingExample
+function stopExample(){playingExample?.pause();playingExample=null}
+new MutationObserver(()=>{if(playingExample&&!playingExample.isConnected)stopExample()}).observe(document.body,{childList:true,subtree:true})
+window.addEventListener('hashchange',stopExample)
+document.addEventListener('click',async e=>{
+ const control=e.target.closest('.recording button')
+ if(!control)return
+ const group=control.parentElement,a=group.querySelector('audio'),status=group.querySelector('span')
+ const stop=!a.paused&&a.playbackRate===Number(control.dataset.rate)
+ stopExample()
+ if(stop)return
+ playingExample=a
+ a.currentTime=0;a.playbackRate=Number(control.dataset.rate);a.preservesPitch=true
+ status.textContent=''
+ a.onpause=a.onended=()=>a.paused&&group.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'))
+ try{await a.play();if(!a.paused)control.setAttribute('aria-pressed','true')}catch(err){if(err.name!=='AbortError')status.textContent='Audio unavailable'}
+})
+
 const notes=(i=lesson)=>'<div class="studytext explanation">'+isolateArabic(course[i][2])+'</div><div class=specimen><div class=ar lang=ar>'+course[i][3]+'</div><p>'+course[i][4]+'</p></div><div class=explanation>'+isolateArabic(course[i][5])+'</div>'
 
 function home(){
+stopExample()
 el('dashToggle').setAttribute('aria-expanded','false');previewing=false
 const leavingStudy=document.body.classList.contains('studying')
 if(!el('topics'))el('course').innerHTML='<div id=topics></div>'
@@ -8173,6 +8208,7 @@ function revealNext(desk,distance){
  glide=requestAnimationFrame(step)
 }
 function shell(content,exercise=false){
+stopExample()
 stopGlide()
 document.body.className=exercise?'studying exercising':'studying'
 el('studyBar').classList.toggle('trialMode',!acct.active);el('lessonToggle').setAttribute('aria-expanded','false')
@@ -8195,7 +8231,7 @@ started[i]=true
 try{acct.store.setItem(key+'Started',JSON.stringify(started))}catch{}
 }
 expanded=expanded.map((_,j)=>j===Math.floor(i/4));past=[];cursor=0;lesson=i;queue=course[i][6].map((_,j)=>j);score=attempts=0
-shell('<small>Set '+num(i)+'　 /　 Grammar</small><h1>'+course[i][0]+'</h1>'+notes()+usage()+'<footer><span>6 exercises'+(saved[i]?' · Best first try '+saved[i].best+'/6':'')+'</span>'+btn('Start practice →','show()','go')+'</footer>')
+shell('<small>Set '+num(i)+'　 /　 Grammar</small><h1>'+course[i][0]+'</h1>'+notes()+wordList()+usage()+'<footer><span>6 exercises'+(saved[i]?' · Best first try '+saved[i].best+'/6':'')+'</span>'+btn('Start practice →','show()','go')+'</footer>')
 }
 function show(){
 if(!queue.length)return finish();acct.remember(lesson,queue,score,attempts)
@@ -9090,7 +9126,7 @@ function star(i,inside=false){
 function detail(i){
 const w=words[i],root=roots[clean(w.ar)],r=record('r'+i),a=record('w'+i)
 let base=clean(w.ar),ex=[...new Set(sets().flatMap(j=>[course[j][3],...course[j][6].filter(q=>q[0]==='build').map(q=>q[3])]).filter(x=>clean(x).split(' ').some(y=>[base,'ال'+base,'و'+base,'وال'+base].includes(y))||base.includes(' ')&&clean(x).includes(base)))].slice(0,3)
-panel('Word details',button('← Vocabulary','bank(false,'+w.set+')')+button(state.stars[i]?'★ Starred':'☆ Star','star('+i+',true)')+arabic(w.ar)+'<h2>'+w.en+'</h2>'+tag(w.group)+tag(status(i))+button('▷ Listen','listen('+i+')')+'<p>First introduced in Lesson '+(w.unit+1)+', Set '+num(w.set)+'.</p>'+[a,r].map((x,j)=>'<p><b>'+(j?'Recall':'Recognition')+'</b>　'+x.hits+' / '+x.tries+' correct · '+dayText(x.due)+'</p>').join('')+(ex.length?'<h3>From your lessons</h3>'+ex.map(arabic).join(''):'<h3>Example from this set</h3>'+arabic(course[w.set][3]))+(root?'<details><summary>Beyond this lesson · Word family</summary><p>Root　'+root[0]+'<br>'+root[1]+' · Plural　'+root[2]+'<br>'+root[3]+'</p></details>':'')+button('Review Set '+num(w.set),'lesson('+w.set+')'))
+panel('Word details',button('← Vocabulary','bank(false,'+w.set+')')+button(state.stars[i]?'★ Starred':'☆ Star','star('+i+',true)')+arabic(w.ar)+'<h2>'+w.en+'</h2>'+tag(w.group)+tag(status(i))+(wordAudio(i)||button('▷ Listen','listen('+i+')'))+'<p>First introduced in Lesson '+(w.unit+1)+', Set '+num(w.set)+'.</p>'+[a,r].map((x,j)=>'<p><b>'+(j?'Recall':'Recognition')+'</b>　'+x.hits+' / '+x.tries+' correct · '+dayText(x.due)+'</p>').join('')+(ex.length?'<h3>From your lessons</h3>'+ex.map(arabic).join(''):'<h3>Example from this set</h3>'+arabic(course[w.set][3]))+(root?'<details><summary>Beyond this lesson · Word family</summary><p>Root　'+root[0]+'<br>'+root[1]+' · Plural　'+root[2]+'<br>'+root[3]+'</p></details>':'')+button('Review Set '+num(w.set),'lesson('+w.set+')'))
 }
 function listen(i){
 try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(words[i].ar);u.lang='ar-SA';u.rate=.82;u.onerror=e=>{if(!['canceled','interrupted'].includes(e.error))el('afNotice').textContent='Arabic voice unavailable on this device.'};speechSynthesis.speak(u)}catch{el('afNotice').textContent='Arabic audio unavailable.'}
@@ -10153,6 +10189,21 @@ body{--ink:#102d28;--vellum:#faf6eb;--rule:#d6c9ac;--brass:#d8bf83;--arabic:Amir
  #memberPage nav .wordmark{grid-column:1/-1;padding:0}
  #memberPage nav button{font-size:16px}
 }
+
+#desk details.setGloss,#desk details.setGloss[open]{margin:20px 0;border:0;border-block:1px solid var(--rule);border-radius:0;padding:6px 0;background:transparent;box-shadow:none}
+#desk .setGloss dl{margin:0;display:grid;grid-template-columns:fit-content(32%) minmax(0,1fr) auto;column-gap:20px}
+#desk .setGloss dl>div{display:grid;grid-template-columns:subgrid;grid-column:1/-1;align-items:center;padding:10px 0;border-top:1px solid var(--rule)}
+#desk .setGloss dt{font:var(--ars,32px)/1.75 Amiri;text-align:left}
+#desk .setGloss dd{margin:0;overflow-wrap:anywhere}
+#desk .setGloss .recording{margin:0;justify-content:flex-end}
+@media(max-width:700px){
+ #desk .setGloss dl{grid-template-columns:fit-content(45%) minmax(0,1fr);column-gap:16px}
+ #desk .setGloss .recording{grid-column:1/-1;justify-content:flex-start;margin:4px 0}
+}
+.recording bdi{font:1.5rem/1.8 Amiri}
+.recording{display:flex;align-items:center;justify-content:center;direction:ltr;font-size:1rem;line-height:1.4;flex-wrap:wrap;gap:8px;margin-top:18px}
+.recording button{min-height:44px;border:1px solid var(--rule);border-radius:6px;padding:8px 16px;color:inherit}
+.recording button[aria-pressed=true]{background:#285748;color:white!important}
 </style>
 <script>
 (()=>{
