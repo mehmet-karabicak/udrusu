@@ -548,7 +548,7 @@ function accountRoute(){
  if(!visible){root?.remove();document.documentElement.classList.remove('memberView');return}
  if(!root){root=document.createElement('div');root.id='memberPage';document.body.append(root)}
  document.documentElement.classList.add('memberView')
- root.innerHTML=`<nav aria-label="Account"><a href="#" class=wordmark onclick="grammar.home()">udrusu</a><a href="#profile" ${editing?'':'aria-current=page'}>Profile</a><a href="#settings" ${editing?'aria-current=page':''}>Settings</a></nav>
+ root.innerHTML=`<nav aria-label="Account"><a href="#" class=wordmark onclick="grammar.home()">udrusu</a><a href="#profile" ${editing?'':'aria-current=page'}>Profile</a><a href="#settings" ${editing?'aria-current=page':''}>Settings</a><button type=button onclick="acct.logout()">Sign out</button></nav>
  <div role=main><a href="#" class=return onclick="grammar.home()">← Dashboard</a>
  ${document.body.classList.contains('studying')?'<a class=return href="#">Return to lesson →</a>':''}
  ${editing?'<h1>Settings</h1><form id=preferences></form>':recordPage()}
@@ -843,7 +843,7 @@ return {get admin(){return user?.courseAdmin===true},get plan(){return pref},dis
 #hub .focusGrid summary{cursor:pointer}
 #member{max-width:180px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:#e5ece4}
 @media(max-width:830px){#hub .afdash{grid-template-columns:1fr}#hub .afwelcome,.focusGrid{flex-direction:column;align-items:stretch;gap:14px}#hub .dayBox{padding:0}#dayRing{width:52px;height:52px}#hub .unit{padding:10px 6px;font-size:13px}#hub .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
-</style><div id=front><nav class=row><a id=homeMark href="#" aria-label="udrusu home"><header id=brand></header></a><button id="dashToggle" aria-controls="dashLinks" aria-expanded="false">Menu ☰</button><div id="dashLinks"><button onclick="H.review()">Review</button><button class=banklink onclick="grammar.bank()">Vocabulary</button><button onclick="H.library()">Grammar</button><button onclick="H.quran()">Qur’an</button><a href="#course">Course outline</a><button class=go onclick="resumeCourse()">Enter course ↗</button></div></nav>
+</style><div id=front><nav class=row><a id=homeMark href="#" aria-label="udrusu home"><header id=brand></header></a><button id="dashToggle" aria-controls="dashLinks" aria-expanded="false">Menu ☰</button><div id="dashLinks"><button id=toolsToggle aria-expanded=false aria-controls=studyTools>Study tools ▾</button><div id=studyTools><button onclick="H.review()">Review</button><button class=banklink onclick="grammar.bank()">Vocabulary</button><button onclick="H.library()">Grammar</button><button onclick="H.quran()">Qur’an</button></div><a href="#course">Course outline</a><button class=go onclick="resumeCourse()">Enter course ↗</button></div></nav>
 <div id=hub hidden></div><div class=intro id=welcome><div><small>Arabic for Muslim learners</small><h1>You can read Arabic.<br><em>Now understand it.</em></h1><p>Start with words you already recite in prayer. Learn how they fit together, then use what you know in everyday conversations.</p><button id=startBtn class=go onclick="resumeCourse()">Start the first lesson　→</button></div>
 <div class=sample><div class=row><small>Qur’an 20:114</small><span>Select a word to study it</span></div><div dir=rtl id=example></div><div id=gloss aria-live=polite></div><blockquote>“My Lord, increase me in knowledge.”</blockquote></div></div>
 <div id=course><small>Course outline　 /　 06 lessons</small><div id=topics></div></div></div>
@@ -9297,7 +9297,7 @@ feature='<div class="afreading personal"><small>'+(n?'From set '+num(j):'First l
 }else feature=highlight(relevant.length?pick(relevant):had?3:0).replace('From Set ',relevant.length?'From set ':'Preview · Set ')
 let message=prayer?'A line from al-Fātiḥah to reflect on in your next prayer.':spoken?'How would you say “'+course[j][4]+'” aloud? See if you can say it before reading the Arabic.':grammarGoal?'How do the words fit together in this example?':had?'A short hadith excerpt. Select a word to see what it means.':'A verse excerpt. Select a word to explore its meaning.'
 const total=v.length+g.length+m.length
-el('hub').innerHTML='<div class=afwelcome><div><small>'+new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+'</small><h1>Assalamu alaikum</h1></div><button class=dayBox onclick="acct.revisit()"><span id=dayRing></span><span><small id=dayLabel></small><b id=goalView></b>Edit study plan ↗</span></button></div>'+
+el('hub').innerHTML='<div class=afwelcome><div><small style="text-transform:none">'+new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}).replace(/^([A-Za-z]+),?\s+/, '$1, ')+'</small><h1>Assalamu alaikum</h1></div><button class=dayBox onclick="acct.revisit()"><span id=dayRing></span><span><small id=dayLabel></small><b id=goalView></b>Edit study plan ↗</span></button></div>'+
 '<div class=afdash><div class=afnext><small>Madina Book 1　 /　 '+(i>=0?'Lesson '+(1+Math.floor(i/4))+' · Set '+num(i):i===-7?'Completed':'Assessment')+'</small><h2>'+lessonName+'</h2><p>'+(i>=0?'Example · '+course[i][4]:i===-7?'Revisit your completed lessons.':checkpoints[-i-1].title)+'</p>'+button(go+' →','resume()','go')+'<progress aria-label="Book progress" value="'+n+'" max="'+course.length+'"></progress><div>'+n+' of '+course.length+' sets complete</div></div>'+
 '<div class=afstats><small>Spaced review</small><h2>'+(total?'Ready for review':n?'All caught up':'Your practice queue')+'</h2><div class=metrics>'+tile('Words due',v.length,"practice('vocab')")+tile('Grammar sets',g.length,"practice('grammar')")+tile('Mistakes',m.length,"practice('errors')")+'</div>'+(n||total?button('Review →','review()')+(reading()?button(state.readDate===today()?'✓ Daily reading':'Daily reading →','readToday()'):''):'<p>After your first set, words and grammar will appear here when it’s time to review.</p>')+'</div></div>'+
 '<div class=focusGrid><div><small>Your focus</small><h2></h2><p>'+message+'</p></div>'+feature+'</div>'
@@ -9608,7 +9608,7 @@ body.exercising #chapter{min-height:0}
  text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none
 }
 @media(min-width:1201px){
-#front:not(.visitor) nav #dashLinks{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));flex:0 1 924px;min-width:0}
+#front:not(.visitor) nav #dashLinks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:0 1 560px;min-width:0}
 #front:not(.visitor) nav{flex-wrap:nowrap;gap:22px}
 #front:not(.visitor) nav #homeMark{flex:none}
 }
@@ -10035,11 +10035,132 @@ body{--ink:#102d28;--vellum:#faf6eb;--rule:#d6c9ac;--brass:#d8bf83;--arabic:Amir
  #memberPage h2,#preferences legend{font-size:28px}
  #preferences .readingSample{margin-top:16px}
 }
+
+/* Shared control geometry across navigation, study and reference pages. */
+:root{--control-height:44px;--control-gap:8px;--control-radius:6px}
+#account .top button,#studio .cap button,#studyBar #menuToggle,#studyBar #lessonToggle,#front #dashToggle,#studyBar #trialSave{
+ min-height:var(--control-height);border-radius:var(--control-radius);padding:8px 14px;line-height:1.3
+}
+#studio .cap,#account .top{gap:12px;padding-block:8px}
+#studio .cap small,#account .top small{min-width:0;line-height:1.5}
+#studyHome,#memberPage nav a,#memberPage .return,#memberPage .identity a,#front.visitor #library>a,#front.visitor footer a,#front #reader a,#front.visitor nav #dashLinks>a,#desk .usage>a,#hub .afreading a,#studio .citation a,#studio .verseAF>a{
+ display:inline-flex;align-items:center;min-height:var(--control-height);vertical-align:middle
+}
+#front.visitor nav #dashLinks>*{margin:0;line-height:1.25;min-height:var(--control-height);box-sizing:border-box}
+#front.visitor nav #dashLinks .beginLink{padding-block:8px}
+#front #reader .entrance button,#front #plan .go{vertical-align:middle}
+#front #plan .go{margin-right:0}
+#front #reader .guess{min-width:126px;vertical-align:middle}
+#front #extra summary,#desk details summary,#studio summary{min-height:var(--control-height);padding-block:10px;line-height:1.5}
+#front #extra summary{padding-inline:0}
+#studyBar #studyLinks{gap:var(--control-gap)}
+#studyBar #studyLinks button,#studyBar #lessonToggle,#studyBar #menuToggle{
+ margin:0;border-radius:var(--control-radius);font-weight:500;line-height:1.25;min-height:var(--control-height)
+}
+#studyBar #studyLinks button{padding:8px 4px;width:100%}
+#chapter #syllabus .module button{min-height:var(--control-height)}
+#chapter #syllabus .previewMenu select,#topics .previewMenu select{min-height:var(--control-height);border-radius:var(--control-radius)}
+#studyBar #studyLinks button:not(:last-child){background:#eaf0ea}
+.night #studyBar #studyLinks button:not(:last-child){background:var(--raised)}
+#studyBar #studyLinks button:hover{background:#d5e4dc}
+#chapter #desk>nav,#chapter #desk>section{max-width:760px;margin-inline:auto}
+#desk footer,#studio footer,#account .row{gap:var(--control-gap);align-items:center}
+#desk footer button,#studio footer button,#accountForm button:not(.option),#preferences button{min-height:46px;line-height:1.35;border-radius:var(--control-radius)}
+#desk footer .go,#studio footer .go{min-width:min(160px,100%);padding:12px 18px}
+#desk .tray,#studio .afpairs,#studio .afkeys,.afword{gap:var(--control-gap)}
+#desk #task .tray button{margin:0;min-width:44px}
+#desk #task #entry+.tray button{padding:6px;min-width:44px;min-height:48px}
+#studio .afkeys:has(select){grid-template-columns:repeat(3,minmax(0,1fr))}
+#studio .afkeys:has(select:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+#studio .afkeys select{margin:0;min-width:0;width:100%;height:46px;border-radius:var(--control-radius)}
+#studio #afList>.afkeys,#studio .afkeys.surahs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--control-gap)}
+#studio #afList>.afkeys button,#studio .afkeys.surahs button{
+ width:100%;min-height:46px;margin:0;padding:8px 4px;font-size:16px;line-height:1.3;border-radius:var(--control-radius)
+}
+#studio .afkeys[dir=rtl]{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:6px}
+#studio #afbody .afkeys[dir=rtl] button{margin:0;padding:5px 2px;min-height:48px;min-width:0;line-height:1.5}
+#studio #afbody .afkeys[dir=rtl] button:nth-last-child(2){grid-column:span 2}
+#studio .afword .star{padding:0;width:44px;height:44px;flex:none}
+#studio .afword .afrow{align-items:center;grid-template-columns:minmax(0,40%) minmax(0,1fr)}
+#studio .afword .afrow b{padding-right:0}
+#hub .afstats .metrics{gap:0;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+#hub .afstats .unit{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;line-height:1.35;padding:10px;min-width:0;overflow-wrap:anywhere}
+#hub .afstats .unit strong{line-height:1.2}
+#hub .afstats>button{min-height:44px;margin:8px 8px 0 0;padding:8px 10px;border-radius:var(--control-radius)}
+#preferences fieldset:has(>button){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#preferences fieldset:has(>button) p{grid-column:1/-1;margin:0 0 8px}
+#preferences fieldset>button{margin:0;width:100%;padding-inline:8px}
+#preferences .tune>div:first-child button{width:100%;margin:4px 0}
+@media(min-width:801px){
+ #studyBar:not(.trialMode) #studyLinks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:min(72vw,740px)}
+ #studyBar #studyLinks button{font-size:clamp(14px,1.5vw,16px)}
+ #studyBar #studyLinks button:last-child{grid-column:auto}
+}
+@media(max-width:800px){
+ body.studying #studyBar{padding-inline:5vw}
+ #studyBar:not(.trialMode) #lessonToggle{margin-left:auto}
+ #studyBar #lessonToggle,#studyBar #menuToggle{width:84px;padding-inline:4px}
+ #studyBar #studyLinks button{padding:8px 4px}
+ #studio .afkeys:has(select) select:last-child:nth-child(odd){grid-column:auto}
+ #front.visitor #reader .entrance a{margin-block:0}
+ #front.visitor nav #dashLinks{gap:8px}
+}
+@media(max-width:600px){
+ #studio #afList>.afkeys,#studio .afkeys:has(select){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #studio #afList>.afkeys button:first-child,#studio .afkeys:has(select) select:last-child:nth-child(odd){grid-column:1/-1}
+ #studio #afList>.afkeys button{font-size:15px}
+ #studio #afList .afword .afrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center;gap:8px;padding:12px 0;margin:0}
+ #studio #afList .afword .afrow b{justify-self:start;align-self:center;text-align:right;line-height:1.8}
+ #studio .afword .afrow>div{overflow-wrap:anywhere}
+ #preferences fieldset:has(>button){grid-template-columns:1fr}
+ #preferences .saveBar .go{flex:none}
+ #hub .afstats .unit{padding:8px 6px;font-size:13px}
+ #desk footer .go,#studio footer .go{min-width:120px;padding-inline:14px}
+ #front #reader .guess{display:block;width:100%;margin:8px auto}
+ #accountForm .row button{margin:0;padding:8px}
+}
+@media(max-width:370px){
+ #studyBar #lessonToggle,#studyBar #menuToggle{width:72px;font-size:13px}
+ #front.visitor nav #dashLinks>*{font-size:14px;padding-inline:0}
+ #front.visitor nav #dashLinks .beginLink{padding-inline:6px}
+ #front #reader .entrance .go{margin:0;display:block}
+ #studio .afkeys.surahs button{font-size:14px}
+ #studio #afList>.afkeys button{font-size:14px}
+ #studio #afList .afword .afrow{grid-template-columns:minmax(0,1fr)}
+ #studio .cap small,#account .top small{font-size:11px;letter-spacing:0}
+ #studio .cap button,#account .top button{padding-inline:9px}
+}
+
+#memberPage nav button{font:500 17px 'Source Sans 3';color:inherit;min-height:44px;padding:0 14px;border:1px solid var(--rule);border-radius:6px;background:transparent}
+#memberPage nav button:hover{border-color:var(--accent);color:var(--accent)}
+#front #dashLinks{position:relative}
+#front #studyTools button{margin:0;width:100%;min-height:44px;padding:8px 14px;text-align:left;border-radius:6px;font:500 15px 'Source Sans 3'}
+@media(min-width:1201px){
+ #front #dashLinks #studyTools{display:none;position:absolute;inset:calc(100% + 8px) auto auto 0;width:192px;padding:6px;z-index:5;border:1px solid var(--rule);border-radius:8px;background:#fffdf7}
+ #front #toolsToggle[aria-expanded=true]+#studyTools{display:grid}
+ #front #studyTools button:hover,#front #toolsToggle[aria-expanded=true]{background:#e4eee7}
+ .night #front #dashLinks #studyTools{background:var(--panel)}
+ .night #front #toolsToggle[aria-expanded=true]{background:var(--active)}
+}
+@media(max-width:1200px){
+ #front #dashLinks #toolsToggle{display:none}
+ #front #dashLinks #studyTools{display:contents}
+ #front #studyTools button{background:#e9eee7;text-align:center;padding:0 4px}
+ .night #front #studyTools button{background:var(--raised)}
+}
+@media(max-width:530px){
+ #memberPage nav{display:grid;grid-template-columns:1fr 1fr auto;gap:4px 12px}
+ #memberPage nav .wordmark{grid-column:1/-1;padding:0}
+ #memberPage nav button{font-size:16px}
+}
 </style>
 <script>
 (()=>{
 const dashboard=document.getElementById('dashToggle'),lessons=document.getElementById('lessonToggle'),menu=document.getElementById('menuToggle')
-const controls=[dashboard,lessons,menu]
+const toolsToggle=document.getElementById('toolsToggle')
+const controls=[dashboard,lessons,menu,toolsToggle].filter(Boolean)
+toolsToggle?.addEventListener('focusout',e=>{if(!e.relatedTarget?.closest('#studyTools'))toolsToggle.setAttribute('aria-expanded','false')})
+document.getElementById('studyTools')?.addEventListener('focusout',e=>{if(!e.relatedTarget?.closest('#studyTools,#toolsToggle'))toolsToggle.setAttribute('aria-expanded','false')})
 function collapse(except){
  for(const button of controls)if(button!==except)button.setAttribute('aria-expanded','false')
 }
@@ -10057,7 +10178,7 @@ document.addEventListener('keydown',e=>{
  if(active){collapse();active.focus()}
 })
 document.addEventListener('click',e=>{
- if(e.target.closest('#dashToggle,#menuToggle,#lessonToggle,#syllabus'))return
+ if(e.target.closest('#toolsToggle,#dashToggle,#menuToggle,#lessonToggle,#syllabus'))return
  collapse()
 })
 })()
