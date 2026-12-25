@@ -143,7 +143,10 @@ if(!data||typeof data!=='object'||Array.isArray(data))fail('Invalid record.')
   }
  }
  for(const item of Object.values(data.errors||{}))if(!int(item?.set,91)||(!item.task&&!int(item.n,5)))fail('Invalid review item.')
- for(const {report:r} of Object.values(data.tests||{}))if(r&&(!Array.isArray(r.sets)||r.sets.length!==20||!r.sets.every(i=>int(i,91))||!Array.isArray(r.marks)||r.marks.length!==20||!r.marks.every(m=>typeof m==='boolean')||!int(r.date,8640000000000000)))fail('Invalid report card.')
+ for(const {report,history=[]} of Object.values(data.tests||{})){
+ if(!Array.isArray(history))fail('Invalid report history.')
+ for(const r of (report?[...history,report]:history))if(!r||(!Array.isArray(r.sets)||r.sets.length!==20||!r.sets.every(i=>int(i,91))||!Array.isArray(r.marks)||r.marks.length!==20||!r.marks.every(m=>typeof m==='boolean')||!int(r.date,8640000000000000)))fail('Invalid report card.')
+ }
  for(const test of Object.values(data.tests||{}))if(!int(test?.best,20)||!Array.isArray(test.failed))fail('Invalid checkpoint.')
  }
  if(/"(__proto__|constructor|prototype)"\s*:/.test(JSON.stringify(data)))fail('Invalid record.')
