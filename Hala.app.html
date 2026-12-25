@@ -9170,7 +9170,10 @@ function pdfPage(canvas){
  put('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n')
  return new Blob(chunks,{type:'application/pdf'})
 }
-function reportPDF(n,index){
+async function reportPDF(n,index){
+ const stamp=new Image()
+ stamp.src=document.querySelector('link[rel=icon][type="image/svg+xml"]').href
+ await Promise.all([stamp.decode(),document.fonts.ready])
  const c=state.tests[n],list=reports(c),r=list[index],attempt=c.tries-list.length+index+1
  const score=r.marks.filter(Boolean).length
  const canvas=document.createElement('canvas')
@@ -9183,7 +9186,8 @@ function reportPDF(n,index){
  function rule(y){ctx.fillStyle='#d7c7a3';ctx.fillRect(44,y,507,1)}
  ctx.fillStyle='#faf8f1';ctx.fillRect(0,0,595,842)
  ctx.fillStyle=ink;ctx.fillRect(0,0,595,100)
- text('udrusu',44,62,34,gold,'Newsreader, Georgia')
+ ctx.drawImage(stamp,41,30,40,40)
+ text('udrusu',88,62,34,gold,'Newsreader, Georgia')
  text('MADINA BOOK 1   /   CHECKPOINT '+n,551,55,11,'#fffbee','Arial','right')
  text('REPORT CARD',44,149,11,muted)
  text(checkpoints[n-1].title,44,195,33,ink,'Newsreader, Georgia')
@@ -9218,7 +9222,9 @@ function reportPDF(n,index){
  return new File([pdfPage(canvas)],'Udrusu-Checkpoint-'+n+'-Attempt-'+attempt+'.pdf',{type:'application/pdf'})
 }
 async function shareReport(n,index){
- const file=reportPDF(n,index)
+ let file
+ try{file=await reportPDF(n,index)}
+ catch{el('afNotice').textContent='Could not create the PDF. Please try again.';return}
  if(navigator.share&&navigator.canShare?.({files:[file]})){
   try{await navigator.share({files:[file],title:'Udrusu · Checkpoint '+n});return}
   catch(e){if(e.name==='AbortError')return}
