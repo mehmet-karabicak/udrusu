@@ -6,6 +6,7 @@ process.chdir(fileURLToPath(new URL('.',import.meta.url)))
 const port=Number(process.env.PORT||3417)
 if(hosted) await health()
 const icons=new Map([['/favicon.ico','image/x-icon'],['/favicon.svg','image/svg+xml'],['/apple-touch-icon.png','image/png']])
+for(const name of ['correct','wrong','complete'])icons.set('/audio/effects/'+name+'.wav','audio/wav')
 for(const path of lessonAudio)icons.set(path,'audio/mpeg')
 const server=createServer(async(req,res)=>{
  try{

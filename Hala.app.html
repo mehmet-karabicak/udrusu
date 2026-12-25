@@ -560,7 +560,7 @@ function accountRoute(){
 }
 window.addEventListener('hashchange',accountRoute)
 function premium(){box('udrusu Premium','<p>Premium is planned. There’s no paid subscription or checkout yet. Your reading settings and all current course features remain available for free.</p>'+btn('Back to account','profile()'))}
-async function logout(){await flush();try{await call('logout');try{sessionStorage.removeItem('udrusu.dashboardSeen')}catch{};history.replaceState(null,'',location.pathname);reload()}catch(e){($('accError')||$('memberError')).textContent=e.message}}
+async function logout(){await flush();try{await call('logout');try{sessionStorage.removeItem('udrusu.dashboardFlight')}catch{};history.replaceState(null,'',location.pathname);reload()}catch(e){($('accError')||$('memberError')).textContent=e.message}}
 function security(del=false){
 box(del?'Delete your account?':'Change your password',(del?'<p>This permanently removes your account, progress and study history from udrusu. You can export a copy first.</p>':'')+field(del?'password':'current','Current password','password','autocomplete=current-password')+(del?'':field('password','New password','password','minlength=12 autocomplete=new-password')),del?'Permanently delete account':'Save password',async f=>{
 await flush();const a=await call(del?'delete':'password',f);if(a.recovery)sessionStorage.setItem('recovery:'+user.id,a.recovery);reload()})
@@ -8207,7 +8207,56 @@ function revealNext(desk,distance){
  }
  glide=requestAnimationFrame(step)
 }
+const effects={}
+let muted=false
+try{muted=localStorage.getItem('udrusu.muteEffects')==='yes'}catch{}
+function cue(name){
+ if(muted)return
+ const sound=effects[name]??=new Audio('/audio/effects/'+name+'.wav')
+ sound.volume=name==='complete'?.65:.48
+ sound.currentTime=0
+ sound.play().catch(()=>{})
+}
+function exerciseTools(){
+ const tools=document.createElement('div')
+ tools.className='exerciseTools'
+ const reset=document.createElement('button'),toggle=document.createElement('button')
+ reset.textContent='↺  Reset set'
+ reset.onclick=()=>{
+  const dialog=document.createElement('dialog')
+  dialog.className='resetPrompt'
+  dialog.setAttribute('aria-labelledby','resetTitle')
+  dialog.innerHTML='<form method="dialog"><h2 id="resetTitle">Restart Set '+num(lesson)+'?</h2><p>You’ll return to question 1 with a fresh score. Previous completions and your best score will stay saved.</p><div><button autofocus value="cancel">Cancel</button><button class="go" value="reset">Reset set</button></div></form>'
+  document.body.append(dialog)
+  dialog.onclose=()=>{
+   dialog.remove()
+   if(dialog.returnValue!=='reset'||!reset.isConnected)return
+   past=[];cursor=score=attempts=0
+   queue=course[lesson][6].map((_,i)=>i)
+   show()
+   const title=el('desk').querySelector('section h1')
+   title.tabIndex=-1;title.focus({preventScroll:true})
+  }
+  dialog.showModal()
+ }
+ function icon(){
+  toggle.title=muted?'Enable sound effects':'Mute sound effects'
+  toggle.setAttribute('aria-label',toggle.title)
+  toggle.innerHTML='<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path d="'+(muted?'M16 10l5 5m0-5-5 5':'M16 9q3 3 0 6M19 6q6 6 0 12')+'"/></svg>'
+ }
+ toggle.onclick=()=>{
+  muted=!muted
+  if(muted)Object.values(effects).forEach(a=>a.pause())
+  try{localStorage.setItem('udrusu.muteEffects',muted?'yes':'no')}catch{}
+  icon()
+ }
+ icon()
+ tools.append(toggle,reset)
+ el('desk').querySelector('nav>span:last-child').replaceWith(tools)
+}
+
 function shell(content,exercise=false){
+ document.querySelector('.stampFlight')?.remove()
 stopExample()
 stopGlide()
 document.body.className=exercise?'studying exercising':'studying'
@@ -8215,6 +8264,7 @@ el('studyBar').classList.toggle('trialMode',!acct.active);el('lessonToggle').set
 el('menuToggle').setAttribute('aria-expanded','false')
 el('syllabus').innerHTML=acct.active?previewMenu()+outlines.map((_,j)=>outline(j,true)).join(''):''
 el('desk').innerHTML='<nav class=row><span>Lesson '+(1+Math.floor(lesson/4))+'　 /　 Set '+num(lesson)+'</span><span>'+Object.keys(saved).length+' of '+course.length+' complete</span></nav>'+(previewing?'<div class=previewNotice>Admin preview · Practice won’t be saved. <button onclick="grammar.home()">Exit preview ↗</button></div>':'')+'<section>'+content+'</section>'
+if(exercise)exerciseTools()
 el('desk').scrollTo({top:0,behavior:'instant'})
 if(matchMedia('(min-width:801px)').matches){
  const rail=el('syllabus'),active=rail.querySelector('.current')
@@ -8299,6 +8349,7 @@ if(kind==='build'){correct=picks.map(i=>items[i]).join(' ')===text;solution=text
 if(kind==='pick'){correct=picks.slice().sort().join()===a.join();solution=a.map(i=>items[i]).join(' · ')}
 if(kind==='type'){solution=q[7]||text;correct=arabicAnswer(el('entry').value,solution)}
 checked=true
+cue(correct?'correct':'wrong')
 H.log(lesson,queue[0],correct,attempts>=6);if(correct&&attempts<6)score++;if(queue.length>1||!correct)acct.remember(lesson,[...queue.slice(1),...(correct?[]:[queue[0]])],score,attempts+1)
 el('task').querySelectorAll('button,input').forEach(b=>b.disabled=true)
 el('response').className=correct?'':'miss'
@@ -8312,15 +8363,47 @@ const bottom=Math.min(desk.getBoundingClientRect().bottom,viewport?viewport.offs
 const overflow=nextButton.getBoundingClientRect().bottom-bottom
 if(overflow>0)revealNext(desk,overflow+20)
 }
+function celebrateSet(){
+ cue('complete')
+ const section=el('desk').querySelector('section')
+ const badge=document.createElement('div')
+ badge.className='setAward'
+ badge.setAttribute('aria-hidden','true')
+ badge.innerHTML='<div class="awardLine"></div><div class="awardSeal"></div><div class="awardLine"></div>'
+ section.prepend(badge)
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ const seal=badge.querySelector('.awardSeal')
+ const perfect=score===6
+ const count=perfect?24:16
+ const width=Math.min(300,badge.clientWidth*.45)
+ for(let i=0;i<count;i++){
+  const angle=2*Math.PI*i/count
+  const star=document.createElement('i')
+  const distance=.65+.35*((i*7)%11)/10
+  const x=width*Math.cos(angle)*distance,y=90*Math.sin(angle)*distance
+  const size=i%3===0?20:11
+  star.style.cssText='width:'+size+'px;height:'+size+'px'
+  badge.append(star)
+  const burst=star.animate([
+   {opacity:0,transform:'scale(.15)'},
+   {opacity:1,offset:.18},
+   {opacity:.95,transform:'translate('+x*.8+'px,'+y*.8+'px) rotate(90deg)',offset:.55},
+   {opacity:0,transform:'translate('+x+'px,'+(y+18)+'px) rotate(160deg) scale(.2)'}
+  ],{delay:210+(i%5)*32,duration:850+(i%4)*85,easing:'ease-out',fill:'both'})
+  burst.onfinish=()=>star.remove()
+ }
+}
+
 function finish(){
 if(previewing)return shell('<small>Preview complete</small><h1>'+course[lesson][0]+'</h1><footer>'+btn('Back to dashboard','home()')+(course[lesson+1]?btn('Preview next set →','begin('+(lesson+1)+',true)','go'):'')+'</footer>')
 acct.remember(-1,[],0,0)
 saved[lesson]={best:Math.max(score,saved[lesson]?.best||0)}
 let message=''
 try{acct.store.setItem(key,JSON.stringify(saved))}catch{message='Progress is available in this tab only.'}
-if(!acct.active){shell('<small>Free lesson complete</small><h1>Your first Arabic sentence</h1><p>You solved all six exercises. '+score+' were correct on the first try.</p><p>Create an account to keep this progress, start your vocabulary bank and unlock the next set.</p><button class=go onclick="acct.auth()">Create free account →</button>');return}
+if(!acct.active){shell('<small>Free lesson complete</small><h1>Your first Arabic sentence</h1><p>You solved all six exercises. '+score+' were correct on the first try.</p><p>Create an account to keep this progress, start your vocabulary bank and unlock the next set.</p><button class=go onclick="acct.auth()">Create free account →</button>');celebrateSet();return}
 let next=H.path()
 shell('<small>'+ (next===-7?'Book 1 complete':'Set complete')+'</small><h1>'+course[lesson][0]+'</h1><div class=studytext>You solved all six exercises. '+score+' of 6 were correct on the first try.</div><p>'+message+'</p>'+'<button onclick="H.note('+lesson+')">Grammar note</button>'+btn('View vocabulary bank','bank('+lesson+')')+'<details><summary>Review the rule</summary>'+notes()+'</details><footer>'+btn('Repeat set','begin('+lesson+')')+(next===-7?btn('Back to course →','home()','go'):next<0?'<button class=go onclick="H.resume()">Checkpoint '+(-next)+' →</button>':btn('Set '+num(next)+' →','begin('+next+')','go'))+'</footer>')
+celebrateSet()
 }
 window.grammar={get previewing(){return previewing},bank,fold:(j,node)=>expanded[j]=!node.parentNode.open,browse,home,begin:beginLesson,show,select,type}
 const H=window.H=(()=>{
@@ -9035,6 +9118,7 @@ grade(arabicAnswer(e.value,t.b))
 function solution(t){return t.kind==='vowel'?arabic(t.a+t.b):t.kind==='match'?t.a.split('|').map((x,i)=>'<p>'+x+' — '+t.b.split('|')[i]+'</p>').join(''):arabic(t.b)}
 function grade(ok){
 if(locked)return
+cue(ok?'correct':'wrong')
 locked=true;let t=run[pos],k=t.key||'g'+t.set,id=t.err||[k,t.kind,t.b].join(':')
 if(ok&&mode==='Daily reading')state.readDate=today();if(!ok){fail.push(t);state.errors[id]={task:t,set:t.set}}
 else if(!assisted)delete state.errors[id]
@@ -9306,10 +9390,63 @@ const list=[production(i,0),production(i,1),...special.filter(t=>t.set===i),...g
 start(shuffle(list),'Grammar · Set '+num(i))
 }
 
+function stampFlight(){
+ const layer=document.createElement('div')
+ layer.className='stampFlight'
+ layer.setAttribute('aria-hidden','true')
+ const w=innerWidth,h=innerHeight,small=w<650,size=Math.min(w*.18,h*.14,116)
+ const star='/favicon.svg?v=stamp1'
+ const paths=[
+ 'M-10 68 C20 70 19 5 50 49 S85 103 111 36',
+ 'M106 18 C69 4 85 96 50 49 S12 31 -9 57',
+ 'M22 -8 C9 27 87 30 50 49 S-7 84 39 111',
+ 'M82 110 C101 73 14 74 50 49 S111 26 64 -10'
+ ]
+ const words=['عِلْمٌ','قَلَمٌ','كِتَابٌ','نُورٌ','حِكْمَةٌ','لُغَةٌ']
+ const positions=small?[[26,20],[75,79],[74,29],[25,70]]:[[19,31],[81,70],[70,19],[30,82],[14,63],[86,37]]
+ const scale=2200/1700
+ layer.style.setProperty("--flight-scale",scale)
+ layer.innerHTML='<svg width="100%" height="100%" viewBox="0 0 '+w+' '+h+'">'+paths.map((d,i)=>{
+  let n=0
+  const path=d.replace(/-?\d+/g,x=>Number(x)*(n++%2?h:w)/100)
+  return '<path d="'+path+'" fill="none" stroke="#f7d386" stroke-width="'+(i<2?1.8:1)+'" pathLength="100" stroke-linecap="round" stroke-dasharray="24 100" stroke-dashoffset="24"/><g><image href="'+star+'" x="-24" y="-24" width="48" height="48"/></g>'
+ }).join('')+'</svg><div class="flightSeal"></div>'+positions.map(([x,y],i)=>'<span lang="ar" dir="rtl" style="left:'+x+'%;top:'+y+'%">'+words[i]+'</span>').join('')
+ document.body.append(layer)
+ const seal=layer.querySelector('.flightSeal')
+ seal.style.width=size+'px'
+ const play=(node,frames,duration,delay=0)=>node.animate(frames,{duration:duration*scale,delay:delay*scale,fill:'both'})
+ const fade=play(layer,[{opacity:0},{opacity:1,offset:.09},{opacity:1,offset:.72},{opacity:0}],1700)
+ fade.onfinish=()=>layer.remove()
+ const curves=[...layer.querySelectorAll('path')].map((path,i)=>{
+  const stamp=path.nextElementSibling
+  const delay=i*66
+  for(const node of [path,stamp])play(node,[{opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.78},{opacity:0}],1190,delay)
+  return {path,stamp,delay,length:path.getTotalLength()}
+ })
+ layer.querySelectorAll('span').forEach((node,i)=>play(node,[
+  {opacity:0,transform:'translate(-50%,-20%) scale(.76)'},
+  {opacity:1,transform:'translate(-50%,-50%) scale(1)',offset:.32},
+  {opacity:1,offset:.62},
+  {opacity:0,transform:'translate(-50%,-85%) scale(1.08)'}
+ ],870,70+i*83))
+ play(seal,[{opacity:0,transform:'scale(.15) rotate(-90deg)'},{opacity:1,transform:'scale(1.14) rotate(6deg)',offset:.42},{opacity:1,transform:'scale(1) rotate(0deg)',offset:.7},{opacity:0,transform:'scale(.7)'}],1000,470)
+ function tick(){
+  if(!layer.isConnected)return
+  const elapsed=fade.currentTime/scale
+  curves.forEach(({path,stamp,delay,length},i)=>{
+   const t=Math.max(0,Math.min(1,(elapsed-delay)/1190))
+   const p=path.getPointAtLength(length*t)
+   path.setAttribute('stroke-dashoffset',24-100*t)
+   stamp.setAttribute('transform','translate('+p.x+' '+p.y+') rotate('+((i%2?-1:1)*t*280)+') scale('+((small ? .72 : 1)*(i<2?1:.68))+')')
+  })
+  if(elapsed<1450)requestAnimationFrame(tick)
+ }
+ requestAnimationFrame(tick)
+}
 let greeted=false
 function welcomeDashboard(hub){
  if(greeted)return
- const key='udrusu.dashboardSeen'
+ const key='udrusu.dashboardFlight'
  try{if(sessionStorage.getItem(key)){greeted=true;return}}catch{}
  const observer=new IntersectionObserver(entries=>{
   if(!entries.some(e=>e.isIntersecting)||getComputedStyle(hub).visibility==='hidden')return
@@ -9318,7 +9455,7 @@ function welcomeDashboard(hub){
   greeted=true
   try{sessionStorage.setItem(key,'1')}catch{}
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
-  hub.querySelectorAll('.afwelcome,.afnext,.afstats,.focusGrid').forEach(node=>node.classList.add('firstVisit'))
+  stampFlight()
  })
  observer.observe(hub)
 }
@@ -9939,15 +10076,44 @@ body{--ink:#102d28;--vellum:#faf6eb;--rule:#d6c9ac;--brass:#d8bf83;--arabic:Amir
 #hub .afdash{gap:0;border-block:1px solid var(--rule)}
 #hub .afnext,#hub .afstats{border-radius:0;border:none;padding:clamp(24px,3vw,42px)}
 #hub .afnext{background:var(--ink);position:relative;color:var(--vellum)}
-@media (prefers-reduced-motion:no-preference){
- @keyframes dashboardArrival{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
- @keyframes stampArrival{from{opacity:0;transform:rotate(-45deg) scale(.55)}70%{opacity:1;transform:rotate(3deg) scale(1.07)}to{transform:none}}
- #hub .firstVisit{animation:dashboardArrival .48s cubic-bezier(.2,.75,.22,1) backwards}
- #hub .afnext.firstVisit{animation-delay:75ms}
- #hub .afstats.firstVisit{animation-delay:135ms}
- #hub .focusGrid.firstVisit{animation-delay:190ms}
- #hub .afnext.firstVisit::before{animation:stampArrival .65s .1s cubic-bezier(.2,.75,.22,1) backwards}
+#desk .exerciseTools{display:flex;align-items:center;gap:4px}
+#desk .exerciseTools button{background:transparent;display:inline-flex;align-items:center;justify-content:center;color:inherit;font:inherit;min-width:40px;min-height:42px;padding:0 6px;border:0;box-shadow:none;white-space:nowrap}
+#desk .exerciseTools svg{width:19px}
+#desk .exerciseTools button:last-child{padding-right:0}
+.resetPrompt{width:min(400px,90vw);padding:26px;border:1px solid var(--rule);border-radius:14px;background:#faf8f1;color:#15352d}
+.resetPrompt::backdrop{background:#061e19a6}
+.resetPrompt h2{font:500 32px Newsreader,serif;margin:0}
+.resetPrompt p{font-size:17px;line-height:1.55;margin:16px 0 24px}
+.resetPrompt form div{display:flex;align-items:center;justify-content:space-between}
+.resetPrompt button{font-size:16px;padding:12px 16px;color:inherit}
+.resetPrompt button.go{background:#164c41;color:white}
+.night .resetPrompt{background:var(--panel);color:var(--text);border-color:var(--line)}
+.night .resetPrompt button.go{background:var(--gold);color:var(--page)}
+@media(max-width:420px){#desk>nav:has(.exerciseTools){padding:4px 0;flex-wrap:wrap;gap:2px}}
+
+#desk .setAward{position:relative;display:flex;align-items:center;justify-content:center;gap:18px;height:96px;margin:0 0 20px;pointer-events:none;isolation:isolate;color:#aa7928}
+.night #desk .setAward{color:var(--gold)}
+.setAward .awardSeal{position:relative;width:70px;height:70px;background:var(--seal) center/82% no-repeat;z-index:1}
+.setAward .awardLine{height:1px;flex:1;background:linear-gradient(90deg,transparent,currentColor);transform-origin:right}
+.setAward .awardLine:last-of-type{background:linear-gradient(90deg,currentColor,transparent);transform-origin:left}
+.setAward i{position:absolute;background:currentColor;mask:var(--seal) center/contain no-repeat}
+@media(prefers-reduced-motion:no-preference){
+ .setAward .awardSeal{animation:sealPress .67s cubic-bezier(.22,.72,.29,1) both}
+ .setAward .awardLine{animation:awardThread .75s .23s cubic-bezier(.12,.8,.3,1) backwards}
+ @keyframes sealPress{0%{opacity:0;transform:scale(1.8) rotate(-55deg)}35%{opacity:1;transform:scale(.84) rotate(4deg)}65%{transform:scale(1.07) rotate(-2deg)}100%{transform:none}}
+ @keyframes awardThread{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 }
+
+.stampFlight{position:fixed;inset:0;z-index:9999;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 50% 49%,#154439,#071e1c 82%);color:#fff0c9}
+.stampFlight>svg{position:absolute;inset:0;width:100%;height:100%}
+.stampFlight span{position:absolute;font:clamp(32px,5vw,76px)/1.65 Amiri,serif;white-space:nowrap;text-shadow:0 2px 14px #08211d}
+.stampFlight .flightSeal{position:absolute;left:50%;top:49%;translate:-50% -50%;aspect-ratio:1;background:var(--seal) center/contain no-repeat;filter:drop-shadow(0 0 18px #ffda855c)}
+@media (prefers-reduced-motion:no-preference){
+ .flightSeal::before,.flightSeal::after{content:'';position:absolute;inset:0;border:1px solid #ffdf90;border-radius:50%;animation:stampRipple calc(.76s * var(--flight-scale)) calc(.7s * var(--flight-scale)) ease-out both}
+ .flightSeal::after{animation-delay:calc(.82s * var(--flight-scale))}
+ @keyframes stampRipple{from{opacity:.85;transform:scale(.6)}to{opacity:0;transform:scale(2.6)}}
+}
+@media(prefers-reduced-motion:reduce){.stampFlight{display:none}}
 #hub .afnext:before{display:block;float:right;width:36px;height:36px;margin:0 0 8px 12px}
 #hub .afnext .go{background:var(--brass);color:var(--ink)}
 #hub .afnext .go:hover{background:#eed69d}
