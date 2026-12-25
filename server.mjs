@@ -132,7 +132,18 @@ if(!data||typeof data!=='object'||Array.isArray(data))fail('Invalid record.')
  if(key.startsWith('halaMadina'))for(const [i,val] of Object.entries(data))if(!int(+i,91)||(key.endsWith('Started')?val!==true:!int(val?.best,6)))fail('Invalid lesson record.')
  if(key==='halaStudy2'){
  for(const k of ['cards','errors','tests','known','stars'])if(data[k]!==undefined&&(!data[k]||typeof data[k]!=='object'||Array.isArray(data[k])))fail('Invalid reviews.')
+ if(data.attempts!==undefined){
+  if(!data.attempts||typeof data.attempts!=='object'||Array.isArray(data.attempts))fail('Invalid checkpoint progress.')
+  for(const [n,d] of Object.entries(data.attempts)){
+   if(!/^[1-6]$/.test(n)||!Array.isArray(d?.questions)||d.questions.length!==20||!Array.isArray(d.marks)||d.marks.length>=20||d.marks.some(m=>typeof m!=='boolean'))fail('Invalid checkpoint progress.')
+   for(const t of d.questions){
+    if(!int(t?.set,91)||Math.floor(t.set/16)!==Number(n)-1||!['tiles','write','change','fix','select','match','vowel'].includes(t.kind)||![t.prompt,t.b,t.reason].every(v=>typeof v==='string')||t.a!=null&&typeof t.a!=='string')fail('Invalid checkpoint question.')
+    if(['tiles','select'].includes(t.kind)&&(!Array.isArray(t.options)||t.options.length<2||!t.options.every(v=>typeof v==='string')))fail('Invalid checkpoint options.')
+   }
+  }
+ }
  for(const item of Object.values(data.errors||{}))if(!int(item?.set,91)||(!item.task&&!int(item.n,5)))fail('Invalid review item.')
+ for(const {report:r} of Object.values(data.tests||{}))if(r&&(!Array.isArray(r.sets)||r.sets.length!==20||!r.sets.every(i=>int(i,91))||!Array.isArray(r.marks)||r.marks.length!==20||!r.marks.every(m=>typeof m==='boolean')||!int(r.date,8640000000000000)))fail('Invalid report card.')
  for(const test of Object.values(data.tests||{}))if(!int(test?.best,20)||!Array.isArray(test.failed))fail('Invalid checkpoint.')
  }
  if(/"(__proto__|constructor|prototype)"\s*:/.test(JSON.stringify(data)))fail('Invalid record.')

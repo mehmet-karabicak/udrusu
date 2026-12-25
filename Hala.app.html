@@ -818,7 +818,7 @@ if(user){let k='recovery:'+user.id,code=sessionStorage.getItem(k);if(code){codeV
 }catch(e){document.documentElement.style.visibility='visible';$('syncNote').textContent='Could not load udrusu. Check that the local server is running, then refresh.'}
 }
 window.addEventListener('DOMContentLoaded',boot)
-return {get admin(){return user?.courseAdmin===true},get plan(){return pref},display:text=>strip(text,pref.vowels),revisit:()=>{draft=null;onboard()},discover,hintDemo,glossDemo,pickGoal,previous,onboard,store,resendCode,verifyAccount,auth,logout,profile,security,premium,settings,dismiss,trial,backup,transfer,resetSizes,decorate,remember,resume,get active(){return !!user}}
+return {get learnerName(){return user?.name||''},async syncProgress(){await flush();return !failed&&!pending},get admin(){return user?.courseAdmin===true},get plan(){return pref},display:text=>strip(text,pref.vowels),revisit:()=>{draft=null;onboard()},discover,hintDemo,glossDemo,pickGoal,previous,onboard,store,resendCode,verifyAccount,auth,logout,profile,security,premium,settings,dismiss,trial,backup,transfer,resetSizes,decorate,remember,resume,get active(){return !!user}}
 })()
 </script>
 <style>
@@ -8971,8 +8971,40 @@ special[16].b="تِلْكَ سَيَّارَةٌ"
 special[17].b="تِلْكَ سَاعَةُ بِلَالٍ"
 gapPractice[35].reason="حَقِيبَةٌ is feminine, so three loses ة. The counted plural حَقَائِبَ is a diptote and takes fatḥah in the genitive."
 function production(i,v=0){const p=pairs[i];const model=p[v*2+1],example=course[i][6].find(q=>q[0]==='build'&&q[3]===model);return task(i,'write',(i===10?'':'Translate into Arabic. ')+p[v*2],null,model,example?.[5]||p[4])}
+function foundationExam(variant){
+ const distractors=['ذَلِكَ','ذَلِكَ','هَذَا','ذَلِكَ','هَذَا','ذَلِكَ','وَبَيْتٌ','وَهَذَا',null,'الْقَلَمُ',null,null,'مِنْ','مَا','فِي','عَلَى']
+ function build(t,extra){
+  const parts=t.b.split(' ')
+  const options=shuffle([...parts,extra])
+  if(options.slice(0,-1).join(' ')===t.b)options.reverse()
+  return {...t,kind:'tiles',options}
+ }
+ const list=distractors.map((extra,i)=>extra?build(production(i,variant),extra):production(i,variant))
+ list.push(build(task(13,'tiles','Translate into Arabic. “She is in the house.” Begin with “she”.',null,'هِيَ فِي الْبَيْتِ','هِيَ refers to her. The noun after فِي takes a kasrah.'),'هُوَ'))
+ for(const id of [2,9,12])list.push({...special.find(t=>t.set===id)})
+ return shuffle(list)
+}
+let placed=[]
+function drawTiles(){
+ const t=run[pos]
+ const tile=i=>button(esc(t.options[i]),'tile('+i+')','arab')
+ el('cpBuilt').innerHTML=placed.map(tile).join('')
+ el('cpPool').innerHTML=t.options.map((_,i)=>placed.includes(i)?'':tile(i)).join('')
+ const full=placed.length===t.options.length-1
+ el('markAF').disabled=!full
+ el('cpPool').querySelectorAll('button').forEach(b=>b.disabled=full)
+}
+function tile(i){
+ if(locked)return
+ if(placed.includes(i))placed=placed.filter(x=>x!==i)
+ else if(placed.length<run[pos].options.length-1)placed.push(i)
+ else return
+ drawTiles()
+}
+
 function exam(n){
 let start=checkpoints[n-2]?.end||0,variant=(state.tests[n]?.tries||0)%2
+if(n===1)return foundationExam(variant)
 if(n>=4){
  const end=checkpoints[n-1].end
  const ids=shuffle(Array.from({length:end-start},(_,j)=>start+j))
@@ -8993,11 +9025,14 @@ return shuffle([...base,...mix.slice(4,8)])
 let run=[],pos=0,fail=[],mode='',test=0,locked=false,assisted=false,filter='',category='',unit='',search='',visible=[],activeVerse=0
 const dlg=()=>el('studio')
 let bankObserver
-function panel(title,html){
+function panel(title,html,full=false,playing=false){
 bankObserver?.disconnect()
 stopGlide();let d=dlg()
-d.setAttribute('aria-label',title);d.innerHTML='<div class="row cap"><small>udrusu　 /　 '+title+'</small>'+button('Close ×','close()')+'</div>'+html+'<div role=status id=afNotice>'+(warning?'Browser storage unavailable. Changes are temporary.':'')+'</div>'
+d.classList.toggle('cpPage',full)
+d.oncancel=full?e=>{e.preventDefault();playing?leaveTest():done()}:null
+d.setAttribute('aria-label',title);d.innerHTML='<div class="row cap"><small>udrusu　 /　 '+title+'</small>'+(full?'<span id=cpSave role=status></span>'+button(playing?'Save &amp; exit':'Dashboard',playing?'leaveTest()':'done()'):button('Close ×','close()'))+'</div>'+html+'<div role=status id=afNotice>'+(warning?'Browser storage unavailable. Changes are temporary.':'')+'</div>'
 if(!d.open)d.showModal()
+if(full){const titleNode=d.querySelector('h1,h2');if(titleNode){titleNode.tabIndex=-1;titleNode.focus({preventScroll:true})}}
 d.scrollTop=0
 }
 function close(){bankObserver?.disconnect();stopGlide();dlg().close()}
@@ -9053,29 +9088,85 @@ start(shuffle(list).slice(0,12),'Practice')
 }
 function checkpoint(n){
 const c=state.tests[n],ok=complete(n)
-return '<button class="afrow checkpoint" '+(!ok?'disabled':'onclick="H.take('+n+')"')+'><div><strong>Checkpoint '+(roman[n]+' · '+checkpoints[n-1].title)+'</strong><br><span>'+(ok?(passed(n)?'Passed · Best '+c.best+'/20':c?'Try again · Best '+c.best+'/20':'20 questions · Pass with 16'):'Finish Lessons '+((1+(checkpoints[n-2]?.end||0)/4)+'–'+checkpoints[n-1].end/4)+' to unlock')+'</span></div>'+(ok?'→':'○')+'</button>'
+return '<button class="afrow checkpoint" '+(!ok?'disabled':'onclick="H.take('+n+')"')+'><div><strong>Checkpoint '+(roman[n]+' · '+checkpoints[n-1].title)+'</strong><br><span>'+(ok?(state.attempts[n]?'In progress · '+state.attempts[n].marks.length+'/20':passed(n)?'Passed · Best '+c.best+'/20':c?'Try again · Best '+c.best+'/20':'20 questions · Pass with 16'):'Finish Lessons '+((1+(checkpoints[n-2]?.end||0)/4)+'–'+checkpoints[n-1].end/4)+' to unlock')+'</span></div>'+(ok?'→':'○')+'</button>'
+}
+state.attempts??={}
+let syncTicket=0
+async function checkpointSync(){
+ const ticket=++syncTicket
+ const note=el('cpSave')
+ if(note)note.textContent='Saving…'
+ const ok=await acct.syncProgress()
+ if(ticket===syncTicket&&el('cpSave'))el('cpSave').textContent=ok?'Saved to account':'Not synced. Check your connection before leaving.'
+ return ok
 }
 function take(n){
-if(!complete(n))return
-const failed=state.tests[n]?.failed||[]
-panel('Checkpoint '+n,'<h1>'+(checkpoints[n-1].title)+'</h1><p>20 questions · 16 correct to pass. Type answers without vowel marks unless the question asks for an ending. Use the built-in keyboard if needed. Closing stops this attempt.</p>'+button('Begin checkpoint →','beginTest('+n+')','go')+(failed.length?'<h2>Revisit these sets</h2>'+[...new Set(failed.map(t=>t.set))].map(i=>button(course[i][0],'lesson('+i+')')).join('')+button('Practise missed questions','repair('+n+')','go'):''))
+ if(!complete(n))return
+ const draft=state.attempts[n],c=state.tests[n],failed=c?.failed||[]
+ const count=draft?.marks.length||0
+ const info=draft?'In progress · '+count+' of 20 answered':'20 questions · 16 correct to pass'
+ const label=draft?'Resume checkpoint':'Begin checkpoint'
+ panel('Checkpoint '+n,'<div class=cpStart><small>Madina Book 1　 /　 Lessons '+((checkpoints[n-2]?.end||0)/4+1)+'–'+checkpoints[n-1].end/4+'</small><h1>'+checkpoints[n-1].title+'</h1><h2>'+info+'</h2><progress value="'+count+'" max="20"></progress><p>Each submitted answer is saved to your account. You can continue on another device once it’s synced.</p><div class=cpActions>'+button((!draft&&c?'Retake checkpoint':label)+' →','beginTest('+n+')','go')+(draft?button('Restart checkpoint','restartTest('+n+')'):'')+button('Return to dashboard','done()')+'</div>'+(c?.report?button('View latest report card','lastReport('+n+')'):'')+(failed.length?'<h2>Previous attempt</h2>'+button('Practise missed questions','repair('+n+')'):'')+'</div>',true)
 }
+function restartTest(n){
+ const d=document.createElement('dialog')
+ d.className='resetPrompt'
+ d.setAttribute('aria-labelledby','cpConfirm')
+ d.innerHTML='<form method="dialog"><h2 id=cpConfirm>Restart checkpoint '+n+'?</h2><p>This will discard the current attempt and start at question 1. Your completed attempts and best score will stay saved.</p><div><button autofocus value="cancel">Cancel</button><button value="restart" class=go>Restart</button></div></form>'
+ document.body.append(d)
+ d.onclose=()=>{d.remove();if(d.returnValue==='restart'){delete state.attempts[n];beginTest(n)}}
+ d.showModal()
+}
+function beginTest(n){
+ if(!complete(n))return
+ const d=state.attempts[n] ??= {questions:exam(n),marks:[]}
+ run=d.questions;mode='Checkpoint '+n;test=n;pos=d.marks.length
+ fail=run.filter((_,i)=>d.marks[i]===false)
+ save();render()
+}
+async function leaveTest(){
+ if(await checkpointSync())done()
+ else if(confirm('Your progress has not synced. Leave anyway? Another device may still show an older attempt.'))done()
+}
+function lastReport(n){
+ const c=state.tests[n]
+ if(c?.report)reportCard(n,c.report.marks)
+}
+function reportCard(n,marks){
+ const c=state.tests[n],right=marks.filter(Boolean).length,passedNow=right>=16
+ const sections=[...new Set(c.report.sets.map(i=>Math.floor(i/4)))].sort((a,b)=>a-b)
+ const rows=sections.map(unit=>{
+  const questions=c.report.sets.map((set,i)=>Math.floor(set/4)===unit?i:-1).filter(i=>i>=0)
+  const earned=questions.filter(i=>marks[i]).length
+  return '<tr><th scope=row><small>Lesson '+(unit+1)+'</small><br>'+esc(outlines[unit][0])+'</th><td>'+questions.map(i=>'<span class="cpDot '+(marks[i]?'hit':'miss')+'" aria-hidden=true>'+(marks[i]?'✓':'×')+'</span>').join('')+'</td><td>'+earned+' / '+questions.length+'</td></tr>'
+ }).join('')
+ const message=passedNow?(n===6?'You’ve completed Madina Book 1.':'You can continue to Lesson '+(checkpoints[n-1].end/4+1)+'.'):'You need '+(16-right)+' more correct '+(right===15?'answer':'answers')+' to pass.'
+ panel('Checkpoint '+n+' · Results','<article class=cpCard><small>Madina Book 1　 /　 Report card</small><div class=cpByline>'+esc(acct.learnerName)+'　 ·　 '+new Date(c.report.date).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'</div><h1>'+checkpoints[n-1].title+'</h1><div class=cpScore><div><strong>'+right+' / 20</strong>　'+right*5+'%</div><b>'+(passedNow?'Passed':'Try again')+'</b></div><p>'+message+'</p><table><thead><tr><th>Lesson</th><th>Answers</th><th>Score</th></tr></thead><tbody>'+rows+'</tbody></table><p>Attempt '+c.tries+' · Best '+c.best+'/20 · Pass 16/20</p></article><div class=cpActions>'+(c.failed.length?button('Practise mistakes','repair('+n+')','go'):'')+button('Return to dashboard','done()',c.failed.length?'':'go')+button('Checkpoint details','take('+n+')')+'</div>',true)
+}
+
+
+
+
+
 function repair(n){start(state.tests[n].failed,'Targeted practice')}
-function beginTest(n){if(complete(n))start(exam(n),'Checkpoint '+n,n)}
+
 const keyboard='ابتثجحخدذرزسشصضطظعغفقكلمنهويأإآؤئءةى'
-let matchLeft=-1,matchMap=[],matchOrder=[],mistIndex=-1
+let matchLeft=-1,matchMap=[],matchOrder=[]
 function render(){
 if(pos>=run.length)return results()
 let t=run[pos],k=t.kind,body=''
 const spacing=k==='fix'&&t.a==='بيت و كتاب'
 if(spacing)t={...t,prompt:'The Arabic phrase for “a house and a book” has one extra space. Delete that space in the box below.'}
-locked=false;assisted=false;matchLeft=-1;matchMap=[];mistIndex=-1
-let head={recall:'Recall the word',recognize:'Recognize the word',fix:spacing?'Fix the spacing':'Find the error',vowel:'Place the ending',match:'Match the pairs',change:'Transform the sentence',write:'Write in Arabic',select:'Choose one answer',flash:'Flashcards'}[k]
-if(k==='match'){
+locked=false;assisted=false;matchLeft=-1;matchMap=[]
+let head={tiles:'Build the sentence',recall:'Recall the word',recognize:'Recognize the word',fix:spacing?'Fix the spacing':'Find the error',vowel:'Place the ending',match:'Match the pairs',change:'Transform the sentence',write:'Write in Arabic',select:'Choose one answer',flash:'Flashcards'}[k]
+if(k==='tiles'){
+ placed=[]
+ body='<p>Choose the tiles in order, leaving one unused. Tap a tile again to return it.</p><div class=cpTiles id=cpBuilt dir=rtl lang=ar></div><div class=cpTiles id=cpPool dir=rtl lang=ar></div>'
+}else if(k==='match'){
 matchOrder=shuffle([0,1,2]);if(matchOrder.every((x,i)=>x===i))matchOrder.reverse()
 body='<div class=afpairs>'+t.a.split('|').map((a,i)=>button(a,'pair('+i+',0)','arab')+button(t.b.split('|')[matchOrder[i]],'pair('+i+',1)')).join('')+'</div><p id=pairInfo>Choose Arabic, then English. Select a pair again to change it.</p>'
 }else if(spacing){body=''}else if(k==='fix'){
-body='<p>Write the corrected sentence below. You can tap a word to highlight it while you edit.</p><div class="fixWords" dir=rtl>'+t.a.split(' ').map((w,i)=>button(w,'spot('+i+')','arab')).join('')+'</div>'
+body='<p>Write the corrected sentence below.</p><div class="arab fixWords" dir="rtl" lang="ar">'+esc(t.a)+'</div>'
 }else if(t.a)body=arabic(t.a)
 if(k==='vowel')body+='<div class=afkeys>'+['ُ','َ','ِ','ٌ','ً','ٍ'].map((v,i)=>button('ـ'+v,'vowel('+i+')','arab')).join('')+'</div>'
 if(k==='select'&&t.a&&t.a.includes('___'))body=body.replace('___','<span style="display:inline-block;width:2.2em;border-bottom:2px solid currentColor;vertical-align:baseline"></span>');
@@ -9085,7 +9176,9 @@ body+='<input id=answerAF dir=rtl lang=ar placeholder="…" aria-label="Arabic a
 if(!test&&k!=='recall'&&k!=='fix'&&record('g'+t.set).level<3)body+=button('Show a hint','hint()')+'<div id=helpAF></div>'
 }
 if(k==='flash')body+=button('Reveal translation','reveal()','go')
-panel(mode+' · '+(pos+1)+' / '+run.length,'<progress max="'+run.length+'" value="'+pos+'"></progress><h2>'+head+'</h2><div class=afprompt>'+t.prompt+'</div><div id=afbody>'+body+'</div><div id=outAF role=status aria-live=polite aria-atomic=true></div><footer>'+button('End session',test?'take('+test+')':'review()')+(k==='flash'?'':'<button id=markAF class=go onclick="H.mark()">Check answer</button>')+'</footer>')
+panel(mode+' · '+(pos+1)+' / '+run.length,'<progress max="'+run.length+'" value="'+pos+'"></progress><h2>'+head+'</h2><div class=afprompt>'+t.prompt+'</div><div id=afbody>'+body+'</div><div id=outAF role=status aria-live=polite aria-atomic=true></div><footer>'+(test?'':button('End session','review()'))+(k==='flash'?'':'<button id=markAF class=go onclick="H.mark()">Check answer</button>')+'</footer>',!!test,!!test)
+if(k==='tiles')drawTiles()
+if(test)checkpointSync()
 let input=el('answerAF');if(spacing){input.value=t.a;input.setAttribute('aria-label','Edit the spacing in the Arabic phrase');input.nextElementSibling.textContent='Keep all the letters in their original order.'}if(input)input.onkeydown=e=>{if(e.key==='Enter'&&!e.repeat){e.preventDefault();mark()}}
 }
 function keypress(i){
@@ -9100,7 +9193,6 @@ let parts=t.b.split(' ')
 el('helpAF').innerHTML=stage>=2?'First letter: '+t.b[0]:stage===1?'First word: '+parts[0]:shuffle(stage===0&&record('g'+t.set).tries>0?[...parts,...['قلم','كتاب','هذا'].filter(w=>!parts.includes(w)).slice(0,1)]:parts).map((w,i)=>button(w,'insert(this)','arab')).join(' ')
 }
 function insert(b){const e=el('answerAF');e.value=(e.value+' '+b.textContent).trim()}
-function spot(i){if(locked)return;mistIndex=mistIndex===i?-1:i;el('afbody').querySelectorAll('.fixWords button').forEach((b,j)=>{b.classList.toggle('selected',j===mistIndex);b.setAttribute('aria-pressed',j===mistIndex)})}
 function pair(i,col){
 if(!col){matchLeft=i;delete matchMap[i]}
 else if(matchLeft>=0){let old=matchMap.indexOf(i);if(old>=0)delete matchMap[old];matchMap[matchLeft]=i;matchLeft=-1}
@@ -9111,6 +9203,7 @@ function vowel(i){let t=run[pos],v='ًٌٍَُِ'[i];el('afbody').querySelector(
 function mark(){
 if(locked)return next()
 let t=run[pos],e=el('answerAF')
+if(t.kind==='tiles')return grade(placed.map(i=>t.options[i]).join(' ')===t.b)
 if(t.kind==='match'&&matchMap.filter(x=>x!==undefined).length===3)return grade(matchMap.every((n,i)=>matchOrder[n]===i))
 if(!e||!e.value.trim()){el('outAF').textContent=t.kind==='fix'?'Type the corrected sentence in the answer box first.':'Complete the task above before checking.';if(e)e.focus();return}
 grade(arabicAnswer(e.value,t.b))
@@ -9123,7 +9216,21 @@ locked=true;let t=run[pos],k=t.key||'g'+t.set,id=t.err||[k,t.kind,t.b].join(':')
 if(ok&&mode==='Daily reading')state.readDate=today();if(!ok){fail.push(t);state.errors[id]={task:t,set:t.set}}
 else if(!assisted)delete state.errors[id]
 if(!assisted||!ok)rate(k,ok);if(ok&&assisted){const r=record(k);r.tries++;state.cards[k]=r}
+if(test){
+ state.attempts[test].marks.push(!!ok)
+ if(pos===run.length-1)finishCheckpoint()
+}
 save()
+if(test){
+ const studio=el('studio')
+ studio.querySelector('progress').value=pos+1
+ if(pos===run.length-1){
+  const exit=studio.querySelector('.cap button')
+  exit.textContent='Dashboard'
+  exit.onclick=leaveTest
+ }
+ checkpointSync()
+}
 el('afbody').querySelectorAll('button,input').forEach(b=>b.disabled=true)
 el('outAF').innerHTML='<div class="feedback '+(ok?'':'wrong')+'"><strong>'+(ok?assisted?'✓ Correct with a hint':'✓ Correct':'✕ Incorrect')+'</strong>'+(!ok?'<div>Correct answer</div>'+solution(t):'')+'<div>'+(t.a==='بيت و كتاب'?'The و meaning “and” attaches to the following word, كتاب. The space after بيت stays.':t.reason)+'</div></div>'
 const b=el('markAF');b.textContent=pos===run.length-1?'See results →':'Continue →';b.hidden=false;b.focus({preventScroll:true});
@@ -9132,14 +9239,17 @@ const room=el('outAF').getBoundingClientRect().top-edge.top-box.querySelector('.
 const extra=b.getBoundingClientRect().bottom-edge.bottom+18
 if(extra>0&&room>0)revealNext(box,Math.min(extra,room))
 }
-function next(){if(locked){pos++;render()}}
+function next(){if(locked&&pos<run.length){pos++;render()}}
+function finishCheckpoint(){
+ const right=run.length-fail.length
+ const c=state.tests[test]||{}
+ const marks=state.attempts[test].marks
+ delete state.attempts[test]
+ state.tests[test]={passed:c.passed||right>=16,best:Math.max(c.best||0,right),tries:(c.tries||0)+1,failed:fail,report:{sets:run.map(t=>t.set),marks,date:Date.now()}}
+}
 function results(){
 let right=run.length-fail.length,extra=''
-if(test){
-let c=state.tests[test]||{}
-state.tests[test]={passed:c.passed||right>=16,best:Math.max(c.best||0,right),tries:(c.tries||0)+1,failed:fail};save()
-extra='<p>'+(right>=16?'Passed. '+(test===6?'You’ve completed Madina Book 1. Your vocabulary, notes and review queue are ready whenever you want to return.':'Lesson '+(checkpoints[test-1].end/4+1)+' is unlocked.'):'You need 16 correct to pass this attempt. Review the missed sets before trying again.')+'</p>'+button('Checkpoint details','take('+test+')')
-}
+if(test){lastReport(test);checkpointSync();return}
 panel(mode,'<h1>'+right+' / '+run.length+' correct</h1>'+extra+(fail.length?'<p>Review '+[...new Set(fail.map(t=>course[t.set][0]))].join(' · ')+'</p>'+button('Practise mistakes','retry()','go'):'<p>All items answered correctly.</p>')+button('Done','done()'))
 }
 function retry(){start([...fail],'Targeted practice')}
@@ -9485,6 +9595,7 @@ feature='<div class="afreading gold"><a target="_blank" rel="noopener" href="htt
 feature='<div class="afreading personal"><small>'+(n?'From set '+num(j):'First lesson preview')+'</small><div class=arab dir=rtl lang=ar>'+acct.display(course[j][3])+'</div><details><summary>'+(spoken?'Check what you said':'Reveal the explanation')+'</summary>'+course[j][4]+(spoken?'':'<p>'+course[j][2]+'</p>')+'</details>'+(n?button(grammarGoal?'Practise this rule →':'Practise this set →','train('+j+')'):'')+'</div>'
 }else feature=highlight(relevant.length?pick(relevant):had?3:0).replace('From Set ',relevant.length?'From set ':'Preview · Set ')
 let message=prayer?'A line from al-Fātiḥah to reflect on in your next prayer.':spoken?'How would you say “'+course[j][4]+'” aloud? See if you can say it before reading the Arabic.':grammarGoal?'How do the words fit together in this example?':had?'A short hadith excerpt. Select a word to see what it means.':'A verse excerpt. Select a word to explore its meaning.'
+if(i<0&&state.attempts[-i])go='Resume checkpoint'
 const total=v.length+g.length+m.length
 el('hub').innerHTML='<div class=afwelcome><div><small style="text-transform:none">'+new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}).replace(/^([A-Za-z]+),?\s+/, '$1, ')+'</small><h1>Assalamu alaikum</h1></div><button class=dayBox onclick="acct.revisit()"><span id=dayRing></span><span><small id=dayLabel></small><b id=goalView></b>Edit study plan ↗</span></button></div>'+
 '<div class=afdash><div class=afnext><small>Madina Book 1　 /　 '+(i>=0?'Lesson '+(1+Math.floor(i/4))+' · Set '+num(i):i===-7?'Completed':'Assessment')+'</small><h2>'+lessonName+'</h2><p>'+(i>=0?'Example · '+course[i][4]:i===-7?'Revisit your completed lessons.':checkpoints[-i-1].title)+'</p>'+button(go+' →','resume()','go')+'<progress aria-label="Book progress" value="'+n+'" max="'+course.length+'"></progress><div>'+n+' of '+course.length+' sets complete</div></div>'+
@@ -9503,7 +9614,7 @@ function records(){
  words:vocab.length,mastered:vocab.filter(mastery).length,starred:vocab.filter(i=>state.stars[i]).length,
  tests:checkpoints.map((_,i)=>state.tests[i+1]||{}),passed:checkpoints.filter((_,i)=>passed(i+1)).length}
 }
-return {records,gate,roman,library,searchG,note,train,readToday,dashboard,exitStudio,road,path,resume,blocked,checkpoint,review,practice,log,bank,filterBank,star,detail,listen,drill,quran,word,close,done,take,beginTest,repair,lesson:lessonLink,next,mark,grade,hint,insert,key:keypress,pair,vowel,spot,option,reveal,retry}
+return {records,gate,roman,library,searchG,note,train,readToday,dashboard,exitStudio,road,path,resume,blocked,checkpoint,review,practice,log,bank,filterBank,star,detail,listen,drill,quran,word,close,done,take,beginTest,lastReport,restartTest,leaveTest,tile,repair,lesson:lessonLink,next,mark,grade,hint,insert,key:keypress,pair,vowel,option,reveal,retry}
 })()
 
 const landingBase=window.landing
@@ -9607,10 +9718,7 @@ window.addEventListener('resize',hide)
 #front header,aside header{letter-spacing:-.045em}
 #studio .cap small,small{letter-spacing:1.6px}
 </style><style>
-#studio .fixWords{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-bottom:12px}
-#studio .fixWords button.arab{margin:0;background:white;border:1px solid #a2b9ae;box-shadow:0 3px #d5dfd8;min-width:68px;padding:4px 18px}
-#studio .fixWords button.arab:hover:not(:disabled){background:#e3efe8}
-#studio .fixWords button.arab.selected,#studio .fixWords button.arab.selected:hover{color:white;background:#174c41;border-color:#174c41;box-shadow:0 3px #0b3029}
+#studio .fixWords{text-align:center;-webkit-user-select:none;user-select:none;cursor:default}
 </style><style>
 #front.visitor{max-width:1420px;padding:0 6vw 28px;color:#143b33}
 #front.visitor nav{padding:24px 0}
@@ -10104,6 +10212,48 @@ body{--ink:#102d28;--vellum:#faf6eb;--rule:#d6c9ac;--brass:#d8bf83;--arabic:Amir
  @keyframes awardThread{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 }
 
+body:has(#studio.cpPage[open]){overflow:hidden}
+#studio.cpPage{position:fixed;inset:0;margin:0;width:100%;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;box-sizing:border-box;padding:0 max(5vw,calc((100vw - 760px)/2)) 64px;overflow-y:auto;overscroll-behavior:contain}
+#studio.cpPage .cap{top:0;min-height:74px;margin-bottom:28px;flex-wrap:wrap}
+#studio.cpPage .cap small{letter-spacing:.04em}
+#studio.cpPage .cap button{white-space:nowrap}
+#studio.cpPage .cap #cpSave{margin-left:auto;font-size:14px}
+#studio.cpPage :is(h1,h2)[tabindex="-1"]:focus{outline:none}
+#studio.cpPage>h2{font-size:clamp(30px,4vw,44px);margin:28px 0 14px}
+#studio.cpPage progress{width:100%;height:8px;accent-color:#458976}
+#studio.cpPage footer{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap;margin-top:28px}
+#studio .cpStart{padding-block:6vh}
+#studio .cpStart h1,#studio .cpCard h1{font-size:clamp(32px,5vw,52px);margin:18px 0}
+#studio .cpActions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:24px}
+#studio .cpActions button{min-height:46px}
+#studio .cpTiles{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;padding:14px 6px;min-height:94px;box-sizing:border-box}
+#studio #cpBuilt{background:#52795f14;border-radius:14px;border-bottom:2px solid #789689;margin-block:18px 4px}
+#studio .cpTiles button.arab{width:auto;min-width:54px;margin:0;padding:6px 14px;background:transparent;border:1px solid #8a9d91;border-radius:12px;box-shadow:0 2px #8a9d9177;color:inherit;line-height:1.7}
+#studio #cpBuilt button.arab{background:#245849;color:white}
+#studio .cpCard{border-block:3px double #b59759;padding:28px 0 8px}
+#studio .cpByline{margin-top:8px;font-size:16px;opacity:.85}
+#studio .cpCard::before{content:'';float:right;width:52px;height:52px;background:var(--seal) center/contain no-repeat}
+#studio .cpScore{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#studio .cpScore strong{font:500 clamp(38px,6vw,64px) Newsreader,serif}
+#studio .cpScore b{border:1px solid #b59759;padding:6px 12px;border-radius:6px}
+#studio .cpCard table{width:100%;border-collapse:collapse;text-align:left}
+#studio .cpCard :is(td,th){padding:14px 0;border-bottom:1px solid #8d957e66}
+#studio .cpCard :is(td,th):last-child{text-align:right;white-space:nowrap}
+#studio .cpDot{display:inline-grid;place-items:center;background:#295e50;color:white;border-radius:50%;width:22px;height:22px;margin:2px;font:15px sans-serif}
+#studio .cpDot.miss{background:#904331}
+@media(max-width:600px){
+ #studio.cpPage .cap{gap:2px;margin-bottom:16px}
+ #studio.cpPage .cap small{font-size:11px}
+ #studio.cpPage .cap #cpSave{order:3;width:100%;padding-bottom:6px;font-size:13px}
+ #studio.cpPage .cap button{font-size:14px;padding-inline:4px}
+ #studio .cpCard table{font-size:15px}
+ #studio .cpCard th:first-child{width:42%}
+ #studio .cpCard .cpDot{width:clamp(15px,4.6vw,19px);height:clamp(15px,4.6vw,19px);margin:1px;font-size:12px}
+ #studio .cpCard p:last-child{font-size:14px;line-height:1.6;margin-top:16px}
+ #studio .cpStart{padding-top:16px}
+ #studio .cpActions button{width:100%}
+}
+
 .stampFlight{position:fixed;inset:0;z-index:9999;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 50% 49%,#154439,#071e1c 82%);color:#fff0c9}
 .stampFlight>svg{position:absolute;inset:0;width:100%;height:100%}
 .stampFlight span{position:absolute;font:clamp(32px,5vw,76px)/1.65 Amiri,serif;white-space:nowrap;text-shadow:0 2px 14px #08211d}
@@ -10128,7 +10278,7 @@ body{--ink:#102d28;--vellum:#faf6eb;--rule:#d6c9ac;--brass:#d8bf83;--arabic:Amir
 #syllabus .module button{border-radius:5px}
 #desk .specimen,#studio .specimen{border-block:1px solid var(--rule);background:#f5f1e5;border-radius:0}
 #desk .line{background:#eeefe6;border-radius:6px}
-#desk :is(.opt,#placed button),#studio :is(.afkeys button,.fixWords button.arab){border-radius:8px}
+#desk :is(.opt,#placed button),#studio :is(.afkeys button){border-radius:8px}
 #desk .question{line-height:1.6}
 #studio :is(#glist,#afList) .afrow{border:0;border-bottom:1px solid var(--rule);border-radius:0;background:transparent;margin:0;padding-block:16px;box-shadow:none}
 #studio :is(#glist,#afList) .afrow:is(:hover,:focus-visible){background:#f5efdf}
@@ -10165,7 +10315,7 @@ body{--ink:#102d28;--vellum:#faf6eb;--rule:#d6c9ac;--brass:#d8bf83;--arabic:Amir
 .night #hub .afnext{background:#183e35}
 .night #syllabus{background:#122521}
 .night #account .setup .option,.night #topics .module button,.night #hub .dayBox,.night #studio #afList .afrow,.night #studio #glist .afrow{background:transparent;color:var(--text)}
-.night #account :is(.prev,.plan),.night #account .setup .option:has(input:checked),.night #topics .module[open] summary,.night #studio :is(.specimen,.pitfall,.afkeys button,.fixWords button.arab),.night #desk :is(.specimen,.line,.opt,section>button:not(.go)),.night #account .previewBtn,.night #hub .afreading.personal,.night #studio #afbody .afrow{background:var(--raised);color:var(--text);border-color:var(--line);box-shadow:none}
+.night #account :is(.prev,.plan),.night #account .setup .option:has(input:checked),.night #topics .module[open] summary,.night #studio :is(.specimen,.pitfall,.afkeys button),.night #desk :is(.specimen,.line,.opt,section>button:not(.go)),.night #account .previewBtn,.night #hub .afreading.personal,.night #studio #afbody .afrow{background:var(--raised);color:var(--text);border-color:var(--line);box-shadow:none}
 .night :is(#account,#studio,#desk,#front,#syllabus) :is(input:not([type=range],[type=radio],[type=checkbox]),select,textarea,code){background:#0d1a18;color:var(--text);border-color:#5b756b;accent-color:var(--gold)}
 .night :is(input,textarea)::placeholder{color:#a8bdb4}
 .night :is(#front,#account,#desk,#studio,#studyBar,#panel) button.go,.night #front #dashLinks button.go,.night #hub .afnext .go{background:var(--gold);color:#102d28!important}
@@ -10205,7 +10355,6 @@ body{--ink:#102d28;--vellum:#faf6eb;--rule:#d6c9ac;--brass:#d8bf83;--arabic:Amir
 .night #syllabus .module .seal.finished,.night #topics .module .seal.finished{background:#326756;color:#fff!important;border-color:#94cbb6}
 .night #front #topics .checkpoint:not(:disabled):hover,
 .night #studio :is(#glist,#afList) .afrow:is(:hover,:focus-visible),
-.night #studio .fixWords button.arab:hover:not(:disabled){background:#335449;color:var(--text)}
 .night #studio .afpairs [data-pair]:not([data-pair=""]),.night #desk .paired{
  background:var(--active);color:var(--text)!important
 }
