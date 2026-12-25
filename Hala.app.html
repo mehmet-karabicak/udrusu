@@ -9107,7 +9107,7 @@ function take(n){
  const count=draft?.marks.length||0
  const info=draft?'In progress · '+count+' of 20 answered':'20 questions · 16 correct to pass'
  const label=draft?'Resume checkpoint':'Begin checkpoint'
- panel('Checkpoint '+n,'<div class=cpStart><small>Madina Book 1　 /　 Lessons '+((checkpoints[n-2]?.end||0)/4+1)+'–'+checkpoints[n-1].end/4+'</small><h1>'+checkpoints[n-1].title+'</h1><h2>'+info+'</h2><progress value="'+count+'" max="20"></progress><p>Each submitted answer is saved to your account. You can continue on another device once it’s synced.</p><div class=cpActions>'+button((!draft&&c?'Retake checkpoint':label)+' →','beginTest('+n+')','go')+(draft?button('Restart checkpoint','restartTest('+n+')'):'')+button('Return to dashboard','done()')+'</div>'+previousResults(n)+'</div>',true)
+ panel('Checkpoint '+n,'<div class=cpStart><small>Madina Book 1　 /　 Lessons '+((checkpoints[n-2]?.end||0)/4+1)+'–'+checkpoints[n-1].end/4+'</small><h1>'+checkpoints[n-1].title+'</h1><h2>'+info+'</h2><progress value="'+count+'" max="20"></progress><p>Each submitted answer is saved to your account. You can continue on another device once it’s synced.</p><div class=cpActions>'+button((!draft&&c?'Retake checkpoint':label)+' →','beginTest('+n+')','go')+(draft?button('Restart checkpoint','restartTest('+n+')'):'')+'</div>'+previousResults(n)+'<div class="cpActions cpBottom">'+(failed.length?button('Practise latest mistakes','repair('+n+')'):'')+button('Return to dashboard','done()')+'</div></div>',true)
 }
 function restartTest(n){
  const d=document.createElement('dialog')
@@ -9140,7 +9140,7 @@ function previousResults(n){
   const score=r.marks.filter(Boolean).length
   return button('<span>Attempt '+(c.tries-list.length+i+1)+' · '+reportDate(r)+'</span><strong>'+score+'/20 · '+(score>=16?'Passed':'Try again')+' ↗</strong>','lastReport('+n+','+i+')','cpResultRow')
  }).reverse().join('')
- return '<section class=cpPast><h2>Previous results</h2><p>Best '+c.best+'/20 · '+c.tries+(c.tries===1?' attempt':' attempts')+'</p>'+rows+(c.tries>list.length?'<p>Detailed reports weren’t saved for earlier attempts.</p>':'')+(c.failed.length?button('Practise latest mistakes','repair('+n+')'):'')+'</section>'
+ return '<section class=cpPast><h2>Previous results</h2><p>Best '+c.best+'/20 · '+c.tries+(c.tries===1?' attempt':' attempts')+'</p>'+rows+'</section>'
 }
 function lastReport(n,index=-1){
  const list=reports(state.tests[n])
@@ -9148,28 +9148,87 @@ function lastReport(n,index=-1){
  if(list[index])reportCard(n,index)
  else take(n)
 }
-async function shareReport(n,index){
- const c=state.tests[n],list=reports(c),r=list[index]
+// A single high-resolution page preserves browser shaping for Arabic and mixed-script names.
+function pdfPage(canvas){
+ const bytes=Uint8Array.from(atob(canvas.toDataURL('image/jpeg',.96).split(',')[1]),c=>c.charCodeAt(0))
+ const chunks=[],offsets=[0]
+ let size=0
+ function put(data){chunks.push(data);size+=data.length}
+ function obj(id,body){offsets[id]=size;put(id+' 0 obj\n'+body+'\nendobj\n')}
+ put('%PDF-1.4\n')
+ obj(1,'<< /Type /Catalog /Pages 2 0 R >>')
+ obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>')
+ obj(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Sheet 5 0 R >> >> /Contents 4 0 R >>')
+ const draw='q 595 0 0 842 0 0 cm /Sheet Do Q'
+ obj(4,'<< /Length '+draw.length+' >>\nstream\n'+draw+'\nendstream')
+ offsets[5]=size
+ put('5 0 obj\n<< /Type /XObject /Subtype /Image /Width '+canvas.width+' /Height '+canvas.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+bytes.length+' >>\nstream\n')
+ put(bytes);put('\nendstream\nendobj\n')
+ const start=size
+ put('xref\n0 6\n0000000000 65535 f \n')
+ for(const offset of offsets.slice(1))put(String(offset).padStart(10,'0')+' 00000 n \n')
+ put('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n')
+ return new Blob(chunks,{type:'application/pdf'})
+}
+function reportPDF(n,index){
+ const c=state.tests[n],list=reports(c),r=list[index],attempt=c.tries-list.length+index+1
  const score=r.marks.filter(Boolean).length
- const title='Udrusu · Madina Book 1 · Checkpoint '+n
- const rows=[...document.querySelectorAll('.cpCard tbody tr')].map(row=>row.cells[0].innerText.replaceAll('\n',' · ')+' — '+row.cells[2].textContent)
- const text=[title,checkpoints[n-1].title+' · '+reportDate(r),'Attempt '+(c.tries-list.length+index+1)+' · '+score+'/20 ('+score*5+'%) · '+(score>=16?'Passed':'Try again'),'',...rows].join('\n')
- if(navigator.share){
-  try{await navigator.share({title,text});return}catch(e){if(e.name==='AbortError')return}
+ const canvas=document.createElement('canvas')
+ canvas.width=1785;canvas.height=2526
+ const ctx=canvas.getContext('2d'),ink='#123831',gold='#eacb84',muted='#47655d'
+ ctx.scale(3,3)
+ function text(value,x,y,size,color=ink,font='Arial',align='left',width=495){
+  ctx.fillStyle=color;ctx.textAlign=align;ctx.font=size+'px '+font;ctx.fillText(value,x,y,width)
  }
- const box=el('cpShare')
- if(!box)return
- box.hidden=false
- const area=box.querySelector('textarea')
- area.value=text;area.focus();area.select()
- box.scrollIntoView({block:'nearest'})
+ function rule(y){ctx.fillStyle='#d7c7a3';ctx.fillRect(44,y,507,1)}
+ ctx.fillStyle='#faf8f1';ctx.fillRect(0,0,595,842)
+ ctx.fillStyle=ink;ctx.fillRect(0,0,595,100)
+ text('udrusu',44,62,34,gold,'Newsreader, Georgia')
+ text('MADINA BOOK 1   /   CHECKPOINT '+n,551,55,11,'#fffbee','Arial','right')
+ text('REPORT CARD',44,149,11,muted)
+ text(checkpoints[n-1].title,44,195,33,ink,'Newsreader, Georgia')
+ text(acct.learnerName,44,225,15,ink,'Arial','left',360)
+ text(reportDate(r),551,225,13,muted,'Arial','right')
+ rule(245)
+ text(score+' / 20',44,311,46,ink,'Newsreader, Georgia')
+ text(score*5+'%',225,306,21,muted)
+ text(score>=16?'Passed':'Try again',551,306,24,ink,'Newsreader, Georgia','right')
+ rule(337)
+ text('LESSON',44,371,11,muted);text('ANSWERS',318,371,11,muted);text('SCORE',551,371,11,muted,'Arial','right')
+ const units=[...new Set(r.sets.map(i=>Math.floor(i/4)))].sort((a,b)=>a-b)
+ units.forEach((unit,j)=>{
+  const marks=r.marks.filter((_,i)=>Math.floor(r.sets[i]/4)===unit),y=420+j*72
+  rule(y-32)
+  text('Lesson '+(unit+1),44,y-4,11,muted)
+  text(outlines[unit][0],44,y+17,16,ink,'Newsreader, Georgia, Amiri','left',255)
+  marks.forEach((ok,k)=>{
+   const x=326+k* Math.min(22,155/marks.length)
+   ctx.fillStyle=ok?'#226553':'#994535';ctx.beginPath();ctx.arc(x,y+3,8,0,Math.PI*2);ctx.fill()
+   ctx.strokeStyle='white';ctx.lineWidth=1.35;ctx.beginPath()
+   if(ok){ctx.moveTo(x-4,y+3);ctx.lineTo(x-1,y+6);ctx.lineTo(x+4,y)}
+   else{ctx.moveTo(x-3,y);ctx.lineTo(x+3,y+6);ctx.moveTo(x+3,y);ctx.lineTo(x-3,y+6)}
+   ctx.stroke()
+  })
+  text(marks.filter(Boolean).length+' / '+marks.length,551,y+8,14,ink,'Arial','right')
+ })
+ rule(676)
+ text('Attempt '+attempt+'     ·     Best '+c.best+'/20     ·     Pass 16/20',297.5,708,14,muted,'Arial','center')
+ rule(734)
+ text('udrusu.com',297.5,793,16,ink,'Newsreader, Georgia','center')
+ return new File([pdfPage(canvas)],'Udrusu-Checkpoint-'+n+'-Attempt-'+attempt+'.pdf',{type:'application/pdf'})
 }
-async function copyReport(){
- const area=el('cpShare').querySelector('textarea')
- area.focus();area.select()
- try{await navigator.clipboard.writeText(area.value);el('cpCopyStatus').textContent='Copied'}
- catch{el('cpCopyStatus').textContent='Select and copy the report text above.'}
+async function shareReport(n,index){
+ const file=reportPDF(n,index)
+ if(navigator.share&&navigator.canShare?.({files:[file]})){
+  try{await navigator.share({files:[file],title:'Udrusu · Checkpoint '+n});return}
+  catch(e){if(e.name==='AbortError')return}
+ }
+ const link=document.createElement('a')
+ link.download=file.name;link.href=URL.createObjectURL(file)
+ document.body.append(link);link.click();link.remove()
+ setTimeout(()=>URL.revokeObjectURL(link.href),60000)
 }
+
 function reportCard(n,index){
  const c=state.tests[n],list=reports(c),r=list[index],marks=r.marks,right=marks.filter(Boolean).length,passedNow=right>=16
  const practice=index===list.length-1&&c.failed.length
@@ -9180,7 +9239,7 @@ function reportCard(n,index){
   return '<tr><th scope=row><small>Lesson '+(unit+1)+'</small><br>'+esc(outlines[unit][0])+'</th><td>'+questions.map(i=>'<span class="cpDot '+(marks[i]?'hit':'miss')+'" aria-hidden=true>'+(marks[i]?'✓':'×')+'</span>').join('')+'</td><td>'+earned+' / '+questions.length+'</td></tr>'
  }).join('')
  const message=passedNow?(n===6?'You’ve completed Madina Book 1.':'You can continue to Lesson '+(checkpoints[n-1].end/4+1)+'.'):'You need '+(16-right)+' more correct '+(right===15?'answer':'answers')+' to pass.'
- panel('Checkpoint '+n+' · Results','<article class=cpCard><small>Book 1 · Checkpoint '+n+' · Report card</small><div class=cpByline>'+esc(acct.learnerName)+'　 ·　 '+reportDate(r)+'</div><h1>'+checkpoints[n-1].title+'</h1><div class=cpScore><div><strong>'+right+' / 20</strong>　'+right*5+'%</div><b>'+(passedNow?'Passed':'Try again')+'</b></div><p>'+message+'</p><table><thead><tr><th>Lesson</th><th>Answers</th><th>Score</th></tr></thead><tbody>'+rows+'</tbody></table><p>Attempt '+(c.tries-list.length+index+1)+' · Best '+c.best+'/20 · Pass 16/20</p></article><div class=cpActions>'+button('Share report','shareReport('+n+','+index+')','go')+(practice?button('Practise mistakes','repair('+n+')'):'')+button('Checkpoint details','take('+n+')')+'</div><div id=cpShare hidden><textarea readonly rows=8 aria-label="Report summary"></textarea>'+button('Copy report','copyReport()')+'<span id=cpCopyStatus role=status></span></div>',true)
+ panel('Checkpoint '+n+' · Results','<article class=cpCard><small>Book 1 · Checkpoint '+n+' · Report card</small><div class=cpByline>'+esc(acct.learnerName)+'　 ·　 '+reportDate(r)+'</div><h1>'+checkpoints[n-1].title+'</h1><div class=cpScore><div><strong>'+right+' / 20</strong>　'+right*5+'%</div><b>'+(passedNow?'Passed':'Try again')+'</b></div><p>'+message+'</p><table><thead><tr><th>Lesson</th><th>Answers</th><th>Score</th></tr></thead><tbody>'+rows+'</tbody></table><p>Attempt '+(c.tries-list.length+index+1)+' · Best '+c.best+'/20 · Pass 16/20</p></article><div class=cpActions>'+button('Share PDF','shareReport('+n+','+index+')','go')+(practice?button('Practise mistakes','repair('+n+')'):'')+button('Checkpoint details','take('+n+')')+'</div>',true)
 }
 
 
@@ -9662,7 +9721,7 @@ function records(){
  words:vocab.length,mastered:vocab.filter(mastery).length,starred:vocab.filter(i=>state.stars[i]).length,
  tests:checkpoints.map((_,i)=>state.tests[i+1]||{}),passed:checkpoints.filter((_,i)=>passed(i+1)).length}
 }
-return {records,gate,roman,library,searchG,note,train,readToday,dashboard,exitStudio,road,path,resume,blocked,checkpoint,review,practice,log,bank,filterBank,star,detail,listen,drill,quran,word,close,done,take,beginTest,lastReport,shareReport,copyReport,restartTest,leaveTest,tile,repair,lesson:lessonLink,next,mark,grade,hint,insert,key:keypress,pair,vowel,option,reveal,retry}
+return {records,gate,roman,library,searchG,note,train,readToday,dashboard,exitStudio,road,path,resume,blocked,checkpoint,review,practice,log,bank,filterBank,star,detail,listen,drill,quran,word,close,done,take,beginTest,lastReport,shareReport,restartTest,leaveTest,tile,repair,lesson:lessonLink,next,mark,grade,hint,insert,key:keypress,pair,vowel,option,reveal,retry}
 })()
 
 const landingBase=window.landing
@@ -10273,8 +10332,9 @@ body:has(#studio.cpPage[open]){overflow:hidden}
 #studio .cpStart{padding-block:3vh}
 #studio .cpPast{margin-top:36px;padding-top:12px;border-top:1px solid #ab955e88}
 #studio .cpPast .cpResultRow{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;width:100%;padding:16px 0;border-radius:0;border-bottom:1px solid #ab955e66;text-align:left}
-#studio #cpShare textarea{display:block;width:100%;box-sizing:border-box;font:inherit;background:transparent;color:inherit;border:1px solid #ab955e88;padding:14px;margin-top:18px;border-radius:8px}
-#studio #cpShare button{margin-right:14px}
+#studio .cpStart .cpActions{justify-content:center}
+#studio .cpStart .cpBottom button{width:auto}
+@media(max-width:600px){#studio .cpStart .cpBottom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}#studio .cpStart .cpBottom button{white-space:normal;padding:10px 4px;font-size:15px}#studio .cpStart .cpBottom button:only-child{grid-column:1/-1;justify-self:center}#studio .cpStart .cpActions .go:only-child{width:auto}}
 #studio .cpStart h1,#studio .cpCard h1{font-size:clamp(32px,5vw,52px);margin:18px 0}
 #studio .cpActions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:24px}
 #studio .cpActions button{min-height:46px}
@@ -10282,12 +10342,13 @@ body:has(#studio.cpPage[open]){overflow:hidden}
 #studio #cpBuilt{background:#52795f14;border-radius:14px;border-bottom:2px solid #789689;margin-block:18px 4px}
 #studio .cpTiles button.arab{width:auto;min-width:54px;margin:0;padding:6px 14px;background:transparent;border:1px solid #8a9d91;border-radius:12px;box-shadow:0 2px #8a9d9177;color:inherit;line-height:1.7}
 #studio #cpBuilt button.arab{background:#245849;color:white}
-#studio .cpCard{border-block:3px double #b59759;padding:28px 0 8px}
+#studio .cpCard{border-block:3px double #b59759;padding:28px 0 0}
 #studio .cpByline{margin-top:8px;font-size:16px;opacity:.85}
 #studio .cpCard::before{content:'';float:right;width:52px;height:52px;background:var(--seal) center/contain no-repeat}
 #studio .cpScore{display:flex;align-items:center;justify-content:space-between;gap:10px}
 #studio .cpScore strong{font:500 clamp(38px,6vw,64px) Newsreader,serif}
 #studio .cpScore b{border:1px solid #b59759;padding:6px 12px;border-radius:6px}
+#studio .cpCard table+p{margin:0;padding:20px 0}
 #studio .cpCard table{width:100%;border-collapse:collapse;text-align:left}
 #studio .cpCard :is(td,th){padding:14px 0;border-bottom:1px solid #8d957e66}
 #studio .cpCard :is(td,th):last-child{text-align:right;white-space:nowrap}
@@ -10301,7 +10362,7 @@ body:has(#studio.cpPage[open]){overflow:hidden}
  #studio .cpCard table{font-size:15px}
  #studio .cpCard th:first-child{width:42%}
  #studio .cpCard .cpDot{width:clamp(15px,4.6vw,19px);height:clamp(15px,4.6vw,19px);margin:1px;font-size:12px}
- #studio .cpCard p:last-child{font-size:14px;line-height:1.6;margin-top:16px}
+ #studio .cpCard p:last-child{font-size:14px;line-height:1.6}
  #studio .cpStart{padding-top:16px}
  #studio .cpActions button{width:100%}
 }
