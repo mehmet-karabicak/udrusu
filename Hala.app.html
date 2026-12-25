@@ -560,7 +560,7 @@ function accountRoute(){
 }
 window.addEventListener('hashchange',accountRoute)
 function premium(){box('udrusu Premium','<p>Premium is planned. There’s no paid subscription or checkout yet. Your reading settings and all current course features remain available for free.</p>'+btn('Back to account','profile()'))}
-async function logout(){await flush();try{await call('logout');history.replaceState(null,'',location.pathname);reload()}catch(e){($('accError')||$('memberError')).textContent=e.message}}
+async function logout(){await flush();try{await call('logout');try{sessionStorage.removeItem('udrusu.dashboardSeen')}catch{};history.replaceState(null,'',location.pathname);reload()}catch(e){($('accError')||$('memberError')).textContent=e.message}}
 function security(del=false){
 box(del?'Delete your account?':'Change your password',(del?'<p>This permanently removes your account, progress and study history from udrusu. You can export a copy first.</p>':'')+field(del?'password':'current','Current password','password','autocomplete=current-password')+(del?'':field('password','New password','password','minlength=12 autocomplete=new-password')),del?'Permanently delete account':'Save password',async f=>{
 await flush();const a=await call(del?'delete':'password',f);if(a.recovery)sessionStorage.setItem('recovery:'+user.id,a.recovery);reload()})
@@ -9306,6 +9306,22 @@ const list=[production(i,0),production(i,1),...special.filter(t=>t.set===i),...g
 start(shuffle(list),'Grammar · Set '+num(i))
 }
 
+let greeted=false
+function welcomeDashboard(hub){
+ if(greeted)return
+ const key='udrusu.dashboardSeen'
+ try{if(sessionStorage.getItem(key)){greeted=true;return}}catch{}
+ const observer=new IntersectionObserver(entries=>{
+  if(!entries.some(e=>e.isIntersecting)||getComputedStyle(hub).visibility==='hidden')return
+  observer.disconnect()
+  if(greeted)return
+  greeted=true
+  try{sessionStorage.setItem(key,'1')}catch{}
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+  hub.querySelectorAll('.afwelcome,.afnext,.afstats,.focusGrid').forEach(node=>node.classList.add('firstVisit'))
+ })
+ observer.observe(hub)
+}
 function dashboard(){
 let back=acct.active
 el('welcome').hidden=!!back
@@ -9338,6 +9354,7 @@ el('hub').innerHTML='<div class=afwelcome><div><small style="text-transform:none
 '<div class=afstats><small>Spaced review</small><h2>'+(total?'Ready for review':n?'All caught up':'Your practice queue')+'</h2><div class=metrics>'+tile('Words due',v.length,"practice('vocab')")+tile('Grammar sets',g.length,"practice('grammar')")+tile('Mistakes',m.length,"practice('errors')")+'</div>'+(n||total?button('Review →','review()')+(reading()?button(state.readDate===today()?'✓ Daily reading':'Daily reading →','readToday()'):''):'<p>After your first set, words and grammar will appear here when it’s time to review.</p>')+'</div></div>'+
 '<div class=focusGrid><div><small>Your focus</small><h2></h2><p>'+message+'</p></div>'+feature+'</div>'
 el('hub').querySelector('.focusGrid h2').textContent=focus
+welcomeDashboard(el('hub'))
 }
 function road(){return previewMenu()+outlines.map((_,j)=>outline(j)+(checkpoints.some(c=>c.end===4*(j+1))?checkpoint(checkpoints.findIndex(c=>c.end===4*(j+1))+1):'')).join('')}
 function exitStudio(){if(document.body.classList.contains('home')){dashboard();if(el('topics'))el('topics').innerHTML=road();acct.decorate()}else if(document.body.classList.contains('studying')){el('syllabus').innerHTML=acct.active?previewMenu()+outlines.map((_,j)=>outline(j,true)).join(''):''}}
@@ -9922,6 +9939,15 @@ body{--ink:#102d28;--vellum:#faf6eb;--rule:#d6c9ac;--brass:#d8bf83;--arabic:Amir
 #hub .afdash{gap:0;border-block:1px solid var(--rule)}
 #hub .afnext,#hub .afstats{border-radius:0;border:none;padding:clamp(24px,3vw,42px)}
 #hub .afnext{background:var(--ink);position:relative;color:var(--vellum)}
+@media (prefers-reduced-motion:no-preference){
+ @keyframes dashboardArrival{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes stampArrival{from{opacity:0;transform:rotate(-45deg) scale(.55)}70%{opacity:1;transform:rotate(3deg) scale(1.07)}to{transform:none}}
+ #hub .firstVisit{animation:dashboardArrival .48s cubic-bezier(.2,.75,.22,1) backwards}
+ #hub .afnext.firstVisit{animation-delay:75ms}
+ #hub .afstats.firstVisit{animation-delay:135ms}
+ #hub .focusGrid.firstVisit{animation-delay:190ms}
+ #hub .afnext.firstVisit::before{animation:stampArrival .65s .1s cubic-bezier(.2,.75,.22,1) backwards}
+}
 #hub .afnext:before{display:block;float:right;width:36px;height:36px;margin:0 0 8px 12px}
 #hub .afnext .go{background:var(--brass);color:var(--ink)}
 #hub .afnext .go:hover{background:#eed69d}
