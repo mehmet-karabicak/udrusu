@@ -9978,6 +9978,9 @@ body{--ink:#102d28;--vellum:#faf6eb;--rule:#d6c9ac;--brass:#d8bf83;--arabic:Amir
 .night :is(input,textarea)::placeholder{color:#a8bdb4}
 .night :is(#front,#account,#desk,#studio,#studyBar,#panel) button.go,.night #front #dashLinks button.go,.night #hub .afnext .go{background:var(--gold);color:#102d28!important}
 .night :is(#front,#studio,#desk,#account,#studyBar,#syllabus) button:not(:disabled):hover,.night #account .setup .option:hover,.night #topics .module button:not(:disabled):hover,.night #studio :is(#glist,#afList) button.afrow:hover{background:#335449!important;color:var(--text)!important}
+.night #desk #task button.opt.chosen,.night #studio #afbody button:is(.selected,.chosen,[aria-pressed=true]){
+ background:var(--active)!important;border-color:var(--gold)!important;box-shadow:inset 0 0 0 1px var(--gold)
+}
 .night #desk button.chosen,.night #desk #placed button,.night #studio #afbody button:is(.selected,.chosen,[aria-pressed=true]),.night #syllabus button.current{background:var(--active)!important;color:white!important;border-color:#abdabf!important}
 .night #desk #response:not(:empty),.night #studio .feedback{background:#1d4436;color:#d7f6dd}
 .night #desk #response.miss,.night #studio .feedback.wrong,.night #studio .wrong{background:#512e27;color:#ffdcc8}
