@@ -139,7 +139,10 @@ if(!data||typeof data!=='object'||Array.isArray(data))fail('Invalid record.')
  }
  return JSON.stringify(x)
 }
-export const lessonAudio=new Set([0,14,24,36,57,65].flatMap((start,unit)=>Array.from({length:[14,10,12,21,8,5][unit]},(_,i)=>'/audio/lesson-0'+(unit+1)+'/word-'+String(start+i+1).padStart(2,'0')+'.mp3'))
+export const lessonAudio=new Set([14,10,12,21,8,10,13,12,12,21].flatMap((count,unit,counts)=>{
+ const start=counts.slice(0,unit).reduce((sum,n)=>sum+n,0)
+ return Array.from({length:count},(_,i)=>'/audio/lesson-'+String(unit+1).padStart(2,'0')+'/word-'+String(start+i+1).padStart(2,'0')+'.mp3')
+})
  .filter(path=>existsSync(join(process.cwd(),'public',path))))
 export function page(){
  let html=readFileSync(join(process.cwd(),'Hala.app.html'),'utf8')
