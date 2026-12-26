@@ -29,24 +29,9 @@ function start(list,name,n=0,practice=0){
 if(!list.length)return review()
 practiceTest=practice;run=list;mode=name;pos=0;fail=[];test=n;render()
 }
-function review(){
-const {v,g,m}=count()
-const row=(name,sub,fn)=>button('<div><strong>'+name+'</strong><br><span>'+sub+'</span></div>→',fn,'afrow')
-panel('Practice','<h1>Today’s review</h1><p>Practise up to 12 items at a time. Words and rules you miss come back sooner.</p>'+
-(v.length+g.length+m.length?button('Start mixed review →',"practice('mixed')",'go'):'<p>'+(sets().length?'You’re caught up. Try independent practice below.':'Complete your first set to start scheduled reviews.')+'</p>'+(!sets().length?button('Open Set 01 →','lesson(0)','go') : ''))+
-(sets().length?row('Grammar progress','See your strongest topics and what to review next','strengths()'):'')+
-(m.length?row('Previous mistakes',m.length+' to revisit',"practice('errors')"):'')+
-(v.length?row('Vocabulary',v.length+' words or phrases due',"practice('vocab')"):'')+
-(g.length?row('Grammar',g.length+' topics due',"practice('grammar')"):'')+
-(reading()?row('Daily reading',state.readDate===today()?'Completed · Repeat passage':'One passage · 1 min','readToday()'):'')+(sets().length?'<h2>Independent practice</h2>'+
-(recordedIds().length?row('Listening practice',recordedIds().length+' recordings · Arabic, meaning and dictation',"practice('audio')"):'')+
-(transformTasks().length?row('Change the sentence',transformTasks().length+' guided transformations',"practice('transform')"):'')+
-(vocalTasks().length?row('Restore the vowel marks','Add the missing ḥarakāt',"practice('vocal')"):'')+['vowel','change','fix','match','write'].map((k,j)=>{
-let amount=k==='write'?sets().length:special.filter(t=>t.kind===k&&saved[t.set]).length
-return amount?row(['Place the final vowel','Rewrite from memory','Find and correct an error','Match the pairs','Write from memory'][j],amount+' available', "practice('"+k+"')"):''
-}).join(''):'')+checkpoints.map((_,i)=>checkpoint(i+1)).join(''))
-}
-function practice(k){
+async function practice(k){
+ if(['audio','transform','vocal'].includes(k)&&!await acct.authorize(k))return
+if(k==='flash')return start(shuffle(ids()).slice(0,12).map(i=>({...vocab(i,false),kind:'flash',prompt:'Recall the meaning before revealing it.'})),'Vocabulary')
 if(k==='audio')return start(listeningTasks(),'Listening')
 if(k==='transform')return start(shuffle(transformTasks()),'Sentence workshop')
 if(k==='vocal')return start(shuffle(vocalTasks()).slice(0,12),'Vowel practice')

@@ -11,13 +11,16 @@
 <dialog id="account" aria-label="udrusu account"></dialog><div role=status id=syncNote></div>
 <script>
 const acct=(()=>{
+<!-- include membership.mjs -->
+<!-- include account/membership.js -->
 <!-- include account/session.js -->
 <!-- include account/reveal.js -->
 <!-- include account/profile.js -->
+<!-- include components/pricing.js -->
 <!-- include components/landing.js -->
 <!-- include account/onboarding.js -->
 <!-- include account/bootstrap.js -->
-return {ask:params=>call("ask",params),get learnerName(){return user?.name||''},async syncProgress(){await flush();return !failed&&!pending},get admin(){return user?.courseAdmin===true},get plan(){return pref},display:text=>strip(text,pref.vowels),revisit:()=>{draft=null;onboard()},discover,hintDemo,glossDemo,pickGoal,previous,onboard,store,resendCode,verifyAccount,auth,logout,profile,security,premium,settings,dismiss,trial,backup,transfer,resetSizes,decorate,remember,resume,get active(){return !!user}}
+return {premium,changePlan,authorize,quota,get limits(){return limits()},ask:askTutor,get learnerName(){return user?.name||''},async syncProgress(){await flush();return !failed&&!pending},get admin(){return user?.courseAdmin===true},get plan(){return pref},display:text=>strip(text,pref.vowels),revisit:()=>{draft=null;onboard()},discover,hintDemo,glossDemo,pickGoal,previous,onboard,store,resendCode,verifyAccount,auth,logout,profile,security,premium,settings,dismiss,trial,backup,transfer,resetSizes,decorate,remember,resume,get active(){return !!user}}
 })()
 </script>
 <style><!-- include styles/base/shell.css --></style><div id=front><nav class=row><a id=homeMark href="/" onclick="event.preventDefault();history.replaceState(null,'',location.pathname+location.search);grammar.home();window.scrollTo(0,0)" aria-label="udrusu home"><header id=brand></header></a><button id="dashToggle" aria-controls="dashLinks" aria-expanded="false">Menu ☰</button><div id="dashLinks"><button id=toolsToggle aria-expanded=false aria-controls=studyTools>Study tools ▾</button><div id=studyTools><button onclick="H.journal()">My notebook</button><button onclick="H.weekly()">Weekly report</button><button onclick="H.review()">Review</button><button class=banklink onclick="grammar.bank()">Vocabulary</button><button onclick="H.library()">Grammar</button><button onclick="H.quran()">Qur’an</button><button onclick="H.room()">Reading room</button></div><a href="#course">Course outline</a><button class=go onclick="resumeCourse()">Enter course ↗</button></div></nav>
@@ -68,11 +71,13 @@ const H=window.H=(()=>{
 <!-- include curriculum/book-1/practice.js -->
 <!-- include learning/exam.js -->
 <!-- include components/studio.js -->
+<!-- include components/library-page.js -->
 <!-- include learning/skills.js -->
 <!-- include learning/week.mjs -->
 <!-- include learning/concepts.js -->
 <!-- include components/journal.js -->
 <!-- include components/weekly.js -->
+<!-- include components/practice-page.js -->
 <!-- include learning/review.js -->
 <!-- include learning/checkpoints.js -->
 <!-- include components/reports.js -->
@@ -90,7 +95,7 @@ const H=window.H=(()=>{
 <!-- include components/session-animation.js -->
 <!-- include components/milestones.js -->
 <!-- include components/dashboard.js -->
-return {openTutor,askBox,askView,askWord,askAnswer,room,passage,roomMarks,glossRoom,speakRoom,answerRoom,collection,graduation,bookPDF,courseMap,weekly,journal,pin,redo,exportNotes,journalAction,restoreHighlight,logCompletion,focusPractice,strengths,adaptive,records,gate,roman,library,searchG,note,train,readToday,dashboard,exitStudio,road,path,resume,blocked,checkpoint,review,practice,log,bank,filterBank,star,detail,listen,drill,quran,word,close,done,take,beginTest,lastReport,shareReport,restartTest,leaveTest,tile,repair,lesson:lessonLink,next,mark,grade,hint,insert,key:keypress,pair,vowel,option,reveal,retry}
+return {backToLibrary,openTutor,askBox,askView,askWord,askAnswer,room,passage,roomMarks,glossRoom,speakRoom,answerRoom,collection,graduation,bookPDF,courseMap,weekly,journal,pin,redo,exportNotes,journalAction,restoreHighlight,logCompletion,focusPractice,strengths,adaptive,records,gate,roman,library,searchG,note,train,readToday,dashboard,exitStudio,road,path,resume,blocked,checkpoint,review,practice,log,bank,filterBank,star,detail,listen,drill,quran,word,close,done,take,beginTest,lastReport,shareReport,restartTest,leaveTest,tile,repair,lesson:lessonLink,next,mark,grade,hint,insert,key:keypress,pair,vowel,option,reveal,retry}
 })()
 
 const landingBase=window.landing
@@ -107,12 +112,14 @@ window.landing=home;home()
 <!-- include styles/layout.css -->
 <!-- include styles/arabic-font.css -->
 <!-- include styles/landing.css -->
+<!-- include styles/pricing.css -->
 <!-- include styles/study.css -->
 <!-- include styles/checkpoint.css -->
 <!-- include styles/session.css -->
 <!-- include styles/reference.css -->
 <!-- include styles/dark.css -->
 <!-- include styles/profile.css -->
+<!-- include styles/membership.css -->
 <!-- include styles/controls.css -->
 <!-- include styles/navigation.css -->
 <!-- include styles/brand.css -->
@@ -124,6 +131,9 @@ window.landing=home;home()
 <!-- include styles/room.css -->
 <!-- include styles/tutor.css -->
 <!-- include styles/milestones.css -->
+<!-- include styles/practice-page.css -->
+<!-- include styles/library-page.css -->
+<!-- include styles/reading-report.css -->
 </style>
 <script>
 <!-- include components/navigation.js -->

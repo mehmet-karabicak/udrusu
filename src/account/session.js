@@ -105,7 +105,7 @@ function recordPage(){
  const row=(a,b)=>'<div><dt>'+a+'</dt><dd>'+esc(String(b))+'</dd></div>'
  const premium=user.plan==='Premium'
  const badge=premium?'<span class=premiumMark>Premium member</span>':'<small>My profile</small>'
- return `<div class="identity${premium?' premiumIdentity':''}"><div>${badge}<h1>${esc(user.name)}</h1><p>${esc(pref.motivation)} · ${pref.goal} minutes a day</p></div><a href="#settings">Edit profile & settings →</a></div>
+ return `<div class="identity${premium?' premiumIdentity':''}"><div>${badge}<h1>${esc(user.name)}</h1><p>${esc(pref.motivation)} · ${pref.goal} minutes a day</p></div><div class=planLinks><a href="#membership">${premium?"Manage membership":"Explore Premium"} →</a><a href="#settings">Edit profile & settings →</a></div></div>
  <div class=ledger>
  <div><h2>Madina Arabic <em>Book 1</em></h2>
  <progress value="${r.sets}" max="${r.total}" aria-label="Sets completed"></progress>

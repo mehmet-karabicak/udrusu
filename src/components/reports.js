@@ -95,6 +95,7 @@ async function reportPDF(n,index){
  return new File([pdfPage(canvas)],'Udrusu-Checkpoint-'+n+'-Attempt-'+attempt+'.pdf',{type:'application/pdf'})
 }
 async function shareReport(n,index){
+ if(!await acct.authorize('exports'))return
  let file
  try{file=await reportPDF(n,index)}
  catch{el('afNotice').textContent='Could not create the PDF. Please try again.';return}

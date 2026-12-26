@@ -51,13 +51,15 @@ function priorities(){
   return [{key,focus,name,when,available,priority:(c?.miss!=null?100:0)+misses*4+Math.min(20,today()-when),detail:!c?'Awaiting practice':c.days<2||c.questions.length<3?'Building evidence · '+c.days+(c.days===1?' day':' days'):c.recent.reduce((a,b)=>a+b,0)+' of '+c.recent.length+' recent answers correct · '+c.days+' days'}]
  }).sort((a,b)=>b.priority-a.priority)
 }
-function focusPractice(key){
+async function focusPractice(key){
+ if(!await acct.authorize('focus'))return
  const entry=priorities().find(t=>t.key===key)
  if(!entry)return
  const pool=[entry.focus,...entry.available.filter(i=>i!==entry.focus)]
  start(pool.flatMap(i=>[production(i,0),production(i,1),...special.filter(t=>t.set===i)]).slice(0,8),entry.name)
 }
-function strengths(){
+async function strengths(){
+ if(!await acct.authorize('mastery'))return
  const rows=priorities()
  panel('Grammar review','<h1>Grammar progress</h1><p>Recent mistakes come first. An unassisted correct review extends the interval. Vocabulary is scheduled separately.</p>'+rows.map(r=>button('<div><strong>'+r.name+'</strong><br>'+r.detail+'</div><span>'+dayText(r.when)+' ↗</span>','focusPractice('+r.key+')','afrow')).join('')+button('Back to review','review()'))
 }

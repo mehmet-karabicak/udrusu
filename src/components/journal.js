@@ -17,6 +17,7 @@ function pin(node){
  const key=node.dataset.entry
  if(!acct.active||!key)return
 
+ if(!state.journal[key]&&acct.limits.notes!==null&&Object.keys(state.journal).length>=acct.limits.notes)return acct.premium()
  const selection=window.getSelection()
  const anchor=selection?.anchorNode
  const block=(anchor?.nodeType===1?anchor:anchor?.parentElement)?.closest('.explanation')
@@ -69,7 +70,10 @@ function journalData(key){
 function entriesFor(unit){
  return Object.keys(state.journal).filter(k=>unit<0||Math.floor(parseInt(k)/4)===unit).sort((a,b)=>parseInt(a)-parseInt(b)||state.journal[a].at-state.journal[b].at)
 }
+let notebookLesson=-1
 function journal(unit=-1,focus=''){
+ if(unit!==notebookLesson)pageNumbers.notebook=0
+ notebookLesson=unit
  const rows=entriesFor(unit)
  const choices=[...new Set(entriesFor(-1).map(k=>Math.floor(parseInt(k)/4)))]
  const picker='<select aria-label="Filter by lesson" onchange="H.journal(+this.value)"><option value="-1">All lessons</option>'+choices.map(n=>'<option value="'+n+'" '+(unit===n?'selected':'')+'>Lesson '+(n+1)+'</option>').join('')+'</select>'
@@ -78,13 +82,27 @@ function journal(unit=-1,focus=''){
   const source=url?'<a target="_blank" rel="noopener" href="'+esc(url)+'">'+esc(label)+' ↗</a>':esc(label)
   return '<article id="entry-'+k+'" class=journalEntry><small>'+esc(title)+'</small><h3>'+source+'</h3>'+
   (ar?arabic(esc(ar)):'')+'<p>'+(kind==='rule'&&state.journal[k].highlight?'<mark>'+esc(body)+'</mark>':isolateArabic(esc(body)))+'</p>'+
-  '<textarea data-note="'+k+'" maxlength=1200 dir=auto aria-label="Personal note" placeholder="Add a personal note…">'+esc(note)+'</textarea><div class=journalActions>'+
+  '<details '+(note||focus===k?'open':'')+'><summary>'+(note?'Personal note':'Add a note')+'</summary><textarea data-note="'+k+'" maxlength=1200 dir=auto aria-label="Personal note" placeholder="Add a personal note…">'+esc(note)+'</textarea></details><div class=journalActions>'+
   (question===null?button('Open set ↗','lesson('+set+')'):button('Try again →','redo('+set+','+question+')'))+
   '<button type=button data-remove="'+k+'">Remove</button></div></article>'
  }).join('')
- panel('My notebook','<div class=studyRecord><small lang=ar dir=rtl>دَفْتَرِي</small><h1>My notebook</h1><div class=journalActions>'+picker+(rows.length?button('Download PDF','exportNotes('+unit+')','go'):'')+'</div>'+
- (content||'<p>Save an example, a grammar explanation or an excerpt from a lesson. You can also save individual exercises here to try again.</p>')+'</div>')
+ const total=entriesFor(-1).length
+ libraryScreen('notebook',shelfHeading('My notebook',total+(acct.limits.notes===null?'':' of '+acct.limits.notes)+' entries')+
+ '<div class="journalActions shelfTools"><input type=search dir=auto aria-label="Search notebook" placeholder="Search saved entries">'+picker+(rows.length?button('Download PDF','exportNotes('+unit+')','go'):'')+'</div>'+
+  (acct.limits.notes!==null&&total>=acct.limits.notes?'<p>Free notebook limit reached. <button onclick="acct.premium()">Explore Premium ↗</button></p>':'')+
+ '<div class=journalGrid>'+(content||'<p>Save an example, a grammar explanation or an excerpt from a lesson. You can also save individual exercises here to try again.</p>')+'</div><p id=noEntries hidden>No matching entries in this lesson.</p>')
+ paginateShelf('notebook',el('entry-'+focus))
+ const find=dlg().querySelector('.shelfTools input')
+ find.oninput=()=>{
+  const q=clean(find.value.trim())
+  for(const article of dlg().querySelectorAll('.journalEntry')){
+   article.classList.toggle('filteredOut',!clean(article.textContent+' '+article.querySelector('textarea').value).includes(q))
+  }
+  paginateShelf('notebook',null,true)
+  el('noEntries').hidden=!rows.length||!!dlg().querySelector('.journalEntry:not(.filteredOut)')
+ }
  for(const box of dlg().querySelectorAll('[data-note]'))box.oninput=()=>{
+  box.closest('details').querySelector('summary').textContent=box.value?'Personal note':'Add a note'
   state.journal[box.dataset.note].note=encodeURIComponent(box.value.toWellFormed());save()
  }
  for(const b of dlg().querySelectorAll('[data-remove]'))b.onclick=()=>{
@@ -101,6 +119,7 @@ function redo(set,n){
  start([t],'Notebook practice')
 }
 async function exportNotes(unit){
+ if(!await acct.authorize('exports'))return
  try{
  const pages=[],stamp=new Image()
  stamp.src='/favicon.svg?v=stamp1'

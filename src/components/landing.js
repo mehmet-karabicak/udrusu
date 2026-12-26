@@ -1,6 +1,6 @@
 function guest(){
 $('front').classList.add('visitor')
-$('front').querySelector('nav>div').innerHTML='<a href="#curriculum">Curriculum</a><a href="#questions">FAQ</a>'+btn('Sign in',"auth('login')")+ '<a class="go beginLink" href="#plan">Get started</a>'
+$('front').querySelector('nav>div').innerHTML='<a href="#curriculum">Curriculum</a><a href="#pricing">Pricing</a><a href="#questions">FAQ</a>'+btn('Sign in',"auth('login')")+ '<a class="go beginLink" href="#plan">Get started</a>'
 $('welcome').hidden=true;$('hub').hidden=true
 if(!$('brand').querySelector('.signature'))$('brand').insertAdjacentHTML('beforeend','<span class=signature lang=ar dir=rtl>اُدْرُسُوا</span>')
 const chapters=[
@@ -74,7 +74,8 @@ ${btn(finished?'Save my progress →':'Create a free account →','auth()','go')
 <div id=library hidden><a href="#">← Back to the introduction</a><div id=bookMap class=split><div><small>Madina · Book 1</small><h2>All 23 lessons</h2><p>92 practice sets · 552 exercises</p><p>Each lesson builds on the last. Six checkpoints bring familiar words together in new ways, with a final review after Lesson 23.</p>${btn(finished?'Repeat the first set':'Start Lesson 1','trial()','outlineBtn')}</div>
 <div>${chapters.map(([name,ar,p,en],i)=>'<details name="courseMap"><summary><span>'+String(i+1).padStart(2,'0')+'</span>'+name+'</summary><p>'+p+'</p><div class=miniExample><bdi lang=ar>'+ar+'</bdi>'+en+'</div></details>').join('')}</div></div>
 </div>
-<footer><strong>udrusu</strong><span>Arabic for Muslim learners</span><a href="#brand">Back to top ↑</a></footer>`
+${publicPricing()}
+<footer><strong>udrusu</strong><span>Arabic for Muslim learners</span><a href="#pricing">Pricing</a><a href="#brand">Back to top ↑</a></footer>`
 discover(0)
 glossDemo(0)
 showPage()
@@ -82,9 +83,11 @@ showPage()
 function showPage(){
 if(user||!$('library'))return
 const book=location.hash==='#curriculum'
-$('reader').hidden=book
+const pricing=location.hash==='#pricing'
+$('pricing').hidden=!pricing
+$('reader').hidden=book||pricing
 $('library').hidden=!book
-if(book||!location.hash)window.scrollTo(0,0)
+if(book||pricing||!location.hash)window.scrollTo(0,0)
 else if(['#questions','#plan','#brand','#sample'].includes(location.hash))document.getElementById(location.hash.slice(1))?.scrollIntoView()
 }
 window.addEventListener('hashchange',showPage)

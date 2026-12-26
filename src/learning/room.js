@@ -14,7 +14,8 @@ function room(){
  (!available.length?button('Start learning →','lesson(0)','go'):'')+'</section>',true)
 }
 function readerLevel(i){return (i<4?'Starter':i<8?'Developing':'Consolidation')+' · '+(i<4?2:i<8?3:4)+' min'}
-function passage(i){
+async function passage(i){
+ if(i>=3&&!await acct.authorize('reading',i))return
  if(!readers[i]||!saved[readers[i][0]-1])return
  currentReader=i
  const [n,title,ar,gloss,en,note,...checks]=readers[i]

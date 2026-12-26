@@ -11,7 +11,14 @@ const complete=n=>!!checkpoints[n-1]&&course.slice(0,checkpoints[n-1].end).every
 const passed=n=>!!state.tests[n]?.passed
 const gate=i=>checkpoints.map((c,j)=>j+1).find(n=>i>=checkpoints[n-1].end&&!passed(n))
 const blocked=i=>!saved[i]&&!!gate(i)
-const button=(label,fn,cls='')=>'<button class="'+cls+'" onclick="H.'+fn+'">'+label+'</button>'
+function paidLabel(fn){
+ const skill=/^practice\('(audio|transform|vocal)'/.exec(fn)?.[1]
+ const label={weekly:'weekly',strengths:'mastery',focusPractice:'focus',exportNotes:'exports',shareReport:'exports'}[fn.split('(')[0]]
+ const feature=skill||label||(fn==='bookPDF(true)'?'exports':null)
+ const reading=/^passage\((\d+)/.exec(fn)
+ return (feature&&!acct.limits[feature])||(reading&&Number(reading[1])>=acct.limits.readings)?'<span class=planTag>Premium</span>':''
+}
+const button=(label,fn,cls='')=>'<button class="'+cls+'" onclick="H.'+fn+'">'+label+paidLabel(fn)+'</button>'
 const arabic=a=>'<div class="arab" dir="rtl" lang="ar">'+a+'</div>'
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const clean=x=>x.normalize('NFC').toLowerCase().replace(/[ً-ْٰـ؟،.,!?“”]/g,'').replace(/\s+/g,' ').trim()

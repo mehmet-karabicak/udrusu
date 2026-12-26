@@ -1,0 +1,36 @@
+#front #pricing{max-width:1080px;width:90%;margin:auto;padding:clamp(36px,5vw,76px) 0;font:18px/1.55 'Source Sans 3',sans-serif}
+#pricing .priceIntro{text-align:center;max-width:720px;margin:0 auto 38px}
+#front #pricing h1,#front #pricing h2{font:500 clamp(36px,5vw,60px)/1.1 Newsreader,Georgia;color:inherit;margin:18px 0}
+#front #pricing>h2{font-size:38px;margin:52px 0 20px}
+#front #pricing p{color:inherit;margin:0 0 22px}
+#pricing .pricePair{display:grid;grid-template-columns:1fr 1.2fr}
+#pricing .pricePair>div{padding:clamp(26px,3vw,44px)}
+#pricing .priceBasic{background:#f1ecde;border:1px solid var(--line)}
+#pricing .pricePlus{background:linear-gradient(115deg,#0d302a,#19493e);color:var(--paper);position:relative;isolation:isolate;overflow:hidden;outline:1px solid #e6c47a66;outline-offset:-7px}
+#pricing .pricePlus:before{content:"";position:absolute;inset:-15% -38% -15% 48%;background:url('/favicon.svg?v=stamp1') center/contain no-repeat;opacity:.065;z-index:-1}
+#front #pricing small{display:inline-flex;gap:9px;align-items:center;text-transform:uppercase;letter-spacing:.16em;font:600 14px 'Source Sans 3';color:#81581a;min-height:34px}
+#front #pricing .pricePlus small{background:linear-gradient(115deg,#deb865,#ffe6a3,#e3bd70);padding:6px 14px;border-radius:4px;color:var(--pine)}
+#pricing small img{filter:brightness(.22)}
+#pricing h2 span{font:18px 'Source Sans 3'}
+#pricing .yearPrice{border-top:1px solid #ecd49e66;padding-top:16px;color:#ffdfa0}
+#pricing .yearPrice b{display:inline-block;margin-left:8px}
+#front #pricing .priceInfo{font-size:16px;margin:12px 0 0;opacity:.88}
+#pricing table{border-collapse:collapse;text-align:left;width:100%;table-layout:fixed}
+#pricing th,#pricing td{padding:15px;border-bottom:1px solid var(--line);vertical-align:top}
+#pricing th:first-child{width:24%;padding-left:0}
+#pricing tr>:last-child{width:42%;background:#c7983212}
+#pricing thead th:last-child{color:#81581a}
+#pricing>a{display:inline-block;margin-top:24px;color:inherit}
+@media(max-width:840px){
+
+ #pricing .pricePair{grid-template-columns:1fr}
+ #front #pricing{font-size:17px}
+}
+@media(max-width:540px){
+ #front.visitor nav #dashLinks>*{font-size:clamp(13px,3.7vw,16px)}
+ #front.visitor nav #dashLinks .beginLink{padding-inline:6px}
+ #pricing table{font-size:15px;line-height:1.4}
+ #pricing td,#pricing th{padding:12px 5px;overflow-wrap:anywhere}
+ #pricing th:first-child{width:27%}
+ #pricing tr>:last-child{width:40%}
+}

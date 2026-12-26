@@ -1,14 +1,14 @@
 function accountRoute(){
  if(!user)return
- const editing=location.hash==='#settings',visible=editing||location.hash==='#profile'
+ const editing=location.hash==='#settings',plans=location.hash==='#membership',visible=editing||plans||location.hash==='#profile'
  let root=$('memberPage')
  if(!visible){root?.remove();document.documentElement.classList.remove('memberView');return}
  if(!root){root=document.createElement('div');root.id='memberPage';document.body.append(root)}
  document.documentElement.classList.add('memberView')
- root.innerHTML=`<nav aria-label="Account"><a href="#" class=wordmark onclick="grammar.home()">{{udrusuWordmark}}</a><a href="#profile" ${editing?'':'aria-current=page'}>Profile</a><a href="#settings" ${editing?'aria-current=page':''}>Settings</a><button type=button onclick="acct.logout()">Sign out</button></nav>
+ root.innerHTML=`<nav aria-label="Account"><a href="#" class=wordmark onclick="grammar.home()">{{udrusuWordmark}}</a><a href="#profile" ${editing||plans?'':'aria-current=page'}>Profile</a><a href="#settings" ${editing?'aria-current=page':''}>Settings</a><button type=button onclick="acct.logout()">Sign out</button></nav>
  <div role=main><a href="#" class=return onclick="grammar.home()">← Dashboard</a>
  ${document.body.classList.contains('studying')?'<a class=return href="#">Return to lesson →</a>':''}
- ${editing?'<h1>Settings</h1><form id=preferences></form>':recordPage()}
+ ${plans?membershipPage():editing?'<h1>Settings</h1><form id=preferences></form>':recordPage()}
  <div id=memberError role=alert></div></div>`
  if(editing)renderSettings()
  root.querySelector('h1').tabIndex=-1
@@ -16,7 +16,7 @@ function accountRoute(){
  window.scrollTo(0,0)
 }
 window.addEventListener('hashchange',accountRoute)
-function premium(){box('udrusu Premium','<p>Premium is planned. There’s no paid subscription or checkout yet. Your reading settings and all current course features remain available for free.</p>'+btn('Back to account','profile()'))}
+
 async function logout(){await flush();try{await call('logout');try{sessionStorage.removeItem('udrusu.dashboardFlight')}catch{};history.replaceState(null,'',location.pathname);reload()}catch(e){($('accError')||$('memberError')).textContent=e.message}}
 function security(del=false){
 box(del?'Delete your account?':'Change your password',(del?'<p>This permanently removes your account, progress and study history from udrusu. You can export a copy first.</p>':'')+field(del?'password':'current','Current password','password','autocomplete=current-password')+(del?'':field('password','New password','password','minlength=12 autocomplete=new-password')),del?'Permanently delete account':'Save password',async f=>{
@@ -45,11 +45,20 @@ function renderSettings(){
  <div class=saveBar><button type=submit class=go>Save changes</button><span role=status id=saveStatus></span></div>
  <fieldset><legend>Account & security</legend>
  <p>${esc(user.plan)} membership</p>
- ${btn('About Premium','premium()')}${btn('Change password','security()')}${btn('Sign out','logout()')}</fieldset>
+ ${btn('Manage membership','premium()')}${btn('Change password','security()')}${btn('Sign out','logout()')}</fieldset>
  <fieldset><legend>Study data</legend>${btn('Export progress','backup()')}${btn('Import progress','transfer()')}${btn('Delete account','security(true)','danger')}</fieldset>`
  for(const k of ['theme','vowels','motivation'])form.elements[k].value=pref[k]
  form.elements.weeklyEmail.value=pref.weeklyEmail?'on':'off'
  form.elements.weeklyEmail.options[1].disabled=!mail||!user.verified
+ if(!limits().weekly){
+  form.elements.weeklyEmail.disabled=true
+  form.elements.weeklyEmail.closest('fieldset').querySelector('p').innerHTML='<a class=planLink href="#membership">Weekly email reports · Premium ↗</a>'
+ }
+ if(!limits().adaptive){
+  const opt=form.elements.vowels.querySelector('[value=adaptive]')
+  opt.disabled=true;opt.textContent='Adaptive · Premium'
+  form.elements.vowels.closest('label').insertAdjacentHTML('afterend','<a class=planLink href="#membership">Explore adaptive vowel marks ↗</a>')
+ }
  form.oninput=preview;preview()
  form.onsubmit=async e=>{
   e.preventDefault()

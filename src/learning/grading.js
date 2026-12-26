@@ -26,7 +26,8 @@ body+='<input id=answerAF dir=rtl lang=ar placeholder="…" aria-label="Arabic a
 if(!test&&!practiceTest&&k!=='recall'&&k!=='fix'&&record('g'+t.set).level<3)body+=button('Show a hint','hint()')+'<div id=helpAF></div>'
 }
 if(k==='flash')body+=button('Reveal translation','reveal()','go')
-panel(mode+' · '+(pos+1)+' / '+run.length,'<progress max="'+run.length+'" value="'+pos+'"></progress><h2>'+head+'</h2><div class=afprompt>'+t.prompt+'</div><div id=afbody>'+(t.audioId!=null?audioPrompt(t.audioId):'')+body+'</div><div id=outAF role=status aria-live=polite aria-atomic=true></div><footer>'+(test||practiceTest?'':button('End session','review()'))+(k==='flash'?'':'<button id=markAF class=go onclick="H.mark()">Check answer</button>')+'</footer>',!!(test||practiceTest),!!test,practiceTest)
+panel(mode+' · '+(pos+1)+' / '+run.length,'<progress max="'+run.length+'" value="'+pos+'"></progress><h2>'+head+'</h2><div class=afprompt>'+t.prompt+'</div><div id=afbody>'+(t.audioId!=null?audioPrompt(t.audioId):'')+body+'</div><div id=outAF role=status aria-live=polite aria-atomic=true></div><footer>'+(k==='flash'?'':'<button id=markAF class=go onclick="H.mark()">Check answer</button>')+'</footer>',true,!!test,practiceTest)
+if(!test&&!practiceTest)practiceFrame(k)
 if(k==='tiles')drawTiles()
 if(k==='transform')bindTransform()
 if(k==='vocal')bindVowels(t)
@@ -59,6 +60,7 @@ el('afbody').querySelectorAll('button').forEach((b,j)=>{let n=Math.floor(j/2),id
 function option(i){
  if(locked)return
  const t=run[pos],given=(t.options||t.choices.map(j=>words[j].en))[i]
+ if(!test&&!practiceTest)el('afbody').querySelectorAll('.afrow')[i]?.classList.add('practicePick')
  const meaning=t.choices&&!t.options?words[t.choices[i]].ar:null
  grade(given===t.b,meaning?'“'+esc(given)+'” corresponds to <bdi>'+meaning+'</bdi>.':explainChoice(given,t.b))
 }
@@ -90,6 +92,7 @@ if(test){
 }
 keepSeals()
 save()
+if(!test&&!practiceTest){dlg().querySelector('progress').value=pos+1;if(t.kind==='flash')return next()}
 if(test){
  const studio=el('studio')
  studio.querySelector('progress').value=pos+1
@@ -129,8 +132,10 @@ if(practiceTest){
  panel('Checkpoint '+practiceTest+' · Practice','<h1>'+right+' / '+run.length+' correct</h1><p>Your checkpoint score is unchanged.</p>'+(fail.length?button('Retry missed questions','retry()','go'):''),true,false,practiceTest)
  return
 }
-panel(mode,'<h1>'+right+' / '+run.length+' correct</h1>'+extra+(fail.length?'<p>Review '+[...new Set(fail.map(t=>course[t.set][0]))].join(' · ')+'</p>'+button('Practise mistakes','retry()','go'):'<p>All items answered correctly.</p>')+button('Done','done()'))
+const flash=run.every(t=>t.kind==='flash')
+panel(mode,'<div class=practiceSummary><img src="/favicon.svg?v=stamp1" width="62" height="62" alt=""><small>Session complete</small><h1>'+right+' of '+run.length+(flash?' remembered':' correct')+'</h1><p>'+(fail.length?fail.length+(fail.length===1?' item':' items')+' to revisit.':flash?'You remembered every card.':'All answers correct.')+'</p><div>'+button(libraryReturn?'Back to '+shelves[libraryReturn.split('/')[0]]:'Back to practice','backToLibrary()',fail.length?'':'go')+(fail.length?button(flash?'Repeat missed cards':'Practise mistakes','retry()','go'):'')+'</div></div>',true)
+practiceFrame('summary')
 }
 function retry(){start([...fail],'Targeted practice',0,practiceTest)}
-function done(){close();home()}
-function lessonLink(i){if(allowed(i)){close();beginLesson(i)}else if(gate(i))take(gate(i))}
+function done(){libraryReturn='';leavePractice();close();home()}
+function lessonLink(i){if(allowed(i)){leavePractice();close();beginLesson(i)}else if(gate(i))take(gate(i))}

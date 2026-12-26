@@ -1,0 +1,56 @@
+#studio.libraryScreen .qLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(275px,32%);gap:32px;align-items:start}
+#studio.libraryScreen .qSide{grid-column:2;grid-row:1}
+#studio.libraryScreen .qVerses{grid-column:1;grid-row:1}
+#studio.libraryScreen .qVerses>p{margin:0 0 12px;font-size:16px}
+#studio.libraryScreen .qNav{margin-top:0;gap:10px}
+#studio.libraryScreen .qNav select{background:#11372f!important;border-color:#dfc78a!important;color:#fff9ee!important;width:auto;max-width:100%}
+#studio.libraryScreen .qVerse{margin:0 0 16px;padding:18px 24px;border-radius:9px}
+#studio.libraryScreen .qLine{text-align:center;margin:6px 0}
+#studio.libraryScreen .qVerse details{margin:8px 0 0}
+#studio.libraryScreen :is(.qGuide,.qMore,.weekInsights>div,.weekOffer){padding:20px;background:var(--panel,#fffdf8);border:1px solid var(--rule,#ded8c7);border-radius:9px}
+#studio.libraryScreen #qSummary{margin-top:8px}
+#studio.libraryScreen .qLegend{gap:10px 16px;margin-bottom:0}
+#studio.libraryScreen .qMore{margin:14px 0}
+#studio.libraryScreen .qMore summary{min-height:0;padding:0;font-size:16px}
+#studio.libraryScreen .qCoverage{padding:16px 0 0;border:0}
+#studio.libraryScreen .qCoverage>small{display:none}
+#studio.libraryScreen .qStats{grid-template-columns:1fr;margin-top:0;gap:10px}
+#studio.libraryScreen .qStats>div{display:flex;align-items:center;gap:12px;font-size:14px}
+#studio.libraryScreen .qStats strong{min-width:72px;font-size:25px}
+#studio.libraryScreen[data-shelf=weekly] .shelfBody{margin-top:26px;max-width:960px}
+#studio.libraryScreen .weekNav{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:center;margin:12px 0}
+#studio.libraryScreen .weekNav strong:only-child{margin:auto}
+#studio.libraryScreen .weekNav :is(button,span){margin:0;min-width:94px;padding:9px 10px;font-size:16px}
+#studio.libraryScreen .weekDays>div{padding:12px 2px}
+#studio.libraryScreen .weekDays strong{margin:6px 0}
+#studio.libraryScreen .weekStats{margin:18px 0;padding:0 0 18px}
+#studio.libraryScreen .weekStats strong{margin:4px 0}
+#studio.libraryScreen .weekInsights{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#studio.libraryScreen :is(.weekInsights,.weekOffer) h2{margin:0 0 10px;font-size:30px}
+#studio.libraryScreen :is(.weekInsights,.weekOffer) p{margin:6px 0 14px}
+#studio.libraryScreen .weekTotal{text-align:center;font-size:16px;margin:18px 0}
+#studio.libraryScreen .weekOffer{text-align:center;max-width:640px;margin:26px auto}
+#studio.libraryScreen .weekOffer .go{margin:0}
+@media(max-width:880px){
+ #studio.libraryScreen .qLayout{display:flex;flex-direction:column;gap:12px}
+ #studio.libraryScreen .qLayout>div{width:100%}
+ #studio.libraryScreen .qGuide{padding:0;border:0;background:none}
+ #studio.libraryScreen .qGuide small{display:none}
+ #studio.libraryScreen .qLegend{margin-top:8px;font-size:14px}
+ #studio.libraryScreen .qMore{padding:10px 14px}
+ #studio.libraryScreen .qVerse{padding:14px}
+ #studio.libraryScreen .qNav select{width:100%}
+ #studio.libraryScreen .weekInsights{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+ #studio.libraryScreen .shelfTabs{gap:4px;font-size:clamp(13px,3.9vw,16px)}
+ #studio.libraryScreen .weekNav{font-size:14px;gap:4px}
+ #studio.libraryScreen .weekNav :is(button,span){min-width:0;font-size:14px;padding:8px 5px;white-space:nowrap}
+ #studio.libraryScreen .weekStats{grid-template-columns:1fr 1fr;gap:10px;font-size:15px}
+ #studio.libraryScreen .weekStats strong{font-size:26px}
+ #studio.libraryScreen .weekDays>div{font-size:13px;padding:8px 0}
+ #studio.libraryScreen .weekDays strong{font-size:20px}
+}
+
+#studio.libraryScreen .qReader .qMore{margin:12px 0 0}
+@media(max-width:880px){#studio.libraryScreen .qReader .qGuide{background:none;padding:0;border:0}#studio.libraryScreen .qReader .qMore{padding:10px 14px}}

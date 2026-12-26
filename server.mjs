@@ -1,3 +1,4 @@
+import {benefits,prices} from './src/membership.mjs'
 import {askAI,validAsk} from './src/tutor.mjs'
 import { DatabaseSync } from 'node:sqlite'
 import { randomBytes, createHash, timingSafeEqual, scrypt } from 'node:crypto'
@@ -92,7 +93,7 @@ function init(){
  const dir=process.env.HALA_DATA||join(process.cwd(),'.private')
  mkdirSync(dir,{recursive:true,mode:0o700})
  db=new DatabaseSync(join(dir,'hala.sqlite'))
- db.exec(`PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL;
+ db.exec(`PRAGMA foreign_keys=ON; CREATE TABLE IF NOT EXISTS demo_plans(uid TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, info TEXT NOT NULL); PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL;
  CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY,email TEXT UNIQUE NOT NULL,name TEXT NOT NULL,salt TEXT NOT NULL,password BLOB NOT NULL,recovery TEXT,plan TEXT NOT NULL DEFAULT 'Free' CHECK(plan IN ('Free','Premium')),settings TEXT NOT NULL DEFAULT '{}',progress TEXT NOT NULL DEFAULT '{}',revision INTEGER NOT NULL DEFAULT 0);
  CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY,uid TEXT REFERENCES users(id) ON DELETE CASCADE,expires INTEGER);
  CREATE TABLE IF NOT EXISTS course_admins(uid TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE);
@@ -121,7 +122,23 @@ function prefs(x){
  o.vowels=x.vowels;o.motivation=String(x.motivation||'').slice(0,50);o.language=String(x.language||'').slice(0,50)
  return o
 }
-function progress(x){
+function effectiveSettings(u){
+ const settings=JSON.parse(u.settings)
+ if(!benefits(u.plan).adaptive&&settings.vowels==='adaptive')settings.vowels='full'
+ if(!benefits(u.plan).weekly)settings.weeklyEmail=false
+ return settings
+}
+function checkStudy(data,me){
+ const limits=benefits(me?.plan)
+ if(limits.notes===null)return
+ const before=JSON.parse(JSON.parse(me?.progress||'{}').halaStudy2||'{}')
+ const keys=Object.keys(data.journal||{})
+ if(keys.length>limits.notes&&keys.some(k=>!Object.hasOwn(before.journal||{},k)))fail('Free notebooks hold 10 entries.',403)
+ for(const [k,v] of Object.entries(data.readers||{})){
+  if(v&&!['1','8','14'].includes(k)&&!before.readers?.[k])fail('Premium reading.',403)
+ }
+}
+function progress(x,me){
  if(!x||typeof x!=='object'||Array.isArray(x))fail('Invalid progress.')
  for(const [key,value] of Object.entries(x)){
  if(!['halaMeaning','halaStudy2','halaMadinaB1L1','halaMadinaB1L1Started','halaResume','halaTime'].includes(key)||typeof value!=='string')fail('Unknown progress field.')
@@ -138,6 +155,7 @@ if(!data||typeof data!=='object'||Array.isArray(data))fail('Invalid record.')
  if(key==='halaResume'&&(!(data.i===-1||int(data.i,91))||!Array.isArray(data.queue)||!data.queue.every(n=>int(n,5))||!int(data.score,6)||!int(data.attempts,1000000)))fail('Invalid resume data.')
  if(key.startsWith('halaMadina'))for(const [i,val] of Object.entries(data))if(!int(+i,91)||(key.endsWith('Started')?val!==true:!int(val?.best,6)))fail('Invalid lesson record.')
  if(key==='halaStudy2'){
+ checkStudy(data,me)
  for(const k of ['journal','days','concepts'])if(data[k]!=null&&(typeof data[k]!=='object'||Array.isArray(data[k])))fail('Invalid study record.')
  for(const [key,entry] of Object.entries(data.journal||{})){
   if(!/^(?:[0-9]|[1-8][0-9]|9[01])-(?:example|rule|source|q[0-5])$/.test(key))fail('Invalid notebook source.')
@@ -180,6 +198,39 @@ export const lessonAudio=new Set([14,10,12,21,8,10,13,12,12,24,15,14,23,17,13,11
  return Array.from({length:count},(_,i)=>'/audio/lesson-'+String(unit+1).padStart(2,'0')+'/word-'+String(start+i+1).padStart(2,'0')+'.mp3')
 })
  .filter(path=>existsSync(join(process.cwd(),'public',path))))
+// Local simulator only. Never assign a real subscription or collect payment.
+function demo(u,action){
+ if(hosted||!u)return null
+ db.exec('BEGIN IMMEDIATE')
+ try{
+  const row=db.prepare('SELECT info FROM demo_plans WHERE uid=?').get(u.id)
+  const info=JSON.parse(row?.info||'{"history":[]}')
+  const now=Date.now()
+  function renew(at){
+   const d=new Date(at),day=d.getUTCDate()
+   d.setUTCDate(1)
+   d.setUTCMonth(d.getUTCMonth()+(info.cycle==='annual'?12:1))
+   d.setUTCDate(Math.min(info.anchor||day,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate()))
+   info.end=d.getTime()
+   info.history.unshift({at,cycle:info.cycle,cents:prices[info.cycle]})
+  }
+  while(info.end&&info.end<=now){
+   if(info.cancelled)info.end=null
+   else renew(info.end)
+  }
+  if(action){
+   if(Object.hasOwn(prices,action)&&!info.end&&u.plan==='Free'){
+    info.cycle=action;info.cancelled=false;info.anchor=new Date(now).getUTCDate();renew(now)
+   }else if(info.end&&['cancel','resume'].includes(action))info.cancelled=action==='cancel'
+   else fail('This plan change is unavailable.',409)
+  }
+  if(info.end)u.plan='Premium'
+  const json=JSON.stringify(info)
+  if((row||action)&&row?.info!==json)db.prepare('INSERT OR REPLACE INTO demo_plans VALUES(?,?)').run(u.id,json)
+  db.exec('COMMIT')
+  return info
+ }catch(e){db.exec('ROLLBACK');throw e}
+}
 export function page(){return renderPage({hosted, lessonAudio})}
 export async function api(req){
  let headers={'Cache-Control':'no-store'},cookie=''
@@ -194,7 +245,9 @@ export async function api(req){
  const token=digest((req.headers.get('cookie')||'').match(/(?:^|; *)hala_session=([^;]+)/)?.[1]||'')
  if(now>cleanup){cleanup=now+60000;(await sql('DELETE FROM sessions WHERE expires<?').run(now))}
  const me=(await sql('SELECT u.* FROM users u JOIN sessions s ON s.uid=u.id WHERE s.token=? AND s.expires>?').get(token,now))
- const publicData=async u=>({verified:await verified(u),courseAdmin:!!(await sql("SELECT 1 FROM course_admins WHERE uid=?").get(u.id)),id:u.id,name:u.name,email:u.email,plan:u.plan,settings:JSON.parse(u.settings),progress:JSON.parse(u.progress),rev:u.revision})
+ const billing=demo(me)
+ const remaining=async u=>Math.max(0,benefits(u.plan).questions-((await sql('SELECT n FROM attempts WHERE bucket=?').get(digest('tutor:'+Math.floor(now/86400000)+':learner:'+u.id)))?.n||0))
+ const publicData=async u=>({billing:u===me?billing:demo(u),limits:benefits(u.plan),remaining:await remaining(u),verified:await verified(u),courseAdmin:!!(await sql("SELECT 1 FROM course_admins WHERE uid=?").get(u.id)),id:u.id,name:u.name,email:u.email,plan:u.plan,settings:effectiveSettings(u),progress:JSON.parse(u.progress),rev:u.revision})
  if(act==='ask'){
   if(!me||me.id!==body.id)fail('Please sign in again.',401)
   if(!validAsk(body))fail('Check the lesson and question.',400)
@@ -203,9 +256,13 @@ export async function api(req){
   if(!await verified(me))return send({verificationRequired:true,mailAvailable:mailEnabled()})
   const day=Math.floor(now/86400000)
   await sql('DELETE FROM attempts WHERE expires<?').run(now)
-  for(const [bucket,limit] of [['learner:'+me.id,me.plan==='Premium'?20:1],['total',1000]]){
+  for(const [bucket,limit] of [['learner:'+me.id,benefits(me.plan).questions],['total',1000]]){
    const hit=await sql('INSERT INTO attempts VALUES(?,1,?) ON CONFLICT(bucket) DO UPDATE SET n=n+1 RETURNING n').get(digest('tutor:'+day+':'+bucket),(day+1)*86400000)
-   if(hit.n>limit)return send({limited:true})
+   if(hit.n>limit){
+   if(bucket==='total')await sql('UPDATE attempts SET n=n-1 WHERE bucket=?').run(digest('tutor:'+day+':learner:'+me.id))
+   else await sql('UPDATE attempts SET n=n-1 WHERE bucket=?').run(digest('tutor:'+day+':'+bucket))
+   return send({limited:true,remaining:await remaining(me)})
+  }
   }
   try{
    const saved=JSON.parse(JSON.parse(me.progress).halaMadinaB1L1||'{}')
@@ -214,8 +271,8 @@ export async function api(req){
     for(const bucket of ['learner:'+me.id,'total'])await sql('UPDATE attempts SET n=n-1 WHERE bucket=?').run(digest('tutor:'+day+':'+bucket))
     return send({monthlyLimit:true})
    }
-   return send({answer})
-  }catch{return send({unavailable:true})}
+   return send({answer,remaining:await remaining(me)})
+  }catch{return send({unavailable:true,remaining:await remaining(me)})}
  }
  if(act==='load')return send({mail:mailEnabled(),user:me?await publicData(me):null})
  if(['requestReset','requestVerification','verifyExisting'].includes(act)){
@@ -294,7 +351,17 @@ export async function api(req){
  return send({user:await publicData(u),recovery})
  }
  if(!me||me.id!==body.id)fail('Your session changed. Reload and sign in.',401)
+ if(act==='billing'&&!hosted&&typeof body.change==='string'&&body.change){
+  return send({billing:demo(me,body.change)})
+ }
+ const limits=benefits(me.plan)
+ if(act==='access'){
+  if(body.feature==='reading'&&Number.isInteger(body.index)&&body.index>=0&&body.index<limits.readings)return send({allowed:true})
+  if(!Object.hasOwn(limits,body.feature)||limits[body.feature]!==true)fail('Premium membership required.',403)
+  return send({allowed:true})
+ }
  if(act==='profile'){
+   if((!limits.weekly&&body.settings?.weeklyEmail)||(!limits.adaptive&&body.settings?.vowels==='adaptive'))fail('Premium membership required.',403)
    if(body.settings?.weeklyEmail===true&&(!mailEnabled()||!await verified(me)))fail('Verify your email before enabling reports.')
  const name=String(body.name||'').trim().slice(0,48)
  if(!name)fail('Enter your name.')
@@ -302,7 +369,7 @@ export async function api(req){
  return send({ok:true})
  }
  if(act==='sync'){
- if(!(await sql('UPDATE users SET progress=?,revision=revision+1 WHERE id=? AND revision=?').run(progress(body.progress),me.id,body.rev)).changes)fail('Another tab saved newer progress. Reload before continuing.',409)
+ if(!(await sql('UPDATE users SET progress=?,revision=revision+1 WHERE id=? AND revision=?').run(progress(body.progress,me),me.id,body.rev)).changes)fail('Another tab saved newer progress. Reload before continuing.',409)
  return send({rev:body.rev+1})
  }
  fail('Unknown operation.')
@@ -317,8 +384,10 @@ export async function sendWeeklyReports(now=new Date()){
  const start=Math.floor(now.getTime()/86400000)-7
  const rows=await sql("SELECT u.id FROM users u JOIN verified_emails v ON v.uid=u.id WHERE u.settings LIKE ? AND NOT EXISTS (SELECT 1 FROM weekly_sent w WHERE w.uid=u.id AND w.week=?) LIMIT 500").all('%"weeklyEmail":true%',start)
  for(const {id} of rows){
-  const u=await sql('SELECT email,settings,progress FROM users WHERE id=?').get(id)
-  if(!u||JSON.parse(u.settings).weeklyEmail!==true)continue
+  const u=await sql('SELECT id,plan,email,settings,progress FROM users WHERE id=?').get(id)
+  if(!u)continue
+  demo(u)
+  if(!benefits(u.plan).weekly||JSON.parse(u.settings).weeklyEmail!==true)continue
   const data=JSON.parse(u.progress),study=JSON.parse(data.halaStudy2||'{}')
   const report=weekSummary(start,study.days||{},JSON.parse(data.halaTime||'{}'))
   if(!report.active)continue

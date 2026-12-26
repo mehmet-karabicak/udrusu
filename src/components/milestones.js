@@ -61,11 +61,12 @@ function graduation(celebrate=false){
  const date=bookDate()
  panel('Book 1 · Completion','<article class="bookHonours'+(celebrate?' celebrateBook':'')+'"><div class=bookMedal>'+rosette(6)+'</div><small>Madina Arabic · Book 1</small><h1>Book 1 complete</h1><p>'+esc(acct.learnerName)+(date?' · '+date:'')+'</p><p>23 lessons · 92 sets · 552 exercises</p><div class=cpActions>'+button('Download certificate','bookPDF(false)','go')+button('Download report','bookPDF(true)')+'</div></article>'+
  '<div class=bookRecord><h2>Academic record</h2><p>Best scores across all attempts</p>'+scores.map((score,i)=>button('<span>'+roman[i+1]+' · '+(i===5?'Final exam':divisions[i])+'</span><strong>'+score+' / 20 ↗</strong>','take('+(i+1)+')','afrow')).join('')+
- '<h3>Strengths</h3><p>'+strong+'</p><h3>Prepare for Book 2</h3><p>Book 2 is not available yet. '+(revisit.length?'Start with these topics from your recent mistakes.':'Keep your vocabulary fresh with a mixed review and a daily reading.')+'</p>'+
- revisit.map(r=>button(r.name+' ↗','focusPractice('+r.key+')')).join('')+button('Open review →','review()')+button('Daily reading →','readToday()')+'</div>',true)
+ (acct.limits.mastery?'<h3>Strengths</h3><p>'+strong+'</p><h3>Prepare for Book 2</h3><p>Book 2 is not available yet. '+(revisit.length?'Start with these topics from your recent mistakes.':'Keep your vocabulary fresh with a mixed review and a daily reading.')+'</p>'+
+ revisit.map(r=>button(r.name+' ↗','focusPractice('+r.key+')')).join(''):button('Grammar progress','strengths()'))+button('Open review →','review()')+button('Daily reading →','readToday()')+'</div>',true)
  if(celebrate)cue('complete')
 }
 async function bookPDF(report){
+ if(report&&!await acct.authorize('exports'))return
  if(!graduated())return
  try{
   const stamp=new Image(),medal=new Image()

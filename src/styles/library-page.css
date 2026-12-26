@@ -1,0 +1,81 @@
+body:has(.libraryScreen){overflow:hidden}
+body:has(.libraryScreen)>:is(#front,#studyBar,#chapter,#rail,main){display:none!important}
+#studio.libraryScreen{position:fixed;inset:0;z-index:30;display:block;overflow:auto;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;border:0;box-shadow:none;border-radius:0;padding:0 var(--brand-edge) 60px;background:var(--page,#faf8f1);color:var(--text,#14352f);scroll-padding-block:100px 20px}
+#studio.libraryScreen>.cap{top:0;background:inherit;padding:var(--nav-pad) 0;margin:0;justify-content:space-between}
+#studio.libraryScreen>.cap button{display:flex;align-items:center;background:none;margin:0;padding-inline:0}
+#studio.libraryScreen .shelfBody{max-width:1050px;margin:auto}
+#studio.libraryScreen.itemView .shelfBody{max-width:760px}
+#studio.libraryScreen :is(h1,h2)[tabindex]{outline:none}
+.shelfTabs{display:flex;gap:clamp(18px,3vw,38px);border-bottom:1px solid var(--rule);margin:12px 0 24px}
+.shelfTabs a{font-weight:500;text-decoration:none;color:inherit;padding:12px 0;border-bottom:3px solid transparent}
+.shelfTabs a[aria-current],.shelfTabs a:hover{border-color:#c19951}
+#studio .shelfHeading{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;background:#11372f;color:#fff9ee;padding:22px 28px;border-bottom:3px double #daba79;margin-bottom:18px}
+#studio .shelfHeading h1{margin:0;font:500 clamp(32px,4vw,44px)/1.15 Newsreader,Georgia;color:inherit}
+#studio .shelfHeading span{color:#f2d28d!important;font-size:16px}
+#studio .shelfFilters,#studio .shelfTools{display:flex;gap:10px;margin:0 0 14px;align-items:center}
+#studio.libraryScreen :is(input[type=search],select){min-width:0;background:var(--panel,#fffdf8);border:1px solid var(--rule,#d2c9b4);border-radius:7px;padding:8px 12px;color:inherit;font:16px var(--ui-body);height:46px;margin:0}
+#studio.libraryScreen input[type=search]{flex:1}
+#studio .shelfFilters .afkeys{margin:0;flex:1.2;flex-wrap:nowrap}
+#studio .shelfFilters select{flex:1;width:0}
+#studio.libraryScreen :is(#glist,#afList,.journalGrid){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
+#studio.libraryScreen #afList>:is(.afkeys,h3,p){grid-column:1/-1}
+#studio.libraryScreen #afList h3{margin:14px 0 0;font-size:17px}
+#studio.libraryScreen #afList .afkeys{align-items:center;margin:0;gap:8px}
+#studio.libraryScreen #afList .afkeys span{margin-left:auto;font-size:15px}
+#studio.libraryScreen #afList .afkeys button{margin:0;padding:8px 14px;font-size:16px}
+#studio.libraryScreen :is(.afword,#glist .afrow,.journalEntry){margin:0;background:var(--panel,#fffdf8);border:1px solid var(--rule,#ded8c7);border-radius:9px;min-width:0}
+#studio.libraryScreen :is(.afword,#glist .afrow):hover{border-color:#b78b43}
+#studio.libraryScreen #afList .afword{display:flex;align-items:center;padding:3px 10px;gap:6px}
+#studio.libraryScreen #afList .afword .afrow{margin:0;padding:4px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px;border:0;align-items:center}
+#studio.libraryScreen #afList .afword .afrow b{justify-self:center;align-self:center;padding:0;line-height:1.7}
+#studio.libraryScreen #glist .afrow{padding:14px 18px}
+#studio.libraryScreen #glist small{font-size:13px;letter-spacing:.04em}
+#studio.libraryScreen .journalGrid{align-items:start}
+#studio.libraryScreen .journalEntry{padding:18px 20px}
+#studio.libraryScreen .journalEntry .journalActions{margin:8px 0 0}
+#studio.libraryScreen .journalEntry details{margin:10px 0}
+#studio.libraryScreen .journalEntry summary{min-height:0;padding:6px 0}
+#studio.libraryScreen .journalEntry textarea{background:transparent;color:inherit;width:100%;font:inherit;border:1px solid var(--rule);border-radius:6px;padding:10px}
+#studio.libraryScreen .shelfTools .planTag{color:inherit}
+#studio.libraryScreen.itemView[data-shelf=vocabulary] .shelfBody{text-align:center}
+#studio.libraryScreen.itemView[data-shelf=vocabulary] .shelfBody>.arab:first-of-type{font-size:clamp(42px,5vw,64px)}
+@media(max-width:780px){
+ #studio.libraryScreen :is(#glist,#afList,.journalGrid){grid-template-columns:minmax(0,1fr);gap:8px}
+ #studio .shelfFilters,#studio .shelfTools{flex-wrap:wrap;gap:8px}
+ #studio.libraryScreen input[type=search]{flex:1 0 100%}
+ #studio .shelfFilters .afkeys{width:100%;gap:6px}
+ #studio.libraryScreen select{padding:6px;font-size:15px}
+ #studio .shelfHeading{padding:16px 18px}
+ .shelfTabs{justify-content:space-between;gap:6px;font-size:16px;margin:4px 0 16px}
+ #studio.libraryScreen #afList .afkeys{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+ #studio.libraryScreen #afList .afkeys button{font-size:14px;line-height:1.2;padding:6px;height:100%}
+ #studio.libraryScreen #afList .afkeys span{grid-column:1/-1}
+ #studio.libraryScreen #afList .afword{padding-inline:4px}
+ #studio .shelfTools .go{font-size:15px;padding:10px}
+}
+#studio.libraryScreen .shelfFilters .afkeys:has(select){display:flex}
+#studio.libraryScreen .shelfFilters .afkeys select{width:auto;flex:1 1 0}
+#studio.libraryScreen #afList>.afkeys{display:flex;flex-wrap:wrap}
+#studio.libraryScreen .shelfTabs a:not([aria-current]){border-bottom-color:transparent}
+#studio.libraryScreen .shelfTabs a[aria-current]{border-bottom-color:#c19951}
+#studio.libraryScreen .shelfPaging{display:flex;gap:12px;justify-content:space-between;align-items:center;font-size:15px;margin:8px 0}
+#studio.libraryScreen .shelfPaging button{padding:6px 10px;min-height:38px;margin:0}
+#studio.libraryScreen .shelfPaging button:disabled{opacity:.45}
+#studio.libraryScreen .filteredOut{display:none}
+#studio.libraryScreen .shelfTabs a{min-height:40px;padding:8px 0}
+#studio.libraryScreen .shelfTabs{margin:8px 0 18px}
+#studio.libraryScreen .shelfHeading{padding-block:16px}
+#studio.libraryScreen #afList h3{margin:6px 0}
+@media(max-width:780px){
+ #studio.libraryScreen #afList>.afkeys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #studio.libraryScreen #afList>.afkeys button:first-child{grid-column:auto}
+ #studio.libraryScreen .shelfFilters .afkeys select{padding:4px;font-size:14px}
+ #studio.libraryScreen .shelfHeading{padding:12px}
+ #studio.libraryScreen .shelfHeading h1{font-size:28px}
+ #studio.libraryScreen .shelfHeading span{font-size:14px}
+}
+@media(min-width:781px){
+ #studio.libraryScreen #afList>.afkeys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px}
+ #studio.libraryScreen #afList>.afkeys button{width:100%;grid-column:auto}
+ #studio.libraryScreen #afList>.afkeys span{grid-column:auto}
+}

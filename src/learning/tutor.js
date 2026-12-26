@@ -28,7 +28,7 @@ function askView(box,source){
  '<div class=askSuggestions>'+actions.map((s,k)=>'<button type=button onclick="H.askAnswer(this.form,'+k+')">'+s+'</button>').join('')+'</div>'+
  '<div class=askReply role=log aria-live=polite></div></div>'+
  '<div class=askBottom><div class=askCompose><input name=question aria-label="Ask about this text" autocomplete=off dir=auto maxlength=400 required placeholder="Ask about this '+(source?'excerpt':'sentence')+'…"><button type=submit aria-label="Send question"><svg viewBox="0 0 24 24" width=22 height=22 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden=true><path d="M12 20V4M5 11l7-7 7 7"/></svg></button></div>'+
- (source?'<small>Book 1 notes · Language only</small>':'<details class=askInfo><summary>How answers work</summary><small>Word taps and shortcuts use Book 1. AI requires verified email. Typed questions, this lesson, completed set numbers and up to two recent exchanges may go to OpenAI. AI can make mistakes.</small></details>')+'</div></form>'
+ (source?'<small>Book 1 notes · Language only</small>':'<small class=askQuota>'+acct.quota()+'</small><details class=askInfo><summary>How answers work</summary><small>Word taps and shortcuts use Book 1. AI requires verified email. Typed questions, this lesson, completed set numbers and up to two recent exchanges may go to OpenAI. AI can make mistakes.</small></details>')+'</div></form>'
  box.querySelector('form').turns=[]
 }
 function askWord(b){

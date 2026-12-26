@@ -32,10 +32,10 @@ function quran(n=activeVerse){
  const counter=(value,title)=>'<div><strong>'+value+'</strong>'+title+'</div>'
  const picker=chapters.map(([id,name],i)=>'<option value="'+i+'" '+(n===i?'selected':'')+'>'+name+' · '+(id===2?'2:255':id)+'</option>').join('')
  const ready=Object.entries(qIndex.ready).filter(([,set])=>set<=stats.through).map(([ref])=>'<a href="https://quran.com/'+ref.replace(":","/")+'" target="_blank" rel="noopener">'+ref+' ↗</a>')
- const coverage='<section class=qCoverage><small>Book 1 · Qur’anic vocabulary</small><div class=qStats>'+
+ const coverage='<div class=qCoverage><small>Book 1 · Qur’anic vocabulary</small><div class=qStats>'+
  counter(stats.percent+'%','word occurrences linked')+counter(fmt(stats.verses),'verses with a match')+counter(stats.complete,stats.complete===1?'verse fully linked':'verses fully linked')+
  '</div><progress max="'+qIndex.total+'" value="'+stats.count+'" aria-label="Vocabulary coverage"></progress>'+(ready.length?'<div class=qReady>Try reading '+ready.join(' · ')+'</div>':'')+'<details><summary>'+fmt(stats.count)+' of '+fmt(qIndex.total)+' word occurrences · How we count</summary>'+
- '<p>Across 6,236 verses, each written word counts once. We match selected base words from completed sets in course order, including inflected forms. An attached “and” alone does not count. Unmapped words are left out of the matches.</p><p>This measures vocabulary exposure. Meanings can change in context, and even a fully linked verse may contain new grammar. Your personal marks affect the reader only.</p><a href="https://corpus.quran.com/download/" target="_blank" rel="noopener">Quranic Arabic Corpus v0.4 · Kais Dukes ↗</a></details></section>'
+ '<p>Across 6,236 verses, each written word counts once. We match selected base words from completed sets in course order, including inflected forms. An attached “and” alone does not count. Unmapped words are left out of the matches.</p><p>This measures vocabulary exposure. Meanings can change in context, and even a fully linked verse may contain new grammar. Your personal marks affect the reader only.</p><a href="https://corpus.quran.com/download/" target="_blank" rel="noopener">Quranic Arabic Corpus v0.4 · Kais Dukes ↗</a></details></div>'
  const content=lines.map(([ar,tr,j,tip],v)=>{
   const ref=verseRef(id,v)
   const tokens=ar.split(' ').map((w,i)=>{
@@ -45,7 +45,15 @@ function quran(n=activeVerse){
   }).join(' ')
   return '<article class="verseAF qVerse" id="qv'+v+'"><a href="https://quran.com/'+ref.replace(':','/')+'" target="_blank" rel="noopener">'+ref+' · Translation ↗</a><div class=qLine dir=rtl lang=ar>'+tokens+'</div><div id="gl'+v+'" class=qDetail aria-live=polite></div><details><summary>'+(saved[j]?'Studied':'Preview')+' · '+esc(course[j][0])+'</summary><p>'+isolateArabic(tip)+'</p>'+qSet(j+1,'Grammar')+'</details></article>'
  }).join('')
- panel('Qur’an','<div class=qReader>'+coverage+'<div class=qNav><h1>'+name+'</h1><select aria-label="Choose a passage" onchange="H.quran(+this.value)">'+picker+'</select></div><div id=qSummary></div><div class=qLegend><span class=qStudied>Studied word</span><span class=qStructure>Familiar pattern</span><span>★ Marked familiar</span></div><p>Choose a word for its meaning and lesson links.</p>'+content+'</div>')
+ libraryScreen('quran','<div class=qReader><div class="shelfHeading qNav"><h1>'+name+'</h1><select aria-label="Choose a passage" onchange="H.quran(+this.value)">'+picker+'</select></div>'+
+ '<div class=qLayout><div class=qSide><div class=qGuide><small>This passage</small><div id=qSummary></div><div class=qLegend><span class=qStudied>Studied word</span><span class=qStructure>Familiar pattern</span><span>★ Marked familiar</span></div></div>'+
+ '<details class=qMore><summary>Qur’an vocabulary · '+stats.percent+'% linked</summary>'+coverage+'</details></div>'+
+ '<div class=qVerses><p>Choose a word for its meaning and lesson links.</p>'+content+'</div></div></div>')
+ const wide=matchMedia('(min-width: 881px)')
+ const more=dlg().querySelector('.qMore')
+ more.open=wide.matches
+ wide.onchange=e=>{more.open=e.matches}
+ dlg().releaseReader=()=>{wide.onchange=null}
  updateReading()
  const tip=document.createElement('div')
  tip.className='qGloss';tip.hidden=true;tip.dir='ltr';tip.lang='en'
