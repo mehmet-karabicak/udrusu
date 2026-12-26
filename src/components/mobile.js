@@ -30,7 +30,8 @@ function phoneLayout(){
    history.replaceState(null,'',location.pathname+location.search)
    home()
    if(i===1)location.hash='course'
-   window.scrollTo(0,0)
+   sync()
+   window.scrollTo({top:0,behavior:'instant'})
   }
   sync()
  }
@@ -60,6 +61,8 @@ function phoneLayout(){
  function sync(){
   if(!phone.matches)return
   if(acct.active){
+   // replaceState can leave the old :target active after returning home.
+   el('front').classList.toggle('phoneOutline',location.hash==='#course')
    const section=el('memberPage')?4:currentShelf?currentShelf==='weekly'?0:3:el('practicePage')?2:document.body.classList.contains('studying')||location.hash==='#course'?1:0
    Array.from(dock.children).forEach((b,i)=>i===section?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))
   }
@@ -127,6 +130,7 @@ function phoneLayout(){
    sync()
   }else{
    dock.remove()
+   el('front').classList.remove('phoneOutline')
    document.querySelectorAll('.shelfFilters,.shelfTools').forEach(g=>g.onchange=null)
    document.querySelectorAll('.phoneFilters,.phoneMore,.swipeNote').forEach(n=>n.remove())
   }
