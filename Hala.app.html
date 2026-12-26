@@ -455,7 +455,7 @@ function reload(){channel?.postMessage('session');location.reload()}
 function field(id,label,type='text',attrs=''){return '<label>'+label+'<input name="'+id+'" type="'+type+'" required '+attrs+'></label>'}
 function btn(t,a,cls=''){return '<button type=button class="'+cls+'" onclick="acct.'+a+'">'+t+'</button>'}
 function box(title,html,submit,callback){
-modal.setAttribute('aria-labelledby','accountTitle');modal.innerHTML='<div class=top><small>udrusu · '+(user?esc(user.plan):'Local accounts')+'</small>'+btn('Close ×','dismiss()')+'</div><h2 id=accountTitle>'+title+'</h2><form id=accountForm>'+html+'<div id=accError role=alert></div>'+(submit?'<button class=go>'+submit+'</button>':'')+'</form>'
+modal.setAttribute('aria-labelledby','accountTitle');modal.innerHTML='<div class=top><small><span class=udBrand>udrusu</span> · '+(user?esc(user.plan):'Local accounts')+'</small>'+btn('Close ×','dismiss()')+'</div><h2 id=accountTitle>'+title+'</h2><form id=accountForm>'+html+'<div id=accError role=alert></div>'+(submit?'<button class=go>'+submit+'</button>':'')+'</form>'
 if(!modal.open)modal.showModal()
 modal.scrollTop=0
 $('accountForm').onsubmit=async e=>{e.preventDefault();let b=e.submitter;if(b)b.disabled=true
@@ -548,7 +548,7 @@ function accountRoute(){
  if(!visible){root?.remove();document.documentElement.classList.remove('memberView');return}
  if(!root){root=document.createElement('div');root.id='memberPage';document.body.append(root)}
  document.documentElement.classList.add('memberView')
- root.innerHTML=`<nav aria-label="Account"><a href="#" class=wordmark onclick="grammar.home()">udrusu</a><a href="#profile" ${editing?'':'aria-current=page'}>Profile</a><a href="#settings" ${editing?'aria-current=page':''}>Settings</a><button type=button onclick="acct.logout()">Sign out</button></nav>
+ root.innerHTML=`<nav aria-label="Account"><a href="#" class=wordmark onclick="grammar.home()"><span class=udBrand>udrusu</span></a><a href="#profile" ${editing?'':'aria-current=page'}>Profile</a><a href="#settings" ${editing?'aria-current=page':''}>Settings</a><button type=button onclick="acct.logout()">Sign out</button></nav>
  <div role=main><a href="#" class=return onclick="grammar.home()">← Dashboard</a>
  ${document.body.classList.contains('studying')?'<a class=return href="#">Return to lesson →</a>':''}
  ${editing?'<h1>Settings</h1><form id=preferences></form>':recordPage()}
@@ -811,6 +811,10 @@ const account=await call('load');mail=account.mail;user=account.user
 data=user?user.progress:JSON.parse(sessionStorage.getItem('guestStudy')||'{}')
 pref={...defaults,...user?.settings};apply(document.documentElement,pref)
 for(let script of document.querySelectorAll('script[type="text/hala"]')){const node=document.createElement('script');node.textContent=script.textContent;document.body.append(node)}
+new ResizeObserver(()=>{
+ const root=document.documentElement
+ root.style.setProperty('--page-half',root.clientWidth/2+'px')
+}).observe(document.documentElement)
 ready=true;decorate();refresh();accountRoute()
 new MutationObserver(refresh).observe(document.body,{childList:true,subtree:true})
 document.documentElement.style.visibility='visible'
@@ -843,7 +847,7 @@ return {get learnerName(){return user?.name||''},async syncProgress(){await flus
 #hub .focusGrid summary{cursor:pointer}
 #member{max-width:180px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:#e5ece4}
 @media(max-width:830px){#hub .afdash{grid-template-columns:1fr}#hub .afwelcome,.focusGrid{flex-direction:column;align-items:stretch;gap:14px}#hub .dayBox{padding:0}#dayRing{width:52px;height:52px}#hub .unit{padding:10px 6px;font-size:13px}#hub .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
-</style><div id=front><nav class=row><a id=homeMark href="#" aria-label="udrusu home"><header id=brand></header></a><button id="dashToggle" aria-controls="dashLinks" aria-expanded="false">Menu ☰</button><div id="dashLinks"><button id=toolsToggle aria-expanded=false aria-controls=studyTools>Study tools ▾</button><div id=studyTools><button onclick="H.review()">Review</button><button class=banklink onclick="grammar.bank()">Vocabulary</button><button onclick="H.library()">Grammar</button><button onclick="H.quran()">Qur’an</button></div><a href="#course">Course outline</a><button class=go onclick="resumeCourse()">Enter course ↗</button></div></nav>
+</style><div id=front><nav class=row><a id=homeMark href="/" onclick="event.preventDefault();history.replaceState(null,'',location.pathname+location.search);grammar.home();window.scrollTo(0,0)" aria-label="udrusu home"><header id=brand></header></a><button id="dashToggle" aria-controls="dashLinks" aria-expanded="false">Menu ☰</button><div id="dashLinks"><button id=toolsToggle aria-expanded=false aria-controls=studyTools>Study tools ▾</button><div id=studyTools><button onclick="H.review()">Review</button><button class=banklink onclick="grammar.bank()">Vocabulary</button><button onclick="H.library()">Grammar</button><button onclick="H.quran()">Qur’an</button></div><a href="#course">Course outline</a><button class=go onclick="resumeCourse()">Enter course ↗</button></div></nav>
 <div id=hub hidden></div><div class=intro id=welcome><div><small>Arabic for Muslim learners</small><h1>You can read Arabic.<br><em>Now understand it.</em></h1><p>Start with words you already recite in prayer. Learn how they fit together, then use what you know in everyday conversations.</p><button id=startBtn class=go onclick="resumeCourse()">Start the first lesson　→</button></div>
 <div class=sample><div class=row><small>Qur’an 20:114</small><span>Select a word to study it</span></div><div dir=rtl id=example></div><div id=gloss aria-live=polite></div><blockquote>“My Lord, increase me in knowledge.”</blockquote></div></div>
 <div id=course><small>Course outline　 /　 06 lessons</small><div id=topics></div></div></div>
@@ -874,7 +878,7 @@ let u=Math.min(state.done,5),stepNo=0,d,selected,count,tiles,order,review=false
 state.finished??=Array.from({length:state.done},(_,i)=>i)
 const num=i=>String(i+1).padStart(2,'0')
 function sidebar(){
-rail.innerHTML='<header>udrusu</header><small>Arabic in context</small>'+units.map(([name],i)=>'<button class="'+(i===u&&!review?'current':'')+'" onclick="begin('+i+')"><span>'+num(i)+'</span>'+name+(state.finished.includes(i)?' ✓':'')+'</button>').join('')+'<button onclick="begin(u,true)" class="'+(review?'current':'')+'">Mixed review</button><p>'+state.finished.length+' of 6 lessons complete</p>'
+rail.innerHTML='<header><span class=udBrand>udrusu</span></header><small>Arabic in context</small>'+units.map(([name],i)=>'<button class="'+(i===u&&!review?'current':'')+'" onclick="begin('+i+')"><span>'+num(i)+'</span>'+name+(state.finished.includes(i)?' ✓':'')+'</button>').join('')+'<button onclick="begin(u,true)" class="'+(review?'current':'')+'">Mixed review</button><p>'+state.finished.length+' of 6 lessons complete</p>'
 }
 function begin(i,r=false){document.body.className="";window.scrollTo(0,0);u=i;review=r;stepNo=0;render()}
 function entries(ids){return ids.map(i=>'<div class="entry row"><b lang=ar>'+all[i][0]+'</b><span>'+all[i][1]+'</span>'+all[i][2]+'<button onclick="say('+i+',this)">▷ Listen</button></div>').join('')}
@@ -1122,7 +1126,7 @@ body.exercising #studyBar{max-height:35dvh;overflow-y:auto}
 #hub .focusGrid .afreading{padding:22px}
 }
 </style><nav id=studyBar aria-label="Study navigation">
-<a href="#" id=studyHome aria-label="udrusu home" onclick="grammar.home();window.scrollTo(0,0);return false">udrusu</a>
+<a href="#" id=studyHome aria-label="udrusu home" onclick="grammar.home();window.scrollTo(0,0);return false"><span class=udBrand>udrusu</span></a>
 <button id=lessonToggle aria-controls=syllabus aria-expanded=false>Lessons</button><button id=menuToggle aria-expanded=false aria-controls=studyLinks onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')!=='true')">Menu ☰</button>
 <div id=studyLinks onclick="document.getElementById('menuToggle').setAttribute('aria-expanded','false')">
 <button onclick="grammar.bank()">Vocabulary bank</button><button onclick="H.review()">Review</button><button onclick="H.library()">Grammar</button><button onclick="H.quran()">Qur’an</button><button onclick="acct.profile()">My profile</button></div>
@@ -8136,7 +8140,7 @@ guides[61][4]="In الْأَقْلَامُ جَدِيدَةٌ, “new” tells y
 guides[85][4]="نُوحٌ has only three letters and no short vowel on its middle letter. It keeps tanwīn even though many longer names of non-Arabic origin lose it."
 guides[88][4]="مِنْ أَحْمَدَ and مِنْ بِلَالٍ both contain a genitive name. The fatḥah on أَحْمَدَ tells you which kind of noun it is. The preposition tells you its case."
 guides[91][4]="In ثَلَاثُ حَقَائِبَ, the singular حَقِيبَةٌ explains the form of the number. The diptote plural حَقَائِبَ explains the fatḥah. These are two separate decisions."
-const isolateArabic=text=>text.replace(/[\u0600-\u06ff]+(?: [\u0600-\u06ff]+)*/g,word=>'<bdi dir=rtl>'+word+'</bdi>')
+const isolateArabic=text=>text.replace(/[\p{Script=Arabic}\u0640-\u065f\u0670]+(?: [\p{Script=Arabic}\u0640-\u065f\u0670]+)*/gu,word=>'<bdi class=inlineAr lang=ar dir=rtl>'+word+'</bdi>')
 const lessonClips=new Set(/*lessonAudio*/[])
 
 function wordList(){
@@ -9031,7 +9035,7 @@ bankObserver?.disconnect()
 stopGlide();let d=dlg()
 d.classList.toggle('cpPage',full)
 d.oncancel=full?e=>{e.preventDefault();practice?lastReport(practice):playing?leaveTest():done()}:null
-d.setAttribute('aria-label',title);d.innerHTML='<div class="row cap"><small>udrusu　 /　 '+title+'</small>'+(practice?button('Back to report','lastReport('+practice+')'):full?'<span id=cpSave role=status></span>'+button(playing?'Save &amp; exit':'Dashboard',playing?'leaveTest()':'done()'):button('Close ×','close()'))+'</div>'+html+'<div role=status id=afNotice>'+(warning?'Browser storage unavailable. Changes are temporary.':'')+'</div>'
+d.setAttribute('aria-label',title);d.innerHTML='<div class="row cap"><small><span class=udBrand>udrusu</span> '+title+'</small>'+(practice?button('Back to report','lastReport('+practice+')'):full?'<span id=cpSave role=status></span>'+button(playing?'Save &amp; exit':'Dashboard',playing?'leaveTest()':'done()'):button('Close ×','close()'))+'</div>'+html+'<div role=status id=afNotice>'+(warning?'Browser storage unavailable. Changes are temporary.':'')+'</div>'
 if(!d.open)d.showModal()
 if(full){const titleNode=d.querySelector('h1,h2');if(titleNode){titleNode.tabIndex=-1;titleNode.focus({preventScroll:true})}}
 d.scrollTop=0
@@ -9638,7 +9642,7 @@ function stampFlight(){
  const seal=layer.querySelector('.flightSeal')
  seal.style.width=size+'px'
  const play=(node,frames,duration,delay=0)=>node.animate(frames,{duration:duration*scale,delay:delay*scale,fill:'both'})
- const fade=play(layer,[{opacity:0},{opacity:1,offset:.09},{opacity:1,offset:.72},{opacity:0}],1700)
+ const fade=play(layer,[{opacity:0},{opacity:1,offset:180/2200},{opacity:1,offset:.72},{opacity:0}],1700)
  fade.onfinish=()=>layer.remove()
  const curves=[...layer.querySelectorAll('path')].map((path,i)=>{
   const stamp=path.nextElementSibling
@@ -9671,16 +9675,18 @@ function welcomeDashboard(hub){
  if(greeted)return
  const key='udrusu.dashboardFlight'
  try{if(sessionStorage.getItem(key)){greeted=true;return}}catch{}
+ hub.closest("#front").classList.add("pendingFlight")
  const observer=new IntersectionObserver(entries=>{
   if(!entries.some(e=>e.isIntersecting)||getComputedStyle(hub).visibility==='hidden')return
   observer.disconnect()
+  hub.closest("#front").classList.remove("pendingFlight")
   if(greeted)return
   greeted=true
   try{sessionStorage.setItem(key,'1')}catch{}
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){hub.animate([{opacity:0},{opacity:1}],180);return}
   stampFlight()
  })
- observer.observe(hub)
+ observer.observe(hub.closest("#front"))
 }
 function dashboard(){
 let back=acct.active
@@ -10193,7 +10199,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #reader .entrance>div:first-child{padding-bottom:4vw}
 #reader .portal{position:relative;color:var(--gilt);align-self:end;container-type:inline-size}
 #reader .portal svg{display:block;width:100%}
-#reader .portal span{position:absolute;top:60%;left:50%;transform:translate(-50%,-50%);color:var(--paper);font:25cqw/1.8 Amiri;white-space:nowrap}
+#reader .portal span{position:absolute;top:60%;left:50%;transform:translate(-50%,-50%);color:var(--paper);font:23cqw/1.55 Amiri;white-space:nowrap}
 #front #reader h1{font:500 clamp(46px,5.3vw,76px)/1.06 Newsreader,Georgia;letter-spacing:-.037em;margin:0;color:inherit;text-wrap:balance}
 #front #reader h2,#front.visitor .split h2{font:500 clamp(36px,3.65vw,54px)/1.08 Newsreader,Georgia;letter-spacing:-.03em;margin:0 0 18px;color:inherit;text-wrap:balance}
 #front #reader p{font:400 19px/1.55 'Source Sans 3';margin:12px 0 22px;color:#475b51;max-width:490px}
@@ -10270,14 +10276,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 :root{--seal:url("/favicon.svg?v=stamp1")}
 #front nav #brand,#rail header,#studyHome,#front.visitor footer strong{display:inline-flex;align-items:center;gap:.28em}
 #studyHome{padding-top:0}
-#front nav #brand::before,#rail header::before,#studyHome::before,#front.visitor footer strong::before,#memberPage nav .wordmark::before{content:"";display:inline-block;flex:none;width:1em;height:1em;background:var(--seal) center/contain no-repeat}
+.udBrand::before,#front.visitor footer strong::before{content:"";display:inline-block;flex:none;width:1em;height:1em;background:var(--seal) center/contain no-repeat}
 /* Study surfaces share the entrance palette, with quieter reading pages. */
 body{--ink:#102d28;--vellum:#faf6eb;--rule:#d6c9ac;--brass:#d8bf83;--arabic:Amiri,'Segoe UI',Arial;background:#faf8f1}
 #account,#studio{color:var(--ink);background:#fdfbf5;border-radius:10px;border-top:4px solid var(--brass)}
 #account::backdrop,#studio::backdrop{background:#0b2522aa}
 #account .top,#studio .cap{background:#fdfbf5;border-bottom:1px solid var(--rule)}
 #account .top small,#studio .cap small{display:flex;align-items:center;gap:10px;letter-spacing:.05em;color:#715323}
-#account .top small:before,#studio .cap small:before,#hub .afnext:before{content:'';width:24px;height:24px;flex:none;background:center/contain no-repeat var(--seal)}
+#hub .afnext:before{content:'';width:24px;height:24px;flex:none;background:center/contain no-repeat var(--seal)}
 #account #accountTitle,#studio h1,#studio .gpage h2{font-family:Newsreader,Georgia;font-weight:500;color:var(--ink)}
 #account #accountTitle{margin:28px 0 16px;line-height:1.15}
 #account .setup .option{border:0;border-top:1px solid var(--rule);margin:0;padding:14px 10px;border-radius:0;background:transparent}
@@ -10373,7 +10379,7 @@ body:has(#studio.cpPage[open]){overflow:hidden}
  #studio .cpActions button{width:100%}
 }
 
-.stampFlight{position:fixed;inset:0;z-index:9999;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 50% 49%,#154439,#071e1c 82%);color:#fff0c9}
+.stampFlight{position:fixed;inset:0;z-index:9999;overflow:hidden;height:100dvh;pointer-events:auto;background:radial-gradient(ellipse at 50% 49%,#154439,#071e1c 82%);color:#fff0c9}
 .stampFlight>svg{position:absolute;inset:0;width:100%;height:100%}
 .stampFlight span{position:absolute;font:clamp(32px,5vw,76px)/1.65 Amiri,serif;white-space:nowrap;text-shadow:0 2px 14px #08211d}
 .stampFlight .flightSeal{position:absolute;left:50%;top:49%;translate:-50% -50%;aspect-ratio:1;background:var(--seal) center/contain no-repeat;filter:drop-shadow(0 0 18px #ffda855c)}
@@ -10418,7 +10424,7 @@ body:has(#studio.cpPage[open]){overflow:hidden}
  #hub .afwelcome{padding-top:18px}
  #hub .focusGrid{padding:18px 0}
  #account .top small,#studio .cap small{gap:6px;font-size:12px}
- #account .top small:before,#studio .cap small:before{width:18px;height:18px}
+
 }
 @media(max-width:380px){#front:not(.visitor) #brand:after{display:none}}
 #hub .afreading .relatedNote{display:block;text-align:left;width:100%;padding:13px 0;border-top:1px solid #947e524d;border-radius:0;color:inherit;line-height:1.5;font-size:16px}
@@ -10656,6 +10662,27 @@ body:has(#studio.cpPage[open]){overflow:hidden}
  #memberPage nav button{font-size:16px}
 }
 
+
+:root{--brand-edge:max(5vw, (100vw - 1190px)/2);--brand-size:34px;--nav-pad:16px}
+.udBrand{display:inline-flex;align-items:center;flex:none;gap:.32em;font:500 var(--brand-size)/1 Newsreader,Georgia,serif!important;letter-spacing:-.045em!important;text-transform:none!important;white-space:nowrap}
+#front:not(.visitor)>nav,#memberPage>nav,#studio.cpPage>.cap{margin-inline:calc(50% - var(--page-half,50vw) + var(--brand-edge))}
+body.studying #studyBar,#front.visitor>nav{padding-inline:var(--brand-edge)}
+body.studying #studyBar,#front#front>nav,#memberPage>nav,#studio.cpPage>.cap{padding-block:var(--nav-pad);align-items:center}
+#studyHome,#front nav #homeMark,#memberPage nav .wordmark,#studio.cpPage>.cap small{padding:0;min-height:44px;align-items:center;display:inline-flex}
+#studio .cap small,#account .top small{flex-wrap:wrap;gap:6px 10px}
+#chapter #syllabus{scroll-padding-top:18px;box-shadow:inset 0 1px #d8bf8344}
+#chapter #syllabus .previewMenu{margin-top:14px}
+.inlineAr{display:inline-block;max-width:100%;padding-inline:.14em;font-family:Amiri,serif}
+@media(max-width:800px){:root{--nav-pad:10px;--brand-size:28px}}
+@media(max-width:480px){#studio.cpPage .cap small{flex-direction:column;align-items:flex-start;gap:4px;padding-top:8px}}
+html:has(.stampFlight),body:has(>.stampFlight){overflow:hidden}
+.home #front.pendingFlight{opacity:0}
+body.home:has(>.stampFlight) #front{animation:revealHome 2200ms both}
+@keyframes revealHome{0%,72%{opacity:0}100%{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ .home #hub,.home #reader,.home #library,.studying #chapter,#memberPage>nav~*,#studio.cpPage[open]{animation:pageArrival 185ms ease-out}
+ @keyframes pageArrival{from{opacity:0;translate:0 4px}to{opacity:1;translate:0 0}}
+}
 #desk details.setGloss,#desk details.setGloss[open]{margin:20px 0;border:0;border-block:1px solid var(--rule);border-radius:0;padding:6px 0;background:transparent;box-shadow:none}
 #desk .setGloss dl{margin:0;display:grid;grid-template-columns:fit-content(32%) minmax(0,1fr) auto;column-gap:20px}
 #desk .setGloss dl>div{display:grid;grid-template-columns:subgrid;grid-column:1/-1;align-items:center;padding:10px 0;border-top:1px solid var(--rule)}
