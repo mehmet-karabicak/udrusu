@@ -34,3 +34,21 @@
  #memberPage nav .wordmark{grid-column:1/-1;padding:0}
  #memberPage nav button{font-size:16px}
 }
+
+/* Lesson navigation stays out of the notebook's layout when expanded. */
+body.studying #studyBar:not(.trialMode){position:relative;z-index:9;overflow:visible}
+#studyBar:not(.trialMode) #menuToggle{display:block}
+#studyBar:not(.trialMode) #studyLinks{
+ display:none;position:absolute;right:var(--brand-edge);top:calc(100% - 5px);
+ width:min(238px,90vw);max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain;
+ box-sizing:border-box;background:#fffdf7;border:1px solid var(--rule);border-radius:10px;
+ padding:8px;box-shadow:0 14px 36px #102d2824
+}
+#studyBar:not(.trialMode) #menuToggle[aria-expanded=true]+#studyLinks{display:block}
+#studyBar:not(.trialMode) #studyLinks button{
+ display:block;text-align:left;width:100%;min-height:44px;padding:10px 14px;background:transparent;font-size:16px
+}
+#studyBar #studyLinks button:last-child{border-top:1px solid var(--rule);margin-top:4px;border-radius:0}
+#studyBar:not(.trialMode) #studyLinks button:is(:hover,:focus-visible){background:#edf1e9}
+.night #studyBar:not(.trialMode) #studyLinks{background:var(--panel)}
+.night #studyBar:not(.trialMode) #studyLinks button:is(:hover,:focus-visible){background:var(--raised)}

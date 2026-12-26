@@ -15,6 +15,9 @@ for(const button of controls)button.addEventListener('click',()=>{
  if(active)rail.scrollTop+=active.getBoundingClientRect().top-rail.getBoundingClientRect().top-rail.clientHeight/2
  }
 })
+menu.closest('nav').addEventListener('focusout',e=>{
+ if(e.relatedTarget&&!e.relatedTarget.closest('#menuToggle,#studyLinks'))menu.setAttribute('aria-expanded','false')
+})
 dashboard.closest('nav').addEventListener('focusout',e=>{
  if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))dashboard.setAttribute('aria-expanded','false')
 })

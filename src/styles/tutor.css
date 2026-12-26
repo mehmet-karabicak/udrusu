@@ -1,0 +1,53 @@
+#chapter #desk .tutorBubble{
+ position:fixed;inset:auto 22px max(22px,env(safe-area-inset-bottom)) auto;z-index:4;
+ width:58px;height:58px;min-width:0;min-height:0;padding:10px;margin:0;border-radius:50%;
+ background:transparent;border:1px solid #e1bc72;box-shadow:none;display:grid;place-items:center
+}
+#desk .tutorBubble img{width:36px;height:36px}
+#desk .tutorBubble svg{position:absolute;bottom:-1px;right:-1px;width:21px;height:21px;fill:#edcf8b}
+@media(max-width:1250px){
+ #chapter #desk:has(.tutorBubble){padding-bottom:92px}
+ #chapter #desk .tutorBubble{right:12px;bottom:12px;width:50px;height:50px;padding:6px}
+}
+
+#studio details.askBox{margin:20px 0;border-block:1px solid var(--rule);padding:12px 0}
+#chapter #desk dialog.tutorPanel{
+ position:fixed;inset:auto 20px 20px auto;margin:0;box-sizing:border-box;
+ width:min(414px,calc(100vw - 24px));max-height:calc(100dvh - 40px);padding:0;scrollbar-gutter:auto;
+ background:#fdfaf2;color:#143b33;border:1px solid #b794534d;border-radius:20px;
+ box-shadow:0 16px 52px #071c1838;overflow:hidden
+}
+.night #chapter #desk dialog.tutorPanel{background:var(--panel);color:var(--text)}
+.tutorPanel::backdrop{background:#071e1924}
+#chapter #desk dialog.tutorPanel header{margin:0;width:100%;max-width:none;display:flex;align-items:center;gap:10px;padding:10px 14px 10px 20px;height:64px;box-sizing:border-box;background:#10332d;color:#fff8e6;font:500 25px var(--ui-heading)}
+#desk .tutorPanel header strong{font-weight:500;padding-top:5px}
+#desk .tutorPanel header button{margin:0 0 0 auto;font:26px var(--ui-body);color:#fff8e6;background:none;border:none;box-shadow:none;width:42px;height:42px;padding:0}
+:is(#desk,#studio) .askBox form{padding:0;gap:0;display:flex;flex-direction:column;max-height:min(580px,calc(100dvh - 108px));margin:0}
+.askScroll{overflow:auto;overscroll-behavior:contain;padding:18px 20px 16px;min-height:0}
+:is(#desk,#studio) .askBox select{display:block;background:transparent!important;color:inherit;border:none;font:600 15px var(--ui-body);max-width:100%;margin:auto;cursor:pointer;text-align:center;padding:4px}
+.askBox option{background:#fcf9ef;color:#143b33}
+:is(#desk,#studio) .askBox .askSentence{margin:18px 0 4px;text-align:center}
+:is(#desk,#studio) .askBox button{padding:6px 12px;margin:0;color:inherit;background:transparent;border:0;box-shadow:none;font:500 16px var(--ui-body);min-height:40px;border-radius:8px}
+:is(#desk,#studio) .askBox .askSentence button{font:clamp(28px,5vw,34px)/1.65 var(--ui-arabic);padding:0 5px}
+:is(#desk,#studio) .askBox button:is(:hover,[aria-pressed=true]){background:#c79c4830}
+.askHint,.askBox form small,.askInfo summary{font:14px/1.4 var(--ui-body);letter-spacing:normal;text-transform:none;opacity:.84;text-align:center}
+.askSuggestions{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:20px}
+:is(#desk,#studio) .askSuggestions button{background:#78967b1c;border:1px solid var(--rule);border-radius:22px;font-size:15px;padding:6px 11px}
+.askBox .askReply{line-height:1.6;overflow-wrap:anywhere;white-space:pre-line;font:17px/1.55 var(--ui-body)}
+.askReply>div{padding-top:18px;margin-top:16px;border-top:1px solid var(--rule)}
+.askReply p{margin:6px 0}
+.askReply a,.askReply button{text-decoration:underline;color:inherit}
+.askReply .askMine{margin:0 0 14px auto;padding:10px 15px;width:fit-content;max-width:86%;background:#78967b29;border-radius:16px 16px 3px 16px}
+.askBottom{flex:none;padding:10px 16px 13px;text-align:center}
+.askCompose{display:flex;align-items:center;border:1px solid var(--rule);border-radius:28px;padding:5px 6px 5px 16px;margin-bottom:8px}
+:is(#desk,#studio) .askBox .askCompose input:focus{outline:none}
+:is(#desk,#studio) .askBox .askCompose input{flex:1;min-width:0;min-height:0;height:40px;box-sizing:border-box;font:17px var(--ui-body);margin:0;background:none;color:inherit;border:0;box-shadow:none;text-align:start;padding:6px 0}
+:is(#desk,#studio) .askBox .askCompose button{display:grid;place-items:center;background:#164e42;color:#fff!important;border-radius:50%;padding:0;width:40px;flex:none}
+.night :is(#desk,#studio) .askBox .askCompose button{background:#edcf8b;color:#102d27!important}
+:is(#desk,#studio) .askBox details.askInfo{background:none;border:none;padding:0;margin:0;max-height:20dvh;overflow:auto}
+:is(#desk,#studio) .askInfo summary{cursor:pointer;margin:0;padding:0;min-height:0;font:14px/1.4 var(--ui-body)}
+@media(max-width:540px){
+ #chapter #desk dialog.tutorPanel{inset:auto 12px 12px}
+ .askScroll{padding:12px}
+ :is(#desk,#studio) .askSuggestions button{padding:5px 8px;font-size:14px}
+}

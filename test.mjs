@@ -20,7 +20,15 @@ test('origin, registration, sync conflict, profile, logout and login',async()=>{
  const credentials={email:'test@example.org',password:crypto.randomUUID()}
  const {user}=await call('register',{...credentials,name:'Test'})
  assert.equal(user.courseAdmin,false)
+ const priorKey=process.env.OPENAI_API_KEY
+ try{
+  process.env.OPENAI_API_KEY='mock'
+  const blocked=await call('ask',{id:user.id,set:0,word:-1,question:'Why?',history:[]})
+  assert.equal(blocked.verificationRequired,true)
+ }finally{if(priorKey===undefined)delete process.env.OPENAI_API_KEY;else process.env.OPENAI_API_KEY=priorKey}
  const id=user.id
+ await call('ask',{id,set:100,word:-1,question:'Why?',history:[]},400)
+ if(!process.env.OPENAI_API_KEY&&!(await import('node:fs')).existsSync('.env.local'))assert.equal((await call('ask',{id,set:0,word:-1,question:'Why?',history:[]})).offline,true)
  const data={id,rev:0,progress:{halaMadinaB1L1:'{"0":{"best":6}}'}}
  await call('sync',data)
  await call('sync',data,409)
@@ -45,6 +53,7 @@ test('email verification, welcome, reset, revocation and security notices',async
  process.env.RESEND_API_KEY='mock'
  const mails=[]
  t.mock.method(globalThis,'fetch',async(url,req)=>{
+  if(url==='https://api.openai.com/v1/responses')return Response.json({status:'completed',usage:{input_tokens:600,output_tokens:100},output:[{content:[{type:'output_text',text:'Verified reply'}]}]})
   assert.equal(url,'https://api.resend.com/emails')
   mails.push(JSON.parse(req.body))
   return Response.json({id:'test'})
@@ -67,6 +76,13 @@ test('email verification, welcome, reset, revocation and security notices',async
  await call('requestVerification',{email:credentials.email},429)
  const result=await call('register',{...credentials,emailCode})
  assert.equal(result.user.verified,true)
+ const oldKey=process.env.OPENAI_API_KEY
+ try{
+  process.env.OPENAI_API_KEY='mock'
+  const question={id:result.user.id,set:0,word:-1,question:'Why?',history:[]}
+  assert.equal((await call('ask',question)).answer,'Verified reply')
+  assert.equal((await call('ask',question)).limited,true)
+ }finally{if(oldKey===undefined)delete process.env.OPENAI_API_KEY;else process.env.OPENAI_API_KEY=oldKey}
  assert.equal(result.recovery,null)
  const {sendWeeklyReports}=await import('./server.mjs')
  const id=result.user.id,weekDate=new Date('2026-12-28T14:00:00Z')
@@ -293,4 +309,57 @@ test('Graded readings have aligned glosses and two distinct comprehension checks
    assert.equal(new Set(q.slice(1,4)).size,3)
   }
  }
+})
+
+test('Ask Udrusu uses the selected example, completed references and linguistic scope',async()=>{
+ const {page}=await import('./server.mjs')
+ const html=await page().text()
+ const slice=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b))
+ const saved={0:true,12:true}
+ const answer=new Function('saved',slice('const categories=','function arabicAnswer')+
+ slice('const roman=','const dateLabel=')+
+ slice('const tutorTokens=', 'function tutorReply(')+'function tutorReply('+html.split('function tutorReply(')[1].split('\n}')[0]+'\n}\nreturn tutorReply')(saved)
+ assert.match(answer(0,false,-1,'Where is “is”?').text,/English supplies/)
+ assert.match(answer(12,false,2,'Why the kasrah?').text,/preposition/)
+ assert.match(answer(16,false,2,'Why the kasrah?').text,/iḍāfah/)
+ assert.deepEqual(answer(15,false,3,'Why the kasrah?').refs,[12])
+ assert.match(answer(23,true,0,'What is the tafsir?').text,/qualified scholar/)
+ assert.match(answer(23,true,0,'',3).title,/to whom/)
+})
+
+test('AI tutor uses trusted set content and bounded history without account identifiers',async()=>{
+ const {askAI,validAsk}=await import('./src/tutor.mjs')
+ const b={set:12,word:2,question:'Why the kasrah?',history:[['What is it?','A desk.']],id:'private-id'}
+ assert.ok(validAsk(b))
+ assert.ok(!validAsk({...b,history:Array(3).fill(b.history[0])}))
+ const answer=await askAI(b,{0:{best:6}},'mock',async(url,options)=>{
+  const payload=JSON.parse(options.body),input=JSON.parse(payload.input)
+  assert.equal(input.word,'الْمَكْتَبِ')
+  assert.deepEqual(input.completed,[1])
+  assert.equal(payload.store,false)
+  assert.ok(!options.body.includes('private-id'))
+  return Response.json({status:'completed',output:[{type:'message',content:[{type:'output_text',text:'Sample'}]}]})
+ })
+ assert.equal(answer,'Sample')
+})
+
+test('Free AI reservations share one UTC monthly cap and keep uncertain charges',async()=>{
+ const {reserveFree,askAI}=await import('./src/tutor.mjs')
+ const {DatabaseSync}=await import('node:sqlite')
+ const db=new DatabaseSync(':memory:')
+ db.exec('CREATE TABLE tutor_budget(month TEXT PRIMARY KEY,spent INTEGER NOT NULL)')
+ const sql=s=>db.prepare(s),now=Date.UTC(2026,11,31,23,59)
+ const first=await reserveFree(sql,now,4990000)
+ const both=await Promise.all([reserveFree(sql,now,10000),reserveFree(sql,now,10000)])
+ assert.equal(both.filter(Boolean).length,1)
+ await first(undefined)
+ const b={set:0,word:-1,question:'Why?',history:[]}
+ assert.equal(await askAI(b,{},'mock',()=>assert.fail('over budget'),{sql,now}),null)
+ const next=Date.UTC(2027,0,1)
+ const request=async()=>Response.json({status:'completed',usage:{input_tokens:1000,output_tokens:200},output:[{content:[{type:'output_text',text:'Answer'}]}]})
+ assert.equal(await askAI(b,{},'mock',request,{sql,now:next}),'Answer')
+ assert.equal(sql('SELECT spent FROM tutor_budget WHERE month=?').get('2027-01').spent,1650)
+ assert.equal(await askAI(b,{},'mock',request),'Answer')
+ assert.equal(sql('SELECT spent FROM tutor_budget WHERE month=?').get('2026-12').spent,5000000)
+ db.close()
 })

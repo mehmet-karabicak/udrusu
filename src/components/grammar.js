@@ -13,7 +13,7 @@ el('glist').innerHTML=matches.map(i=>button('<div><small>Lesson '+(1+Math.floor(
 }
 function note(i){
 if(!saved[i])return library()
-panel('Grammar · Set '+num(i),button('← All notes','library(false)')+'<div class=gpage><h2>'+guides[i][1]+'</h2>'+notes(i,course[i])+journalAction(i,'rule','Save rule or selection')+'<div class=pitfall><strong>Common mix-up</strong><br>'+guides[i][4]+'</div>'+button('Practise this rule →','train('+i+')','go')+usage(i,true)+journalAction(i,'source','Save excerpt')+'</div>')
+panel('Grammar · Set '+num(i),button('← All notes','library(false)')+'<div class=gpage><h2>'+guides[i][1]+'</h2>'+notes(i,course[i])+askBox(i)+journalAction(i,'rule','Save rule or selection')+'<div class=pitfall><strong>Common mix-up</strong><br>'+guides[i][4]+'</div>'+button('Practise this rule →','train('+i+')','go')+usage(i,true)+journalAction(i,'source','Save excerpt')+'</div>')
 const tokens=el('studio').querySelectorAll('.citation .meaning')
 tokens.forEach(b=>{
  const explain=()=>{

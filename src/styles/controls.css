@@ -52,11 +52,7 @@
 #preferences fieldset:has(>button) p{grid-column:1/-1;margin:0 0 8px}
 #preferences fieldset>button{margin:0;width:100%;padding-inline:8px}
 #preferences .tune>div:first-child button{width:100%;margin:4px 0}
-@media(min-width:801px){
- #studyBar:not(.trialMode) #studyLinks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:min(72vw,740px)}
- #studyBar #studyLinks button{font-size:clamp(14px,1.5vw,16px)}
- #studyBar #studyLinks button:last-child{grid-column:auto}
-}
+
 @media(max-width:800px){
  body.studying #studyBar{padding-inline:5vw}
  #studyBar:not(.trialMode) #lessonToggle{margin-left:auto}

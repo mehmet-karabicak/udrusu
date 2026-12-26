@@ -1,8 +1,9 @@
+import {askAI,validAsk} from './src/tutor.mjs'
 import { DatabaseSync } from 'node:sqlite'
 import { randomBytes, createHash, timingSafeEqual, scrypt } from 'node:crypto'
-import { promisify } from 'node:util'
+import { parseEnv, promisify } from 'node:util'
 import {renderPage} from './src/page.mjs'
-import { existsSync, mkdirSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 const random=()=>randomBytes(32).toString('base64url')
 const digest=x=>createHash('sha256').update(x).digest('hex')
@@ -19,6 +20,7 @@ import {deliver} from './mail.mjs'
 import {randomInt} from 'node:crypto'
 const mailEnabled=()=>Boolean(process.env.RESEND_API_KEY&&(hosted||process.env.NODE_ENV==='test'))
 const mailSchema=`
+ CREATE TABLE IF NOT EXISTS tutor_budget(month TEXT PRIMARY KEY,spent INTEGER NOT NULL);
  CREATE TABLE IF NOT EXISTS weekly_sent(uid TEXT REFERENCES users(id) ON DELETE CASCADE, week INTEGER, PRIMARY KEY(uid,week));
  CREATE TABLE IF NOT EXISTS email_codes(
   purpose TEXT NOT NULL, address TEXT NOT NULL, secret TEXT NOT NULL,
@@ -193,6 +195,28 @@ export async function api(req){
  if(now>cleanup){cleanup=now+60000;(await sql('DELETE FROM sessions WHERE expires<?').run(now))}
  const me=(await sql('SELECT u.* FROM users u JOIN sessions s ON s.uid=u.id WHERE s.token=? AND s.expires>?').get(token,now))
  const publicData=async u=>({verified:await verified(u),courseAdmin:!!(await sql("SELECT 1 FROM course_admins WHERE uid=?").get(u.id)),id:u.id,name:u.name,email:u.email,plan:u.plan,settings:JSON.parse(u.settings),progress:JSON.parse(u.progress),rev:u.revision})
+ if(act==='ask'){
+  if(!me||me.id!==body.id)fail('Please sign in again.',401)
+  if(!validAsk(body))fail('Check the lesson and question.',400)
+  const key=process.env.OPENAI_API_KEY||(!hosted&&existsSync('.env.local')&&parseEnv(readFileSync('.env.local','utf8')).OPENAI_API_KEY)
+  if(!key)return send({offline:true})
+  if(!await verified(me))return send({verificationRequired:true,mailAvailable:mailEnabled()})
+  const day=Math.floor(now/86400000)
+  await sql('DELETE FROM attempts WHERE expires<?').run(now)
+  for(const [bucket,limit] of [['learner:'+me.id,me.plan==='Premium'?20:1],['total',1000]]){
+   const hit=await sql('INSERT INTO attempts VALUES(?,1,?) ON CONFLICT(bucket) DO UPDATE SET n=n+1 RETURNING n').get(digest('tutor:'+day+':'+bucket),(day+1)*86400000)
+   if(hit.n>limit)return send({limited:true})
+  }
+  try{
+   const saved=JSON.parse(JSON.parse(me.progress).halaMadinaB1L1||'{}')
+   const answer=await askAI(body,saved,key,fetch,me.plan==='Premium'?null:{sql,now})
+   if(answer===null){
+    for(const bucket of ['learner:'+me.id,'total'])await sql('UPDATE attempts SET n=n-1 WHERE bucket=?').run(digest('tutor:'+day+':'+bucket))
+    return send({monthlyLimit:true})
+   }
+   return send({answer})
+  }catch{return send({unavailable:true})}
+ }
  if(act==='load')return send({mail:mailEnabled(),user:me?await publicData(me):null})
  if(['requestReset','requestVerification','verifyExisting'].includes(act)){
   if(!mailEnabled())fail('Email is currently unavailable.',503)

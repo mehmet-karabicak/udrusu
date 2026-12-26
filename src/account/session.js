@@ -103,7 +103,9 @@ function recordPage(){
  const week=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()+i-6);return {label:d.toLocaleDateString('en',{weekday:'short'}),seconds:times[d.toDateString()]||0}})
  const max=Math.max(pref.goal*60,...week.map(d=>d.seconds))
  const row=(a,b)=>'<div><dt>'+a+'</dt><dd>'+esc(String(b))+'</dd></div>'
- return `<div class=identity><div><small>My profile</small><h1>${esc(user.name)}</h1><p>${esc(pref.motivation)} · ${pref.goal} minutes a day</p></div><a href="#settings">Edit profile & settings →</a></div>
+ const premium=user.plan==='Premium'
+ const badge=premium?'<span class=premiumMark>Premium member</span>':'<small>My profile</small>'
+ return `<div class="identity${premium?' premiumIdentity':''}"><div>${badge}<h1>${esc(user.name)}</h1><p>${esc(pref.motivation)} · ${pref.goal} minutes a day</p></div><a href="#settings">Edit profile & settings →</a></div>
  <div class=ledger>
  <div><h2>Madina Arabic <em>Book 1</em></h2>
  <progress value="${r.sets}" max="${r.total}" aria-label="Sets completed"></progress>
@@ -111,7 +113,7 @@ function recordPage(){
  <h2>Study activity</h2><p>Last seven days · ${duration(week.reduce((s,d)=>s+d.seconds,0))}</p>
  <div class=week>${week.map(d=>'<div><span>'+ (d.seconds&&d.seconds<60?'&lt;1':Math.floor(d.seconds/60))+'m</span><i><b style="height:'+100*d.seconds/max+'%"></b></i>'+d.label+'</div>').join('')}</div>
  <dl>${row('Total study time',duration(Object.values(times).reduce((s,t)=>s+Number(t),0)))}${row('Days studied',Object.values(times).filter(t=>t>0).length)}</dl></div>
- <div><h2>Personal details</h2><dl>${row('Email',user.email)}${mail?row('Email status',user.verified?'Verified':'Not verified'):''}${row('Native language',pref.language||'Not set')}${row('Membership',user.plan)}${user.courseAdmin?row('Role','Course administrator'):''}</dl>
+ <div><h2>Personal details</h2><dl>${row('Email',user.email)}${mail?row('Email status',user.verified?'Verified':'Not verified'):''}${row('Native language',pref.language||'Not set')}${premium?'<div><dt>Membership</dt><dd class=premiumPlan>Premium</dd></div>':row('Membership',user.plan)}${user.courseAdmin?row('Role','Course administrator'):''}</dl>
  <h2>My library</h2><dl>${row('Vocabulary entries',r.words)}${row('Words mastered',r.mastered)}${row('Starred words',r.starred)}${row('Grammar notes',r.sets)}</dl>
  <h2>Checkpoint records</h2>${r.tests.some(t=>t.tries)?'<dl>'+r.tests.map((t,i)=>t.tries?row('Checkpoint '+(i+1),t.best+'/20 best · '+t.tries+(t.tries===1?' attempt':' attempts')):'').join('')+'</dl>':'<p>Your best scores and attempts will appear here after your first checkpoint.</p>'}</div></div>${H.collection()}`
 }

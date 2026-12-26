@@ -44,7 +44,7 @@ document.body.className=exercise?'studying exercising':'studying'
 el('studyBar').classList.toggle('trialMode',!acct.active);el('lessonToggle').setAttribute('aria-expanded','false')
 el('menuToggle').setAttribute('aria-expanded','false')
 el('syllabus').innerHTML=acct.active?H.courseMap(true):''
-el('desk').innerHTML='<nav class=row><span>Lesson '+(1+Math.floor(lesson/4))+'　 /　 Set '+num(lesson)+'</span><span>'+Object.keys(saved).length+' of '+course.length+' complete</span></nav>'+(previewing?'<div class=previewNotice>Admin preview · Practice won’t be saved. <button onclick="grammar.home()">Exit preview ↗</button></div>':'')+'<section>'+content+'</section>'
+el('desk').innerHTML='<nav class=row><span>Lesson '+(1+Math.floor(lesson/4))+'　 /　 Set '+num(lesson)+'</span><span>'+Object.keys(saved).length+' of '+course.length+' complete</span></nav>'+(previewing?'<div class=previewNotice>Admin preview · Practice won’t be saved. <button onclick="grammar.home()">Exit preview ↗</button></div>':'')+'<section>'+content+'</section>'+H.askBox(lesson,true)
 
 if(exercise)exerciseTools()
 el('desk').scrollTo({top:0,behavior:'instant'})
