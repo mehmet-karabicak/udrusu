@@ -33,8 +33,8 @@ const verified=async u=>!!(await sql('SELECT uid FROM verified_emails WHERE uid=
 async function markVerified(u){
  return (await sql('INSERT INTO verified_emails(uid) VALUES(?) ON CONFLICT(uid) DO NOTHING').run(u.id)).changes
 }
-async function notify(kind,email,code){
- try{await deliver(kind,email,code)}catch{console.error('Unable to deliver',kind)}
+async function notify(kind,email,code,data){
+ try{await deliver(kind,email,code,data)}catch{console.error('Unable to deliver',kind)}
 }
 async function issue(email,purpose,ip){
  const now=Date.now(),address=digest(email)
@@ -280,7 +280,7 @@ export async function api(req){
   if(act==='verifyExisting'){
    if(!me||me.id!==body.id)fail('Please sign in again.',401)
    await consume(me.email,'verify',body.code)
-   if(await markVerified(me))await notify('welcome',me.email)
+   if(await markVerified(me))await notify('welcome',me.email,'',{name:me.name})
   }else{
    if(me&&act==='requestReset')fail('Please sign out first.')
    await issue(me?.email||emailOf(body.email),act==='requestReset'?'reset':'verify',req.headers.get('x-real-ip'))
@@ -337,7 +337,7 @@ export async function api(req){
  u=(await sql('SELECT * FROM users WHERE email=?').get(email))
  if(mailEnabled()){
   if(act==='register'||(act==='reset'&&body.emailCode))await markVerified(u)
-  if(act==='register')await notify('welcome',email)
+  if(act==='register')await notify('welcome',email,'',{name:u.name})
   else await notify('changed',email)
  }
  }else{
@@ -393,14 +393,7 @@ export async function sendWeeklyReports(now=new Date()){
   if(!report.active)continue
   const claim=await sql('INSERT INTO weekly_sent(uid,week) VALUES(?,?) ON CONFLICT(uid,week) DO NOTHING').run(id,start)
   if(!claim.changes)continue
-  const format=r=>r.date.toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short'})
-  const body=[format(report.rows[0])+' – '+format(report.rows[6]),report.active+' study days · '+report.minutes+' minutes',
-   report.sets+' new sets · '+report.words+' new words and phrases',
-   report.answers?report.right+' of '+report.answers+' correct ('+report.accuracy+'%)':'',
-   report.strong.length?'Consistent practice in '+report.strong.map(k=>topics[k][0]).join(', '):'',
-   report.weak.length?'Next week, revisit '+topics[report.weak[0]][0]+' on two different days.':'Next week, try a mixed review before your next set.',
-   'You can turn off weekly reports in Settings.'].filter(Boolean).join('\n')
-  try{await deliver('weekly',u.email,'',{body,key:'week-'+start+'-'+id})}
+  try{await deliver('weekly',u.email,'',{report,key:'week-'+start+'-'+id})}
   catch{await sql('DELETE FROM weekly_sent WHERE uid=? AND week=?').run(id,start)}
  }
 }

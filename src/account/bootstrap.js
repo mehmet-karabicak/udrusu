@@ -6,7 +6,7 @@ $('startBtn').textContent='Try a free lesson →';$('startBtn').onclick=trial
 $('hub').hidden=true;$('welcome').hidden=false;guest();return
 }
 let b=$('member');if(!b){b=document.createElement('button');b.id='member';b.onclick=()=>profile();$('front').querySelector('nav>div').append(b)}b.textContent=user.name;b.setAttribute('aria-label','My profile · '+user.name)
-let h=$('hub').querySelector('h1');if(h){h.textContent='Assalamu alaikum, '+user.name
+let h=$('hub').querySelector('h1');if(h){const owner=$('studyOwner');if(owner)owner.textContent=user.name
 if(!$('goalView'))h.insertAdjacentHTML('afterend','<div id=goalView></div>');goal()}
 }
 const day=()=>new Date().toDateString()

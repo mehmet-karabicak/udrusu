@@ -119,3 +119,7 @@
  #studio.libraryScreen .shelfTools .phoneFilters[aria-expanded=true]~select{width:100%}
  #studio.practiceSession #afbody .swipeNote{letter-spacing:.01em}
 }
+
+#hub #studyOwner{margin-bottom:0;overflow-wrap:anywhere}
+#hub .studyCourse{margin-top:6px}
+#hub .afwelcome>div:first-child{min-width:0}
