@@ -190,7 +190,7 @@ test('practice follows completed sets, recorded files, word familiarity and spec
  const {page,lessonAudio}=await import('./server.mjs')
  const html=await page().text()
  const source=html.slice(html.indexOf('const categories='),html.indexOf('function arabicAnswer'))
- const skills=html.slice(html.indexOf('const pausedNumbers='),html.indexOf('function wordAudio(i)'))+html.slice(html.indexOf('function adaptive(text)'),html.indexOf('function weekSummary('))
+ const skills=html.slice(html.indexOf('const pauseFormIds='),html.indexOf('function wordAudio(i)'))+html.slice(html.indexOf('function adaptive(text)'),html.indexOf('function weekSummary('))
  const feedback=html.slice(html.indexOf('const contrastNotes='),html.indexOf('function notebookFeedback'))
  const cards={},saved={}
  const api=new Function('cards','saved',source+'\n'+feedback+'\n'+skills+`
@@ -224,8 +224,8 @@ test('practice follows completed sets, recorded files, word familiarity and spec
   target.forEach((w,i)=>assert.notEqual(w,other[i]))
  }
  assert.ok(api.vocalTasks().length)
- assert.ok(lessonAudio.size>=284)
- for(let i=0;i<285;i++)if(i!==256)assert.ok(lessonAudio.has(api.wordPath(i)))
+ assert.equal(lessonAudio.size,326)
+ for(let i=0;i<326;i++)assert.ok(lessonAudio.has(api.wordPath(i)))
  const audio=api.listeningTasks()
  assert.deepEqual(new Set(audio.map(t=>t.kind)),new Set(['select','recognize','recall','tiles']))
  for(const t of audio)assert.ok(lessonAudio.has(api.wordPath(t.audioId)))

@@ -6,11 +6,11 @@ function wordList(){
 }
 const wordPath=i=>'/audio/lesson-'+num(words[i].unit)+'/word-'+num(i)+'.mp3'
 // Pause forms omit the final case ending.
-const pausedNumbers=new Set([254,267,280,282,283])
+const pauseFormIds=new Set([254,257,267,280,282,283,294,300,310])
 function wordAudio(i){
  const path=wordPath(i)
  if(!lessonClips.has(path))return ''
- const label=pausedNumbers.has(i+1)?'Listen (pause form)':i===6?'Listen to question':'Listen'
+ const label=pauseFormIds.has(i+1)?'Listen (pause form)':i===6?'Listen to question':'Listen'
  const example={6:'أَهَذَا كِتَابٌ؟',18:'وَقَلَمٌ',24:'الْكِتَابُ',73:'لِبِلَالٍ'}[i]
  const target=example||words[i].ar
  return '<div class=recording dir=ltr>'+(example?'<bdi lang=ar dir=rtl>'+example+'</bdi>':'')+'<audio preload=none src="'+path+'"></audio><button type=button data-rate="1" aria-label="'+label+' · '+target+'">▷ '+label+'</button><button type=button data-rate="0.75" aria-label="'+label+' · '+target+' · 0.75×">0.75×</button><span role=status></span></div>'
