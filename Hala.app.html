@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" style="visibility:hidden"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>udrusu · Learn Arabic</title><link rel="icon" href="/favicon.ico?v=stamp1" sizes="16x16 32x32 48x48"><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=stamp1" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=stamp1">
+<!doctype html><html lang="en" style="visibility:hidden"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>udrusu</title><link rel="icon" href="/favicon.ico?v=stamp1" sizes="16x16 32x32 48x48"><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=stamp1" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=stamp1">
 <style>
 <!-- include styles/tokens.css -->
 <!-- include styles/fonts.css -->
@@ -20,7 +20,7 @@ const acct=(()=>{
 return {get learnerName(){return user?.name||''},async syncProgress(){await flush();return !failed&&!pending},get admin(){return user?.courseAdmin===true},get plan(){return pref},display:text=>strip(text,pref.vowels),revisit:()=>{draft=null;onboard()},discover,hintDemo,glossDemo,pickGoal,previous,onboard,store,resendCode,verifyAccount,auth,logout,profile,security,premium,settings,dismiss,trial,backup,transfer,resetSizes,decorate,remember,resume,get active(){return !!user}}
 })()
 </script>
-<style><!-- include styles/base/shell.css --></style><div id=front><nav class=row><a id=homeMark href="/" onclick="event.preventDefault();history.replaceState(null,'',location.pathname+location.search);grammar.home();window.scrollTo(0,0)" aria-label="udrusu home"><header id=brand></header></a><button id="dashToggle" aria-controls="dashLinks" aria-expanded="false">Menu ☰</button><div id="dashLinks"><button id=toolsToggle aria-expanded=false aria-controls=studyTools>Study tools ▾</button><div id=studyTools><button onclick="H.journal()">My notebook</button><button onclick="H.weekly()">Weekly report</button><button onclick="H.review()">Review</button><button class=banklink onclick="grammar.bank()">Vocabulary</button><button onclick="H.library()">Grammar</button><button onclick="H.quran()">Qur’an</button></div><a href="#course">Course outline</a><button class=go onclick="resumeCourse()">Enter course ↗</button></div></nav>
+<style><!-- include styles/base/shell.css --></style><div id=front><nav class=row><a id=homeMark href="/" onclick="event.preventDefault();history.replaceState(null,'',location.pathname+location.search);grammar.home();window.scrollTo(0,0)" aria-label="udrusu home"><header id=brand></header></a><button id="dashToggle" aria-controls="dashLinks" aria-expanded="false">Menu ☰</button><div id="dashLinks"><button id=toolsToggle aria-expanded=false aria-controls=studyTools>Study tools ▾</button><div id=studyTools><button onclick="H.journal()">My notebook</button><button onclick="H.weekly()">Weekly report</button><button onclick="H.review()">Review</button><button class=banklink onclick="grammar.bank()">Vocabulary</button><button onclick="H.library()">Grammar</button><button onclick="H.quran()">Qur’an</button><button onclick="H.room()">Reading room</button></div><a href="#course">Course outline</a><button class=go onclick="resumeCourse()">Enter course ↗</button></div></nav>
 <div id=hub hidden></div><div class=intro id=welcome><div><small>Arabic for Muslim learners</small><h1>You can read Arabic.<br><em>Now understand it.</em></h1><p>Start with words you already recite in prayer. Learn how they fit together, then use what you know in everyday conversations.</p><button id=startBtn class=go onclick="resumeCourse()">Start the first lesson　→</button></div>
 <div class=sample><div class=row><small>Qur’an 20:114</small><span>Select a word to study it</span></div><div dir=rtl id=example></div><div id=gloss aria-live=polite></div><blockquote>“My Lord, increase me in knowledge.”</blockquote></div></div>
 <div id=course><small>Course outline　 /　 06 lessons</small><div id=topics></div></div></div>
@@ -82,12 +82,14 @@ const H=window.H=(()=>{
 <!-- include curriculum/passages.js -->
 <!-- include components/quran.js -->
 <!-- include learning/reading.js -->
+<!-- include curriculum/book-1/readers.js -->
+<!-- include learning/room.js -->
 <!-- include components/focus.js -->
 <!-- include components/grammar.js -->
 <!-- include components/session-animation.js -->
 <!-- include components/milestones.js -->
 <!-- include components/dashboard.js -->
-return {collection,graduation,bookPDF,courseMap,weekly,journal,pin,redo,exportNotes,journalAction,restoreHighlight,logCompletion,focusPractice,strengths,adaptive,records,gate,roman,library,searchG,note,train,readToday,dashboard,exitStudio,road,path,resume,blocked,checkpoint,review,practice,log,bank,filterBank,star,detail,listen,drill,quran,word,close,done,take,beginTest,lastReport,shareReport,restartTest,leaveTest,tile,repair,lesson:lessonLink,next,mark,grade,hint,insert,key:keypress,pair,vowel,option,reveal,retry}
+return {room,passage,roomMarks,glossRoom,speakRoom,answerRoom,collection,graduation,bookPDF,courseMap,weekly,journal,pin,redo,exportNotes,journalAction,restoreHighlight,logCompletion,focusPractice,strengths,adaptive,records,gate,roman,library,searchG,note,train,readToday,dashboard,exitStudio,road,path,resume,blocked,checkpoint,review,practice,log,bank,filterBank,star,detail,listen,drill,quran,word,close,done,take,beginTest,lastReport,shareReport,restartTest,leaveTest,tile,repair,lesson:lessonLink,next,mark,grade,hint,insert,key:keypress,pair,vowel,option,reveal,retry}
 })()
 
 const landingBase=window.landing
@@ -118,6 +120,7 @@ window.landing=home;home()
 <!-- include styles/quran.css -->
 <!-- include styles/skills.css -->
 <!-- include styles/records.css -->
+<!-- include styles/room.css -->
 <!-- include styles/milestones.css -->
 </style>
 <script>

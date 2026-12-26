@@ -73,7 +73,7 @@ function bindVowels(t){
  }
  input.setSelectionRange(1,1)
 }
-const recordedIds=()=>ids().filter(i=>lessonClips.has(wordPath(i))&&![6,18,24,73].includes(i))
+const recordedIds=()=>ids().filter(i=>lessonClips.has(wordPath(i))&&!pausedNumbers.has(i+1)&&![6,18,24,73].includes(i))
 function listeningTasks(){
  const all=recordedIds(),singles=all.filter(i=>!words[i].ar.includes(' '))
  const phrases=all.filter(i=>words[i].ar.includes(' '))

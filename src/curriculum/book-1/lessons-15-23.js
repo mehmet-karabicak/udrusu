@@ -1680,7 +1680,7 @@ extension.push(...[
    "With one book, the number follows the noun like an adjective. كِتَابٌ وَاحِدٌ means “one book”. Two can be expressed by كِتَابَانِ alone, or كِتَابَانِ اثْنَانِ for emphasis. Three changes the order.",
    "كِتَابٌ وَاحِدٌ. كِتَابَانِ. ثَلَاثَةُ كُتُبٍ",
    "One book. Two books. Three books.",
-   "For three through ten the number comes first. It forms an iḍāfah with a plural noun. That is why ثَلَاثَةُ has no tanwīn and كُتُبٍ ends in two marks below. The ة on the number belongs with a masculine singular noun like كِتَابٌ.",
+   "On its own, “three” in the indefinite nominative is ثَلَاثَةٌ (thalāthatun). Now listen for the missing n in ثَلَاثَةُ كُتُبٍ (thalāthatu kutubin), “three books”. The number and the thing counted form an iḍāfah. The first word loses its tanwīn, so here the ending changes from -un to -u. The second word is plural and genitive. This pattern works from three to ten. We choose the form with ة because the singular كِتَابٌ is masculine.",
    [
     [
      "choice",
@@ -1716,13 +1716,14 @@ extension.push(...[
     [
      "type",
      "Write one word",
-     "How do you write “three (counting masculine nouns)” in Arabic? Vowel marks are optional.",
+     "How do you write “three” on its own, using the form for masculine nouns? If you include vowels, use the indefinite nominative ending.",
      "ثلاثة",
      [
       "ثلاثة"
      ],
-     "ثَلَاثَةُ means “three (counting masculine nouns)”.",
-     "بلثةات"
+     "On its own, ثَلَاثَةٌ ends in -un here. In ثَلَاثَةُ كُتُبٍ, the number starts an iḍāfah and loses the n.",
+     "بلثةات",
+     "ثَلَاثَةٌ"
     ],
     [
      "choice",
@@ -1730,7 +1731,7 @@ extension.push(...[
      "Which phrase correctly counts three pens?",
      [
       "ثَلَاثَةُ أَقْلَامٍ",
-      "ثَلَاثَةٌ أَقْلَامٌ",
+      "ثَلَاثَةٌ أَقْلَامٍ",
       "ثَلَاثَةُ قَلَمًا"
      ],
      0,
@@ -1747,14 +1748,14 @@ extension.push(...[
     ]
    ]
   ],
-  "words": "Numbers|ثَلَاثَةُ|three (counting masculine nouns);Numbers|وَاحِدٌ|one (masculine);Numbers|اثْنَانِ|two (masculine);Phrases|ثَلَاثَةُ كُتُبٍ|three books",
+  "words": "Numbers|ثَلَاثَةٌ|three (counting masculine nouns);Numbers|وَاحِدٌ|one (masculine);Numbers|اثْنَانِ|two (masculine);Phrases|ثَلَاثَةُ كُتُبٍ|three books",
   "extract": [
    "2:196",
    "ثَلَاثَةِ أَيَّامٍ فِي الْحَجِّ",
    "Three days during Hajj.",
    [
     "The day is يَوْمٌ, a masculine noun, so you see the ة on the number. أَيَّامٍ is the counted plural.",
-    "The word for fasting just before the excerpt places ثَلَاثَةِ in another link. That explains the i sound instead of the u used in our standalone examples."
+    "The word for fasting just before this excerpt makes ثَلَاثَةِ genitive. The number still begins an iḍāfah with أَيَّامٍ, so it has no tanwīn. Its case gives it the -i ending here. The iḍāfah itself does not require -u."
    ]
   ],
   "gloss": [
@@ -1782,7 +1783,7 @@ extension.push(...[
   "course": [
    "Four, five and six",
    "Counting books and days",
-   "The same link works as you count higher. The forms for masculine items are أَرْبَعَةُ for four, خَمْسَةُ for five and سِتَّةُ for six. The singular noun determines which number form you need.",
+   "On their own, the next three numbers are أَرْبَعَةٌ (four), خَمْسَةٌ (five) and سِتَّةٌ (six). When the counted noun follows, the tanwīn drops. Compare خَمْسَةٌ with خَمْسَةُ كُتُبٍ, “five books”.",
    "عِنْدِي أَرْبَعَةُ أَقْلَامٍ وَخَمْسَةُ كُتُبٍ",
    "I have four pens and five books.",
    "قَلَمٌ and كِتَابٌ are both masculine. Even though you would say هَذِهِ أَقْلَامٌ when pointing to the pens, the number still goes with the gender of قَلَمٌ. Six pens is سِتَّةُ أَقْلَامٍ.",
@@ -1812,13 +1813,14 @@ extension.push(...[
     [
      "type",
      "Write one word",
-     "How do you write “five (counting masculine nouns)” in Arabic? Vowel marks are optional.",
+     "How do you write “five” on its own, using the form for masculine nouns? If you include vowels, use the indefinite nominative ending.",
      "خمسة",
      [
       "خمسة"
      ],
-     "خَمْسَةُ means “five (counting masculine nouns)”.",
-     "بسخةمت"
+     "On its own, خَمْسَةٌ ends in -un here. In خَمْسَةُ كُتُبٍ, the number starts an iḍāfah and loses the n.",
+     "بسخةمت",
+     "خَمْسَةٌ"
     ],
     [
      "build",
@@ -1852,7 +1854,7 @@ extension.push(...[
     ]
    ]
   ],
-  "words": "Numbers|خَمْسَةُ|five (counting masculine nouns);Numbers|أَرْبَعَةُ|four (counting masculine nouns);Numbers|سِتَّةُ|six (counting masculine nouns)",
+  "words": "Numbers|خَمْسَةٌ|five (counting masculine nouns);Numbers|أَرْبَعَةٌ|four (counting masculine nouns);Numbers|سِتَّةٌ|six (counting masculine nouns)",
   "extract": [
    "41:10",
    "فِي أَرْبَعَةِ أَيَّامٍ",
@@ -1886,7 +1888,7 @@ extension.push(...[
   "course": [
    "Seven and eight days",
    "Counting books and days",
-   "يَوْمٌ means a day and أَيَّامٌ means days. The initial ي of the singular is no longer at the beginning of the plural. What matters when counting is that the singular is masculine.",
+   "The standalone forms are سَبْعَةٌ (seven) and ثَمَانِيَةٌ (eight). A day is يَوْمٌ and the plural is أَيَّامٌ. When we count days, the number begins an iḍāfah, so you hear سَبْعَةُ أَيَّامٍ and ثَمَانِيَةُ أَيَّامٍ. The masculine singular يَوْمٌ explains the ة on each number.",
    "سَبْعَةُ أَيَّامٍ. ثَمَانِيَةُ أَيَّامٍ",
    "Seven days. Eight days.",
    "A door is بَابٌ and its plural is أَبْوَابٌ. The number forms stay the same for doors, days and books. In ثَمَانِيَةُ the ي is part of the spelling before the final ة.",
@@ -1925,13 +1927,14 @@ extension.push(...[
     [
      "type",
      "Write one word",
-     "How do you write “eight (counting masculine nouns)” in Arabic? Vowel marks are optional.",
+     "How do you write “eight” on its own, using the form for masculine nouns? If you include vowels, use the indefinite nominative ending.",
      "ثمانية",
      [
       "ثمانية"
      ],
-     "ثَمَانِيَةُ means “eight (counting masculine nouns)”.",
-     "بثةيماتن"
+     "On its own, ثَمَانِيَةٌ ends in -un here. In ثَمَانِيَةُ أَيَّامٍ, the number starts an iḍāfah and loses the n.",
+     "بثةيماتن",
+     "ثَمَانِيَةٌ"
     ],
     [
      "choice",
@@ -1956,7 +1959,7 @@ extension.push(...[
     ]
    ]
   ],
-  "words": "Numbers|ثَمَانِيَةُ|eight (counting masculine nouns);Numbers|سَبْعَةُ|seven (counting masculine nouns);Time|يَوْمٌ|day;Time|أَيَّامٌ|days;Nouns|أَبْوَابٌ|doors",
+  "words": "Numbers|ثَمَانِيَةٌ|eight (counting masculine nouns);Numbers|سَبْعَةٌ|seven (counting masculine nouns);Time|يَوْمٌ|day;Time|أَيَّامٌ|days;Nouns|أَبْوَابٌ|doors",
   "extract": [
    "15:44",
    "لَهَا سَبْعَةُ أَبْوَابٍ",
@@ -1990,7 +1993,7 @@ extension.push(...[
   "course": [
    "Nine, ten and a price",
    "Counting books and days",
-   "تِسْعَةُ means nine and عَشَرَةُ means ten before masculine nouns. You can use these numbers to answer a question about a price. ثَمَنٌ means “price”. A riyal is رِيَالٌ and several are رِيَالَاتٌ.",
+   "On their own, nine and ten are تِسْعَةٌ and عَشَرَةٌ. Before the counted noun, عَشَرَةٌ becomes عَشَرَةُ in عَشَرَةُ رِيَالَاتٍ. You can use these numbers to answer a question about a price. ثَمَنٌ means “price”. A riyal is رِيَالٌ and several are رِيَالَاتٌ.",
    "كَمْ ثَمَنُ هَذَا الْكِتَابِ؟ عَشَرَةُ رِيَالَاتٍ",
    "How much is this book? Ten riyals.",
    "The question asks for the price of the book. Here ثَمَنُ is what you are asking about. Compare كَمْ كِتَابًا؟, where the word after كَمْ names the units being counted. Nine riyals is تِسْعَةُ رِيَالَاتٍ. The plural رِيَالَاتٌ is counted according to the masculine singular رِيَالٌ.",
@@ -2020,13 +2023,14 @@ extension.push(...[
     [
      "type",
      "Write one word",
-     "How do you write “nine (counting masculine nouns)” in Arabic? Vowel marks are optional.",
+     "How do you write “nine” on its own, using the form for masculine nouns? If you include vowels, use the indefinite nominative ending.",
      "تسعة",
      [
       "تسعة"
      ],
-     "تِسْعَةُ means “nine (counting masculine nouns)”.",
-     "بهسةعت"
+     "On its own, تِسْعَةٌ ends in -un here. In تِسْعَةُ رِيَالَاتٍ, the number starts an iḍāfah and loses the n.",
+     "بهسةعت",
+     "تِسْعَةٌ"
     ],
     [
      "build",
@@ -2060,7 +2064,7 @@ extension.push(...[
     ]
    ]
   ],
-  "words": "Numbers|تِسْعَةُ|nine (counting masculine nouns);Numbers|عَشَرَةُ|ten (counting masculine nouns);Nouns|ثَمَنٌ|price;Nouns|رِيَالٌ|riyal;Nouns|رِيَالَاتٌ|riyals",
+  "words": "Numbers|تِسْعَةٌ|nine (counting masculine nouns);Numbers|عَشَرَةٌ|ten (counting masculine nouns);Nouns|ثَمَنٌ|price;Nouns|رِيَالٌ|riyal;Nouns|رِيَالَاتٌ|riyals",
   "extract": [
    "9:2",
    "أَرْبَعَةَ أَشْهُرٍ",
@@ -2096,7 +2100,7 @@ extension.push(...[
    "A single sister is أُخْتٌ. The number one follows the noun and agrees with it, giving أُخْتٌ وَاحِدَةٌ. When you mean exactly two sisters, the dual noun أُخْتَانِ is usually enough.",
    "لِي أُخْتَانِ اثْنَتَانِ",
    "I have two sisters.",
-   "The extra اثْنَتَانِ emphasizes the pair. You can hear the same feminine form in سَاعَتَانِ اثْنَتَانِ. In سَاعَتَانِ, the noun can mean two watches or two hours. The first two numbers agree with their noun. The change that starts at three is the focus of the next set.",
+   "The extra اثْنَتَانِ emphasizes the pair. You can hear the same feminine form in سَاعَتَانِ اثْنَتَانِ. In سَاعَتَانِ, the noun can mean two watches or two hours. The first two numbers agree with their noun. In أُخْتٌ وَاحِدَةٌ, both words keep their tanwīn because وَاحِدَةٌ describes the noun. The change that starts at three is the focus of the next set.",
    [
     [
      "choice",
@@ -2197,10 +2201,10 @@ extension.push(...[
   "course": [
    "Three to six with feminine nouns",
    "Counting hours and nights",
-   "Three books is ثَلَاثَةُ كُتُبٍ. A bag is feminine, so for three bags the ة disappears from the number. The gender you need comes from حَقِيبَةٌ. We’ll practise first with regular plurals such as سَاعَاتٌ, “watches” or “hours”.",
+   "Lesson 19 gave us ثَلَاثَةٌ for counting masculine nouns like كِتَابٌ. For a feminine noun like سَاعَةٌ, the standalone form is ثَلَاثٌ (thalāthun). In ثَلَاثُ سَاعَاتٍ (thalāthu sāʿātin), “three hours”, the number begins an iḍāfah and loses its tanwīn. The gender of the singular explains why there is no ة. The iḍāfah explains why there is no final n sound.",
    "ثَلَاثُ سَاعَاتٍ. أَرْبَعُ سَاعَاتٍ",
    "Three hours. Four hours.",
-   "The next two forms are خَمْسُ and سِتُّ. For example, خَمْسُ طَالِبَاتٍ means five female students. The counted noun is still plural and genitive. In Lesson 23 you’ll see why the plural of bag takes a different ending.",
+   "The standalone forms for four, five and six are أَرْبَعٌ, خَمْسٌ and سِتٌّ. In the nominative counting phrases here, each -un becomes -u. For example, خَمْسُ طَالِبَاتٍ means five female students. The counted noun is still plural and genitive. In Lesson 23 you’ll see why the plural of bag takes a different ending.",
    [
     [
      "pick",
@@ -2227,13 +2231,12 @@ extension.push(...[
     [
      "type",
      "Write one word",
-     "How do you write “three (counting feminine nouns)” in Arabic? Vowel marks are optional.",
+     "How do you write “three” on its own in the indefinite nominative? Use the form for counting feminine nouns.",
      "ثلاث",
-     [
-      "ثلاث"
-     ],
-     "ثَلَاثُ means “three (counting feminine nouns)”.",
-     "بلثهات"
+     ["ثلاث"],
+     "Compare ثَلَاثٌ on its own with ثَلَاثُ سَاعَاتٍ. The number loses its tanwīn in the iḍāfah.",
+     "بلثهات",
+     "ثَلَاثٌ"
     ],
     [
      "build",
@@ -2267,7 +2270,7 @@ extension.push(...[
     ]
    ]
   ],
-  "words": "Numbers|ثَلَاثُ|three (counting feminine nouns);Numbers|أَرْبَعُ|four (counting feminine nouns);Numbers|خَمْسُ|five (counting feminine nouns);Numbers|سِتُّ|six (counting feminine nouns);Time|سَاعَاتٌ|hours or watches",
+  "words": "Numbers|ثَلَاثٌ|three (counting feminine nouns);Numbers|أَرْبَعٌ|four (counting feminine nouns);Numbers|خَمْسٌ|five (counting feminine nouns);Numbers|سِتٌّ|six (counting feminine nouns);Time|سَاعَاتٌ|hours or watches",
   "extract": [
    "12:43",
    "سَبْعَ بَقَرَاتٍ سِمَانٍ",
@@ -2301,10 +2304,10 @@ extension.push(...[
   "course": [
    "Seven and eight with feminine nouns",
    "Counting hours and nights",
-   "A car is سَيَّارَةٌ. Seven cars is سَبْعُ سَيَّارَاتٍ. The change from سَبْعَةُ to سَبْعُ follows the rule you know. Eight needs a closer look because the number ends in a long ī sound.",
+   "A car is سَيَّارَةٌ, so we use the form without ة. Compare سَبْعٌ (seven) with سَبْعُ سَيَّارَاتٍ (seven cars). Eight has an extra spelling change. On its own in the indefinite nominative, it is ثَمَانٍ (thamānin).",
    "ثَمَانِي سَيَّارَاتٍ",
    "Eight cars.",
-   "Compare ثَمَانِيَةُ أَقْلَامٍ with ثَمَانِي سَاعَاتٍ. Before the feminine plural, the ي stays in the link. It gives the long ī at the end of ثَمَانِي. We’ll leave the forms used when eight stands alone for later.",
+   "When eight begins an iḍāfah, the tanwīn disappears and the ي returns. You hear a long ī in ثَمَانِي سَيَّارَاتٍ (thamānī sayyārātin). The same thing happens in ثَمَانِي سَاعَاتٍ. Compare that with ثَمَانِيَةُ أَقْلَامٍ, where the singular قَلَمٌ is masculine.",
    [
     [
      "choice",
@@ -2340,13 +2343,12 @@ extension.push(...[
     [
      "type",
      "Write one word",
-     "How do you write “eight (before a feminine counted noun)” in Arabic? Vowel marks are optional.",
-     "ثماني",
-     [
-      "ثماني"
-     ],
-     "ثَمَانِي means “eight (before a feminine counted noun)”.",
-     "بثيماتن"
+     "How do you write “eight” on its own in the indefinite nominative? Use the form for counting feminine nouns.",
+     "ثمان",
+     ["ثمان"],
+     "On its own, ثَمَانٍ ends in -in. In ثَمَانِي سَاعَاتٍ the ي returns and you hear -ī.",
+     "بثيماتن",
+     "ثَمَانٍ"
     ],
     [
      "choice",
@@ -2371,14 +2373,14 @@ extension.push(...[
     ]
    ]
   ],
-  "words": "Numbers|ثَمَانِي|eight (before a feminine counted noun);Numbers|سَبْعُ|seven (counting feminine nouns);Nouns|سَيَّارَاتٌ|cars",
+  "words": "Numbers|ثَمَانٍ|eight (counting feminine nouns);Numbers|سَبْعٌ|seven (counting feminine nouns);Nouns|سَيَّارَاتٌ|cars",
   "extract": [
    "69:7",
    "سَبْعَ لَيَالٍ وَثَمَانِيَةَ أَيَّامٍ",
    "Seven nights and eight days.",
    [
     "The singular of nights is لَيْلَةٌ, so seven has no ة. The singular of days is يَوْمٌ, so eight has ة. The connector وَ lets you compare them in one phrase.",
-    "Both numbers have a fatḥah because they describe duration. In isolation you learned سَبْعُ and ثَمَانِيَةُ."
+    "Both numbers have a fatḥah because they describe duration. Compare the nominative phrases سَبْعُ سَيَّارَاتٍ and ثَمَانِيَةُ أَيَّامٍ. The case changes the vowel, but the numbers still begin an iḍāfah and carry no tanwīn."
    ]
   ],
   "gloss": [
@@ -2406,7 +2408,7 @@ extension.push(...[
   "course": [
    "Nine and ten side by side",
    "Counting hours and nights",
-   "The final pair for feminine nouns is تِسْعُ and عَشْرُ. There is also a sound change inside the word for ten. Compare the شَ in عَشَرَةُ with the شْ in عَشْرُ.",
+   "On their own in the nominative, nine and ten are تِسْعٌ and عَشْرٌ when we count feminine nouns. With “hours” they become تِسْعُ سَاعَاتٍ and عَشْرُ سَاعَاتٍ. There is also a sound change inside the word for ten. Compare the شَ in عَشَرَةُ with the شْ in عَشْرُ.",
    "عَشَرَةُ أَيَّامٍ وَعَشْرُ سَاعَاتٍ",
    "Ten days and ten hours.",
    "Both quantities are ten. يَوْمٌ is masculine and سَاعَةٌ is feminine. Look at each singular before choosing the number. The وَ simply joins the two amounts. The same contrast gives تِسْعَةُ أَيَّامٍ but تِسْعُ سَاعَاتٍ.",
@@ -2436,13 +2438,12 @@ extension.push(...[
     [
      "type",
      "Write one word",
-     "How do you write “ten (counting feminine nouns)” in Arabic? Vowel marks are optional.",
+     "How do you write “ten” on its own in the indefinite nominative? Use the form for counting feminine nouns.",
      "عشر",
-     [
-      "عشر"
-     ],
-     "عَشْرُ means “ten (counting feminine nouns)”.",
-     "بهرعشت"
+     ["عشر"],
+     "Compare عَشْرٌ on its own with عَشْرُ سَاعَاتٍ. The number loses its tanwīn in the iḍāfah.",
+     "بهرعشت",
+     "عَشْرٌ"
     ],
     [
      "build",
@@ -2476,7 +2477,7 @@ extension.push(...[
     ]
    ]
   ],
-  "words": "Numbers|عَشْرُ|ten (counting feminine nouns);Numbers|تِسْعُ|nine (counting feminine nouns);Phrases|عَشْرُ سَاعَاتٍ|ten hours",
+  "words": "Numbers|عَشْرٌ|ten (counting feminine nouns);Numbers|تِسْعٌ|nine (counting feminine nouns);Phrases|عَشْرُ سَاعَاتٍ|ten hours",
   "extract": [
    "89:2",
    "وَلَيَالٍ عَشْرٍ",

@@ -190,7 +190,7 @@ test('practice follows completed sets, recorded files, word familiarity and spec
  const {page,lessonAudio}=await import('./server.mjs')
  const html=await page().text()
  const source=html.slice(html.indexOf('const categories='),html.indexOf('function arabicAnswer'))
- const skills=html.slice(html.indexOf('function adaptive(text)'),html.indexOf('function weekSummary('))
+ const skills=html.slice(html.indexOf('const pausedNumbers='),html.indexOf('function wordAudio(i)'))+html.slice(html.indexOf('function adaptive(text)'),html.indexOf('function weekSummary('))
  const feedback=html.slice(html.indexOf('const contrastNotes='),html.indexOf('function notebookFeedback'))
  const cards={},saved={}
  const api=new Function('cards','saved',source+'\n'+feedback+'\n'+skills+`
@@ -224,8 +224,8 @@ test('practice follows completed sets, recorded files, word familiarity and spec
   target.forEach((w,i)=>assert.notEqual(w,other[i]))
  }
  assert.ok(api.vocalTasks().length)
- assert.ok(lessonAudio.size>=246)
- for(let i=0;i<246;i++)assert.ok(lessonAudio.has(api.wordPath(i)))
+ assert.ok(lessonAudio.size>=284)
+ for(let i=0;i<285;i++)if(i!==256)assert.ok(lessonAudio.has(api.wordPath(i)))
  const audio=api.listeningTasks()
  assert.deepEqual(new Set(audio.map(t=>t.kind)),new Set(['select','recognize','recall','tiles']))
  for(const t of audio)assert.ok(lessonAudio.has(api.wordPath(t.audioId)))
@@ -276,5 +276,21 @@ test('Book 1 final samples all parts and keeps the final three lessons in focus'
   assert.deepEqual([0,1,2,3,4,5].map(j=>tasks.filter(t=>Math.floor(t.set/16)===j).length),[2,3,3,3,3,6])
   for(const lesson of [20,21,22])assert.equal(tasks.filter(t=>Math.floor(t.set/4)===lesson).length,2)
   assert.ok(tasks.every(t=>t.prompt&&t.reason&&t.b))
+ }
+})
+
+test('Graded readings have aligned glosses and two distinct comprehension checks',async()=>{
+ const {page}=await import('./server.mjs')
+ const html=await page().text()
+ const readings=new Function(html.slice(html.indexOf('const readers=['),html.indexOf('let currentReader='))+';return readers')()
+ assert.equal(readings.length,12)
+ for(const [n,title,ar,gloss,en,note,...checks] of readings){
+  assert.ok(n>=1&&n<=92&&title&&en&&note)
+  assert.equal(ar.split(' ').length,gloss.split('|').length,title)
+  assert.equal(checks.length,2)
+  for(const q of checks){
+   assert.equal(q.length,5)
+   assert.equal(new Set(q.slice(1,4)).size,3)
+  }
  }
 })

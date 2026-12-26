@@ -1,0 +1,15 @@
+#studio .reader{max-width:740px;margin:auto;padding:18px 0 42px}
+#studio .reader h1{margin:20px 0 10px}
+#studio .reader small[lang=ar],#studio #roomGloss bdi{font:28px var(--ui-arabic);letter-spacing:normal}
+#studio .reader .afrow{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:12px;padding:16px;margin:10px 0}
+#studio .reader .afrow span:last-child{white-space:nowrap;font-size:16px}
+#studio .readerBar,#studio .readerCheck,#studio #roomEnd{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#studio #roomText{margin:20px 0 0;text-align:right;line-height:2.1}
+#studio #roomText button{font:inherit;font-family:var(--ui-arabic);font-size:clamp(30px,5vw,42px);line-height:1.95;color:inherit;background:transparent;padding:0 6px;border:0;box-shadow:none;margin:0}
+#studio #roomText button:is(:hover,[aria-pressed=true]){background:#cba44c36;box-shadow:inset 0 -2px #c79e4c}
+#studio #roomGloss{padding:16px 0;margin-bottom:14px;border-block:1px solid var(--rule)}
+#studio .reader details{padding:10px 0}
+#studio .readerCheck{padding-bottom:18px;border-bottom:1px solid var(--rule)}
+#studio .readerCheck p,#studio #roomEnd p{width:100%;margin:6px 0}
+#studio .readerCheck button,#studio .readerBar button{border:1px solid var(--rule);min-height:44px}
+#studio .readerCheck [role=status]:empty{display:none}

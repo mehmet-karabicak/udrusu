@@ -84,7 +84,7 @@ build('<span class="context">A car is سَيَّارَةٌ, a feminine noun.</sp
 choose('Identify the role','Which word means female doctor?','طَبِيبَةٌ|طَبِيبٌ|طَالِبَةٌ',0,'طَبِيبَةٌ adds ة to the word for doctor.'),
 write('Change the ending','Type the feminine form of طَالِبٌ without vowel marks.','طالبة','بلطاةه','The final letter is ة with two dots.'),
 build('“This is a female teacher.”','هَذِهِ مُعَلِّمَةٌ','مُعَلِّمٌ','Both words point to a woman.'),
-choose('Read without pausing','How does the ending of طَالِبَةٌ sound in connected reading?','un|atun|in',1,'The ة produces a t sound before the ending.'),
+choose('Read without pausing','How do you pronounce the whole word طَالِبَةٌ when you continue reading without a pause?','ṭālibun|ṭālibatun|ṭālibatin',1,'In connected reading, ة sounds like “t” and the tanwīn adds “un”. With the preceding “a”, you hear “atun” at the end of ṭālibatun.'),
 build('<span class="context">You are pointing to a woman.</span>“Who is this?”','مَنْ هَذِهِ','مَا','Keep مَنْ for a person.'),
 build('“This is a female engineer.” Use the pattern you learned for مُهَنْدِسٌ.','هَذِهِ مُهَنْدِسَةٌ','مُهَنْدِسٌ','مُهَنْدِسَةٌ uses the same feminine ending.')
 ]],

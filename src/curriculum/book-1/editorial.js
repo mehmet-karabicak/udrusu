@@ -96,6 +96,15 @@ for(const [n,ref,ar,en,gloss,now,later] of [
   "قَالُوا means “they replied”. It introduces the answer. The short answer is simply قَبْرُ فُلَانٍ. We’ll study verb endings for groups later."
  ],
  [
+  24,
+  "40:16",
+  "لِمَنِ الْمُلْكُ الْيَوْمَۖ لِلَّهِ الْوَاحِدِ الْقَهَّارِ",
+  "Who does all authority belong to this Day? To Allah—the One, the Supreme!",
+  "to whom|all authority|this Day|to Allah|the One|the Supreme",
+  "The question begins with لِمَنِ (“to whom?”). The answer begins with لِلَّهِ (“to Allah”). Both start with لِـ. Here it tells us who all authority belongs to.",
+  "You may recognize لِمَنْ with a sukūn. When you read it together with الْمُلْكُ, the ن takes a short i sound to make the words easier to join. The meaning stays the same.",
+ ],
+ [
   28,
   "ahmad:13301",
   "لِمَنْ هَذِهِ",
@@ -235,20 +244,9 @@ course[68][6][3]=["type","Write one word","How do you write “two books” in A
 course[69][6][2]=["type","Write one word","How do you write “these two (feminine)” in Arabic?","هاتان",["هاتان"],"هَاتَانِ means “these two (feminine)”.","بهماتن","هَاتَانِ"]
 course[70][6][3]=["type","Write one word","How do you write “they (exactly two)” in Arabic?","هما",["هما"],"هُمَا means “they (exactly two)”.","بهماوت","هُمَا"]
 course[71][6][2]=["type","Write one word","How do you write “how many” in Arabic?","كم",["كم"],"كَمْ means “how many”.","بهماكت","كَمْ"]
-course[72][5]="For three through ten the number comes first. It forms an iḍāfah with a plural noun. That is why ثَلَاثَةُ has no tanwīn and كُتُبٍ ends in two marks below. To choose the number form, think of one item. كِتَابٌ is masculine, so “three” takes ة even though the word you actually say after it is plural."
-course[72][6][3]=["type","Write one word","How do you write “three (counting masculine nouns)” in Arabic?","ثلاثة",["ثلاثة"],"ثَلَاثَةُ means “three (counting masculine nouns)”.","بلثةات","ثَلَاثَةُ"]
-course[73][6][2]=["type","Write one word","How do you write “five (counting masculine nouns)” in Arabic?","خمسة",["خمسة"],"خَمْسَةُ means “five (counting masculine nouns)”.","بسخةمت","خَمْسَةُ"]
 course[73][6][3][5]="One book is كِتَابٌ, a masculine noun. That gives أَرْبَعَةُ with ة, followed by the genitive plural كُتُبٍ."
-course[74][2]="يَوْمٌ means a day and أَيَّامٌ means days. سَبْعَةُ means seven and ثَمَانِيَةُ means eight when you count days. What matters when counting is that the singular is masculine."
-course[74][6][3]=["type","Write one word","How do you write “eight (counting masculine nouns)” in Arabic?","ثمانية",["ثمانية"],"ثَمَانِيَةُ means “eight (counting masculine nouns)”.","بثةيماتن","ثَمَانِيَةُ"]
-course[75][6][2]=["type","Write one word","How do you write “nine (counting masculine nouns)” in Arabic?","تسعة",["تسعة"],"تِسْعَةُ means “nine (counting masculine nouns)”.","بهسةعت","تِسْعَةُ"]
 course[76][6][3]=["type","Write one word","How do you write “one (feminine)” in Arabic?","واحدة",["واحدة"],"وَاحِدَةٌ means “one (feminine)”.","حبةاودت","وَاحِدَةٌ"]
-course[77][2]="Three books is ثَلَاثَةُ كُتُبٍ. For three hours, the singular سَاعَةٌ is feminine. The number loses its ة and becomes ثَلَاثُ. The same change gives أَرْبَعُ for four. We’ll practise first with regular plurals such as سَاعَاتٌ, “watches” or “hours”."
-course[77][6][2]=["type","Write one word","How do you write “three (counting feminine nouns)” in Arabic?","ثلاث",["ثلاث"],"ثَلَاثُ means “three (counting feminine nouns)”.","بلثهات","ثَلَاثُ"]
-course[78][5]="Compare ثَمَانِيَةُ أَقْلَامٍ with ثَمَانِي سَاعَاتٍ. When counting a noun whose singular is feminine, the ي stays in the link. It gives the long ī at the end of ثَمَانِي. We’ll leave the forms used when eight stands alone for later."
-course[78][6][3]=["type","Write one word","How do you write “eight (before a feminine counted noun)” in Arabic?","ثماني",["ثماني"],"ثَمَانِي means “eight (before a feminine counted noun)”.","بثيماتن","ثَمَانِي"]
 course[78][6][5][5]="One car is سَيَّارَةٌ. Its gender gives سَبْعُ without ة. The plural سَيَّارَاتٍ follows in the genitive."
-course[79][6][2]=["type","Write one word","How do you write “ten (counting feminine nouns)” in Arabic?","عشر",["عشر"],"عَشْرُ means “ten (counting feminine nouns)”.","بهرعشت","عَشْرُ"]
 course[80][6][3]=["type","Write one word","How do you write “Asia” in Arabic?","آسيا",["آسيا"],"آسِيَا means “Asia”.","بسياآت","آسِيَا"]
 course[81][5]="صَغِيرٌ means small. Both rooms are masculine in Arabic. The speaker has just introduced the spacious room, so it is the natural reading of فِيهِ. The pronoun alone cannot tell the two rooms apart. The first room’s student count is never given."
 course[81][6][2]=["type","Write one word","How do you write “spacious (masculine)” in Arabic?","واسع",["واسع"],"وَاسِعٌ means “spacious (masculine)”.","بساوعت","وَاسِعٌ"]
