@@ -1,10 +1,15 @@
 import {readFileSync} from 'node:fs'
 import {createServer} from 'node:http'
-import {page,api,health,hosted,lessonAudio} from './server.mjs'
+import {page,api,health,hosted,lessonAudio,sendWeeklyReports} from './server.mjs'
 import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('.',import.meta.url)))
 const port=Number(process.env.PORT||3417)
-if(hosted) await health()
+if(hosted){
+ await health()
+ const tick=()=>sendWeeklyReports().catch(()=>console.error('Weekly delivery unavailable'))
+ setInterval(tick,30*60*1000).unref()
+ tick()
+}
 const icons=new Map([['/favicon.ico','image/x-icon'],['/favicon.svg','image/svg+xml'],['/apple-touch-icon.png','image/png']])
 for(const name of ['correct','wrong','complete'])icons.set('/audio/effects/'+name+'.wav','audio/wav')
 for(const path of lessonAudio)icons.set(path,'audio/mpeg')

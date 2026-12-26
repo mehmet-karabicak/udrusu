@@ -1,0 +1,40 @@
+#hub .afnext:before{display:block;float:right;width:36px;height:36px;margin:0 0 8px 12px}
+#hub .afnext .go{background:var(--brass);color:var(--ink)}
+#hub .afnext .go:hover{background:#eed69d}
+#hub .afstats{background:#f3eedf}
+#hub .afstats .unit{border:none;background:none;border-radius:0;border-inline-start:1px solid #d1c39e}
+#hub .afstats button.unit:hover{background:#ebe3ce}
+#hub .focusGrid{border:0;margin:12px 0;padding:32px 0}
+#topics .module{border:0;border-top:1px solid var(--rule);margin:0;background:transparent;border-radius:0}
+#topics .module[open]{background:#fffdf7}
+#topics .module[open] summary{background:#f2eddf}
+#syllabus{background:var(--ink);border-radius:0}
+#syllabus .module button{border-radius:5px}
+#desk .specimen,#studio .specimen{border-block:1px solid var(--rule);background:#f5f1e5;border-radius:0}
+#desk .line{background:#eeefe6;border-radius:var(--control-radius)}
+#desk :is(.opt,#placed button),#studio :is(.afkeys button){border-radius:8px}
+#desk .question{line-height:1.6}
+#studio :is(#glist,#afList) .afrow{border:0;border-bottom:1px solid var(--rule);border-radius:0;background:transparent;margin:0;padding-block:16px;box-shadow:none}
+#studio :is(#glist,#afList) .afrow:is(:hover,:focus-visible){background:#f5efdf}
+#studio #glist strong,#studio #afList h3{font:500 23px/1.45 Newsreader,'Source Sans 3',Amiri;color:var(--ink)}
+#studio #afList h3{border-top:1px solid #ae925d;padding-top:19px;margin-top:32px}
+#studio .afword b{font-weight:400}
+#hub .focusGrid .afreading,#desk .usage,#studio .gpage .usage,#studio .verseAF{
+ --source:var(--ui-verse-bg);--edgeInk:var(--ui-verse-edge);--tone:var(--ui-verse-text);
+ background:var(--source);color:var(--tone);border:0;border-block:3px double var(--edgeInk);border-radius:0;box-shadow:none}
+#hub .focusGrid .afreading.sea,#desk .usage.hadith,#studio .gpage .usage.hadith{--source:var(--ui-hadith-bg);--edgeInk:var(--ui-hadith-edge);--tone:var(--ui-hadith-text)}
+#hub .focusGrid .afreading.personal{--source:#eef0e7;--edgeInk:#98ac96;--tone:#214c40}
+#desk .usage a,#studio .verseAF a,#hub .afreading a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--edgeInk)}
+#account .previewAr,#hub .arab,#desk :is(.ar,[lang=ar],.opt[dir=rtl],#placed button),#studio :is(.arab,[lang=ar],.afword b,.ar,#answerAF){font-family:var(--arabic);line-height:1.9}
+#studio .citation button.meaning,#desk .usage button.meaning,#hub .afreading button.meaning{font-family:inherit;line-height:1.9}
+#desk .explanation,#studio .explanation,#desk .question,#desk .studytext,#studio .feedback{font-family:'Source Sans 3',Amiri,'Segoe UI',sans-serif}
+@media(max-width:790px){
+ #front:not(.visitor) #brand:after{font-size:23px;padding-left:8px}
+ #hub .afwelcome{padding-top:18px}
+ #hub .focusGrid{padding:18px 0}
+ #account .top small,#studio .cap small{gap:6px;font-size:12px}
+
+}
+@media(max-width:380px){#front:not(.visitor) #brand:after{display:none}}
+#hub .afreading .relatedNote{display:block;text-align:left;width:100%;padding:13px 0;border-top:1px solid #947e524d;border-radius:0;color:inherit;line-height:1.5;font-size:16px}
+#hub .afreading button.relatedNote{text-decoration:underline;text-underline-offset:4px}

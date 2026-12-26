@@ -1,0 +1,36 @@
+
+#desk .explanation,#studio .explanation{font:18px/1.78 'Source Sans 3','Segoe UI',Arial;color:#243e38;text-wrap:pretty}
+#studio .specimen{background:#ebf1ea;border:0;padding:18px;border-radius:16px}
+#studio .pitfall{margin:20px 0;padding:16px 20px;background:#f0ece2;border-radius:14px}
+#studio .usage{padding:20px;border-radius:16px;margin-top:24px}
+#studio .verse{background:#faebbd}#studio .hadith{background:#c8f2eb}
+#studio .usage .meaning{padding:2px 5px;font:inherit}
+#studio .usage strong{display:block;margin-top:12px}
+
+#studio .gpage .citation{--ink:#634514;--rule:#99712242;--soft:#fff5d5;color:var(--ink);background:linear-gradient(125deg,var(--soft),#fae8b3);border:1px solid var(--rule);border-radius:22px;padding:24px 28px 10px;margin:30px 0 8px}
+#studio .gpage .citation.hadith{--ink:#0a554e;--rule:#19766b40;--soft:#e0faf4;background:linear-gradient(125deg,var(--soft),#bdeee4)}
+#studio .citation .sourceLine{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+#studio .citation small{font-size:11px;color:inherit;letter-spacing:1.65px}
+#studio .citation a{font-size:14px;color:inherit;font-weight:600;text-decoration:none}
+#studio .citation a:hover{text-decoration:underline}
+#studio .citation [lang=ar]{text-align:center;text-wrap:balance;line-height:1.85;margin:24px 0 8px}
+#studio .citation button.meaning{color:inherit;background:transparent;border-radius:9px;font:inherit;padding:0 5px;max-width:100%;overflow-wrap:anywhere}
+#studio .citation button.meaning:is(.activeWord,:focus-visible,:hover){background:#ffffff99;box-shadow:inset 0 -2px var(--rule)}
+#studio .citation button.meaning:focus-visible{outline:2px solid var(--ink);outline-offset:1px}#studio .citation #gmeaning{text-align:center;line-height:1.5;min-height:24px;font-size:15px;color:inherit}
+#studio .citation .rendering{text-align:center;font:500 italic calc(var(--ens,18px) + 5px)/1.42 var(--ui-heading);margin:20px auto 24px;max-width:38ch;text-wrap:balance}
+#studio .citation details{border-top:1px solid var(--rule);margin:0;padding:0;background:none;border-radius:0}
+#studio .citation summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;padding:15px 0;color:inherit;font-size:16px;font-weight:500}
+#studio .citation summary::after{content:'+';font-size:21px;font-weight:400;line-height:1}
+#studio .citation details[open] summary::after{content:'−'}
+#studio .citation p{margin:0 0 20px;line-height:1.7;color:inherit}
+@media(max-width:560px){#studio .gpage .citation{padding:18px 16px 6px}#studio .citation .sourceLine{flex-direction:column;align-items:flex-start}#studio .citation [lang=ar]{margin-top:18px}}
+
+#studio .feedback strong{font-size:21px;display:block;color:#155839}
+#studio .wrong strong{color:#99351e}
+#studio .feedback .arab{margin:0}
+#studio .feedback p{margin:4px}
+#studio .feedback{scroll-margin:65px 0 12px}
+#studio .feedback .arab:lang(ar){overflow-wrap:anywhere}
+#studio #glist strong{font:21px/1.6 'Source Sans 3','Segoe UI',Arial}
+#studio #glist small{letter-spacing:1px}
+#studio .gpage h2{line-height:1.45}

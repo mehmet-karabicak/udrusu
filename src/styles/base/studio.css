@@ -1,0 +1,62 @@
+
+#front .intro[hidden],#hub[hidden],#studio [hidden]{display:none!important}
+#front nav{flex-wrap:wrap;gap:10px}
+#front nav>div{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+#front nav button,#front nav a{margin:0;padding:10px 13px;font-size:15px}
+#front nav .go{padding:12px 20px}
+#studio{width:min(750px,96vw);max-height:92dvh;padding:24px 32px;border:0;box-shadow:0 20px 90px #0f332c33;background:#fbfaf6;color:#173932;text-align:left;font:17px/1.52 'Source Sans 3','Segoe UI',Arial}
+#studio::backdrop{background:#102c27a6}
+#studio h1,#hub h1{font:normal clamp(32px,4vw,48px) 'Newsreader','Segoe UI',Georgia;margin:15px 0 20px;letter-spacing:-1px}
+#studio h2,#hub h2{font:normal 28px 'Newsreader','Segoe UI',Georgia;margin:14px 0}
+#studio h3{font-size:16px;color:#41675b;margin:22px 0 6px}
+#studio button,#hub button{font:inherit;cursor:pointer}
+#studio button:hover:not(:disabled){background:#e3eee6}
+#studio button.go:hover{background:#226051}
+#studio .cap{border-bottom:1px solid #d7dbd2;margin-bottom:16px}
+#studio .afrow,#front .afrow{display:flex;gap:15px;align-items:center;justify-content:space-between;width:100%;background:#fffefa;border:1px solid #dedfd5;text-align:left;padding:15px 18px;margin:10px 0;border-radius:16px;font:17px 'Source Sans 3','Segoe UI',Arial}
+#front #topics .checkpoint,#studio .checkpoint{background:#f6efd9;border-color:#e6d8ac;padding:18px 20px}
+#studio .arab,#hub .arab,#studio #answerAF{font:normal 31px/1.8 'Source Sans 3','Segoe UI',Arial;text-align:center;margin:10px 0}
+#studio .afprompt{font-size:22px;line-height:1.5;margin-bottom:16px}
+#studio .afkeys{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
+.afkeys select{padding:10px;border-radius:12px;background:white;border:1px solid #ddd;font:inherit;max-width:100%}
+#studio .afkeys button:not(.go){background:#ebeee6;padding:9px 14px}
+#studio .afkeys[dir] button{font-size:23px}
+#studio details{margin:16px 0}#studio summary,#hub summary{font-size:16px;font-weight:600}
+#studio .pill{display:inline-block;padding:6px 12px;font:14px 'Source Sans 3','Segoe UI';background:#e2eee5;margin:4px 6px 12px 0}
+#studio input{min-height:52px;font-size:18px}
+.afword{display:flex;align-items:center;gap:6px}
+#studio .afword .afrow{display:grid;grid-template-columns:42% 1fr;margin:4px 0}
+#studio .afword b{font-size:25px;font-weight:400}
+#studio .star{font-size:26px;color:#936b24;padding:6px}
+#studio .afpairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#studio .afpairs button{border:1px solid #c4d0c9;margin:0;padding:12px}
+#studio .afpairs [data-pair]:not([data-pair=""]){background:#dcece2}
+[data-pair]:not([data-pair=""]):after{content:attr(data-pair);margin-inline-start:8px;background:#174c41;color:white;border-radius:50%;padding:3px 7px;font:14px Arial}
+#studio .feedback{padding:18px;background:#dfefe6;border-radius:16px;margin:18px 0}
+#studio .wrong{background:#faebd9}
+#studio .verseAF{padding:20px;background:#fff1ca;border-radius:18px;margin:14px 0;color:#503a0d}
+#studio .verseAF a{color:inherit}
+#studio .verseAF button.meaning{font:inherit;padding:2px 5px;line-height:2;border-radius:var(--control-radius)}
+#studio .verseAF button.known{text-decoration:underline;text-decoration-color:#aa8031;text-underline-offset:8px}
+#studio .verseAF details{margin:12px 0 0}
+#studio .verseAF summary{color:inherit}
+#studio .verseAF p{margin:10px 0}
+#studio footer{flex-wrap:wrap}
+#studio progress,#hub progress{width:100%;accent-color:#447c68;height:9px}
+#afNotice{color:#995b16}
+.afwelcome{padding-top:40px}
+.afdash{display:grid;grid-template-columns:1fr 1.35fr;gap:20px}
+.afnext,.afstats,.afreading{border-radius:23px;padding:28px}
+.afnext{background:#143f37;color:#fff9ec}
+.afnext small{color:#ebcf92}
+#hub .afnext .go{background:#f2ddb1;color:#173932;margin:8px 0 22px;font-weight:600}
+.afnext div{font-size:14px;margin-top:8px}
+.afstats{border:1px solid #dadfd6;background:#fffefa}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#hub .metric{background:#edf1eb;text-align:left;font-size:14px;padding:15px}
+.metric strong{font:32px 'Newsreader','Segoe UI',Georgia}
+.afstats p{margin:14px 0 0}
+.afreading{margin:20px 0;background:#f8e9bf}
+.afreading.sea{background:#d2efe9}
+.afreading p{margin:8px 0 0}
+@media(max-width:830px){.afdash{grid-template-columns:1fr}.afstats,.afreading,.afnext{padding:18px}#studio{padding:16px}#hub .metric{padding:10px}#front nav button{padding:8px 9px}#front nav>div{gap:0}#studio .afpairs .arab{font-size:22px}#studio .afword .afrow{padding:10px}#studio .afprompt{font-size:20px}}

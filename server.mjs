@@ -1,7 +1,8 @@
 import { DatabaseSync } from 'node:sqlite'
 import { randomBytes, createHash, timingSafeEqual, scrypt } from 'node:crypto'
 import { promisify } from 'node:util'
-import { existsSync, mkdirSync, readFileSync } from 'node:fs'
+import {renderPage} from './src/page.mjs'
+import { existsSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 const random=()=>randomBytes(32).toString('base64url')
 const digest=x=>createHash('sha256').update(x).digest('hex')
@@ -13,10 +14,12 @@ async function hash(p,s){
  try{return await derive(p,s)}finally{hashing--}
 }
 export const hosted=Boolean(process.env.RAILWAY_PROJECT_ID||process.env.UDRUSU_HOSTED)
+import {weekSummary,topics} from './src/learning/week.mjs'
 import {deliver} from './mail.mjs'
 import {randomInt} from 'node:crypto'
 const mailEnabled=()=>Boolean(process.env.RESEND_API_KEY&&(hosted||process.env.NODE_ENV==='test'))
 const mailSchema=`
+ CREATE TABLE IF NOT EXISTS weekly_sent(uid TEXT REFERENCES users(id) ON DELETE CASCADE, week INTEGER, PRIMARY KEY(uid,week));
  CREATE TABLE IF NOT EXISTS email_codes(
   purpose TEXT NOT NULL, address TEXT NOT NULL, secret TEXT NOT NULL,
   expires BIGINT NOT NULL, tries INTEGER NOT NULL, PRIMARY KEY(purpose,address));
@@ -99,6 +102,7 @@ function sql(statement){
  let index=0
  const query=statement.replaceAll('?',()=>'$'+(++index)).replace('SET n=n+1','SET n=attempts.n+1')
  return {
+  all:async(...args)=>(await pool.query(query,args)).rows,
   get:async(...args)=>(await pool.query(query,args)).rows[0],
   run:async(...args)=>({changes:(await pool.query(query,args)).rowCount})
  }
@@ -108,8 +112,9 @@ const emailOf=x=>String(x||'').trim().toLowerCase()
 function prefs(x){
  let o={}
  for(let [k,min,max] of [['arabic',24,56],['english',15,24],['question',18,34],['answer',16,32],['goal',5,60]]){let n=Number(x[k]);if(!Number.isInteger(n)||n<min||n>max)fail('Check your size and goal settings.');o[k]=n}
- if(!['full','guided','hidden'].includes(x.vowels))fail('Choose a vowel setting.')
+ if(!['full','guided','hidden','adaptive'].includes(x.vowels))fail('Choose a vowel setting.')
  if(x.theme!==undefined&&!['light','dark'].includes(x.theme))fail('Choose a display theme.')
+ o.weeklyEmail=x.weeklyEmail===true
  o.theme=x.theme??'light'
  o.vowels=x.vowels;o.motivation=String(x.motivation||'').slice(0,50);o.language=String(x.language||'').slice(0,50)
  return o
@@ -131,13 +136,28 @@ if(!data||typeof data!=='object'||Array.isArray(data))fail('Invalid record.')
  if(key==='halaResume'&&(!(data.i===-1||int(data.i,91))||!Array.isArray(data.queue)||!data.queue.every(n=>int(n,5))||!int(data.score,6)||!int(data.attempts,1000000)))fail('Invalid resume data.')
  if(key.startsWith('halaMadina'))for(const [i,val] of Object.entries(data))if(!int(+i,91)||(key.endsWith('Started')?val!==true:!int(val?.best,6)))fail('Invalid lesson record.')
  if(key==='halaStudy2'){
+ for(const k of ['journal','days','concepts'])if(data[k]!=null&&(typeof data[k]!=='object'||Array.isArray(data[k])))fail('Invalid study record.')
+ for(const [key,entry] of Object.entries(data.journal||{})){
+  if(!/^(?:[0-9]|[1-8][0-9]|9[01])-(?:example|rule|source|q[0-5])$/.test(key))fail('Invalid notebook source.')
+  for(const field of ['note','highlight']){
+   if(typeof entry?.[field]!=='string')fail('Invalid notebook entry.')
+   try{if(decodeURIComponent(entry[field]).length>1200)throw Error()}catch{fail('Invalid notebook text.')}
+  }
+ }
+ for(const [day,r] of Object.entries(data.days||{})){
+  if(!/^\d{1,6}$/.test(day)||!r||!['answers','right','sets','words'].every(k=>int(r[k],1000000))||r.right>r.answers)fail('Invalid daily totals.')
+  for(const [id,counts] of Object.entries(r.topics||{}))if(!/^\d+$/.test(id)||!topics[id]||!Array.isArray(counts)||counts.length!==2||!counts.every(v=>int(v,1000000)))fail('Invalid topic totals.')
+ }
+ for(const [id,c] of Object.entries(data.concepts||{})){
+  if(!/^\d+$/.test(id)||!topics[id]||!Array.isArray(c?.questions)||!Array.isArray(c.recent)||!c.recent.every(v=>int(v,1))||!int(c.lastSet,91)||!int(c.days,1000000)||!int(c.due,1000000))fail('Invalid concept progress.')
+ }
  for(const k of ['cards','errors','tests','known','stars'])if(data[k]!==undefined&&(!data[k]||typeof data[k]!=='object'||Array.isArray(data[k])))fail('Invalid reviews.')
  if(data.attempts!==undefined){
   if(!data.attempts||typeof data.attempts!=='object'||Array.isArray(data.attempts))fail('Invalid checkpoint progress.')
   for(const [n,d] of Object.entries(data.attempts)){
    if(!/^[1-6]$/.test(n)||!Array.isArray(d?.questions)||d.questions.length!==20||!Array.isArray(d.marks)||d.marks.length>=20||d.marks.some(m=>typeof m!=='boolean'))fail('Invalid checkpoint progress.')
    for(const t of d.questions){
-    if(!int(t?.set,91)||Math.floor(t.set/16)!==Number(n)-1||!['tiles','write','change','fix','select','match','vowel'].includes(t.kind)||![t.prompt,t.b,t.reason].every(v=>typeof v==='string')||t.a!=null&&typeof t.a!=='string')fail('Invalid checkpoint question.')
+    if(!int(t?.set,91)||(Number(n)!==6&&Math.floor(t.set/16)!==Number(n)-1)||!['tiles','write','change','fix','select','match','vowel'].includes(t.kind)||![t.prompt,t.b,t.reason].every(v=>typeof v==='string')||t.a!=null&&typeof t.a!=='string')fail('Invalid checkpoint question.')
     if(['tiles','select'].includes(t.kind)&&(!Array.isArray(t.options)||t.options.length<2||!t.options.every(v=>typeof v==='string')))fail('Invalid checkpoint options.')
    }
   }
@@ -153,23 +173,12 @@ if(!data||typeof data!=='object'||Array.isArray(data))fail('Invalid record.')
  }
  return JSON.stringify(x)
 }
-export const lessonAudio=new Set([14,10,12,21,8,10,13,12,12,24,15,14,23,17,13,1].flatMap((count,unit,counts)=>{
+export const lessonAudio=new Set([14,10,12,21,8,10,13,12,12,24,15,14,23,17,13,11,9,8].flatMap((count,unit,counts)=>{
  const start=counts.slice(0,unit).reduce((sum,n)=>sum+n,0)
  return Array.from({length:count},(_,i)=>'/audio/lesson-'+String(unit+1).padStart(2,'0')+'/word-'+String(start+i+1).padStart(2,'0')+'.mp3')
 })
  .filter(path=>existsSync(join(process.cwd(),'public',path))))
-export function page(){
- let html=readFileSync(join(process.cwd(),'Hala.app.html'),'utf8')
- html=html.replace('/*lessonAudio*/[]',JSON.stringify([...lessonAudio]))
- if(hosted)html=html.replace('Local accounts don’t send email','We don’t send recovery emails').replace('Local accounts','Accounts')
- .replace('Your progress and study preferences stay on this computer.', 'Your account saves your progress and study preferences across devices.')
- .replace('Sign in to continue studying on this computer.', 'Sign in to continue studying.')
- .replace('Saved in the local udrusu database on this computer.', 'Your progress is saved to your udrusu account.')
- .replace('from the local database','from udrusu')
- .replace('This edition runs on your computer. Your local account saves progress here,','Your udrusu account saves your progress online,')
- .replace('Check that the local server is running, then refresh.', 'Check your connection and refresh.')
- return new Response(html,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"}})
-}
+export function page(){return renderPage({hosted, lessonAudio})}
 export async function api(req){
  let headers={'Cache-Control':'no-store'},cookie=''
  function send(x,status=200){if(cookie)headers['Set-Cookie']='hala_session='+cookie+'; Path=/; HttpOnly; SameSite=Strict; Max-Age='+(cookie==='-'?0:2592000)+(hosted||new URL(req.url).protocol==='https:'?'; Secure':'');return Response.json(x,{status,headers})}
@@ -262,6 +271,7 @@ export async function api(req){
  }
  if(!me||me.id!==body.id)fail('Your session changed. Reload and sign in.',401)
  if(act==='profile'){
+   if(body.settings?.weeklyEmail===true&&(!mailEnabled()||!await verified(me)))fail('Verify your email before enabling reports.')
  const name=String(body.name||'').trim().slice(0,48)
  if(!name)fail('Enter your name.')
  await sql('UPDATE users SET name=?,settings=? WHERE id=?').run(name,JSON.stringify(prefs(body.settings)),me.id)
@@ -275,3 +285,29 @@ export async function api(req){
  }catch(e){return send({error:e.publicError?e.message:'The account request failed. Please try again.'},e.status||500)}
 }
 
+
+// Send the previous Monday–Sunday report only to verified opt-ins.
+// The database claim prevents duplicate sends across overlapping server processes.
+export async function sendWeeklyReports(now=new Date()){
+ if(!mailEnabled()||now.getUTCDay()!==1||now.getUTCHours()<14)return
+ const start=Math.floor(now.getTime()/86400000)-7
+ const rows=await sql("SELECT u.id FROM users u JOIN verified_emails v ON v.uid=u.id WHERE u.settings LIKE ? AND NOT EXISTS (SELECT 1 FROM weekly_sent w WHERE w.uid=u.id AND w.week=?) LIMIT 500").all('%"weeklyEmail":true%',start)
+ for(const {id} of rows){
+  const u=await sql('SELECT email,settings,progress FROM users WHERE id=?').get(id)
+  if(!u||JSON.parse(u.settings).weeklyEmail!==true)continue
+  const data=JSON.parse(u.progress),study=JSON.parse(data.halaStudy2||'{}')
+  const report=weekSummary(start,study.days||{},JSON.parse(data.halaTime||'{}'))
+  if(!report.active)continue
+  const claim=await sql('INSERT INTO weekly_sent(uid,week) VALUES(?,?) ON CONFLICT(uid,week) DO NOTHING').run(id,start)
+  if(!claim.changes)continue
+  const format=r=>r.date.toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short'})
+  const body=[format(report.rows[0])+' – '+format(report.rows[6]),report.active+' study days · '+report.minutes+' minutes',
+   report.sets+' new sets · '+report.words+' new words and phrases',
+   report.answers?report.right+' of '+report.answers+' correct ('+report.accuracy+'%)':'',
+   report.strong.length?'Consistent practice in '+report.strong.map(k=>topics[k][0]).join(', '):'',
+   report.weak.length?'Next week, revisit '+topics[report.weak[0]][0]+' on two different days.':'Next week, try a mixed review before your next set.',
+   'You can turn off weekly reports in Settings.'].filter(Boolean).join('\n')
+  try{await deliver('weekly',u.email,'',{body,key:'week-'+start+'-'+id})}
+  catch{await sql('DELETE FROM weekly_sent WHERE uid=? AND week=?').run(id,start)}
+ }
+}

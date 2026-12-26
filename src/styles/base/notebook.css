@@ -1,0 +1,74 @@
+
+body button,body input,#example button,body .current{border-radius:1px}
+#topics{grid-template-columns:repeat(2,1fr)}
+#course h2{margin:14px 0}
+#extra{margin-top:32px;border-top:1px solid #bac8be;padding-top:18px}
+#extra summary{font-size:17px}
+#extra button{display:block}
+#chapter{display:none}
+body.studying{display:block}
+.studying #chapter{display:grid;grid-template-columns:290px 1fr;min-height:100vh}
+.studying>main,.studying>aside,.studying #front{display:none}
+#chapter aside{padding:36px 20px}
+#chapter aside b{font:26px 'Newsreader','Segoe UI',Georgia;padding:0 10px 30px}
+#chapter aside button{font-size:15px}
+#chapter aside small{margin-top:30px}
+#desk{padding:0 6vw 44px;min-width:0}
+#desk section{margin-top:5vh;max-width:760px}
+#desk h1{font-size:clamp(34px,3.6vw,50px)}
+#desk .ar{font-size:clamp(26px,2.3vw,36px)}
+.studytext{font:21px/1.55 'Newsreader','Segoe UI',Georgia;margin:20px 0}
+.specimen{border-block:1px solid #c3ccc3;padding:20px 0;margin:24px 0;text-align:center}
+.specimen .ar{line-height:1.8}
+.specimen p{margin:6px 0}
+#desk .opt{padding:12px 18px;min-height:62px}
+#desk .tray .opt:disabled.chosen{opacity:1}#desk .tray{justify-content:center;min-height:76px}
+#desk .chosen{background:#174c41;color:white}
+#desk .opt:disabled{cursor:default}
+#desk .line{background:#eeefe7;padding:10px;min-height:90px}
+#desk .annotate{display:grid;gap:10px;border-bottom:1px solid #d7ded5;padding:10px 0;grid-template-columns:1.25fr repeat(3,1fr);align-items:center}
+.annotate>div{text-align:center}
+.annotate button{border:1px solid #ccd4ca;padding:12px 2px}
+#response{padding:16px 18px;background:#e4efe6;line-height:1.55;margin-top:22px}
+#response:empty{display:none}
+#response.miss{background:#f7e7d8;color:#663917}
+#desk details{line-height:1.65}
+#desk summary{font-size:16px}
+#desk footer{flex-wrap:wrap}
+#desk input{padding:15px}
+@media(max-width:800px){.studying #chapter{display:block}#chapter aside{padding:9px}#chapter aside b,#chapter aside small{display:none}#desk{padding:0 4vw 34px}#topics{grid-template-columns:1fr}#desk .opt{padding:8px}#desk .annotate{gap:4px;font-size:14px}#desk .annotate .ar{font-size:22px}#desk footer{gap:6px}#desk .grid{grid-template-columns:1fr}#desk nav{flex-wrap:wrap}}
+body h1,body h2,body h3,#front h1,#topics button,#desk .studytext,#desk .studytext b,#desk .specimen,#desk .opt,.sample blockquote,#gloss,#example i,#topics p{font-family:'Source Sans 3','Segoe UI',Arial,sans-serif;font-weight:400}
+body h1,#front h1{letter-spacing:-.035em} #desk .studytext{font-size:18px;line-height:1.7}
+#desk .studytext b{color:#175445}
+#desk bdi[lang=ar]{display:inline-flex;direction:rtl;align-items:baseline;white-space:nowrap} #desk .blank{display:inline-block;border-bottom:1px solid;width:2.4em;margin-inline-end:.3em}
+#desk .tray .opt:disabled{opacity:1}
+#desk .tray .opt[hidden]{display:none}
+#desk .tray .opt{transition:none}
+#desk #placed button{font-family:'Source Sans 3','Segoe UI',Arial,sans-serif}
+#syllabus{padding-top:18px}
+#syllabus small{margin-top:14px}
+#syllabus button{padding:11px 10px}
+#topics h3{grid-column:1/-1;margin:24px 0 0;font-size:16px;color:#376451}
+@media(max-width:800px){#syllabus{padding-top:8px}}
+
+/* Rounded controls and warm reading surfaces */
+body button,body input,#example button,body .current{border-radius:14px}
+body h1,body h2,#front h1,#topics button,#desk h1{font-family:'Newsreader','Segoe UI',Georgia,serif;font-weight:400}
+#desk h1,#front h1{letter-spacing:-.038em}
+body .go,#front nav .go{border-radius:32px;padding-inline:26px}
+#front .sample{padding:26px clamp(15px,2vw,34px);background:#f1f2e9;border:0;border-radius:28px}
+#example button.chosen{background:#dce9dd;border-color:transparent}
+#topics{gap:14px 18px}
+#topics button{background:#fffefa;border:1px solid #e5e5d9;border-radius:19px;padding:22px}
+#topics button:hover{background:#f0f4ec}
+#desk .specimen,#desk .line{background:#eef1e8;border:none;border-radius:21px;padding:22px 12px}
+#desk .line{padding:12px}
+#desk .opt,#desk input,#desk #placed button{border-radius:15px}
+#desk .opt:not(.chosen){box-shadow:0 2px 0 #dedfd4}
+#desk .opt:not(:disabled):hover{border-color:#588376;box-shadow:0 2px 0 #a7c1b5}
+#response,.meter i,#desk details[open]{border-radius:16px}
+#desk details[open]{background:#fffdf8;padding:18px}
+#syllabus .current{box-shadow:none;background:#2b5148}
+#syllabus .current span{color:#ffda91}
+@media(min-width:801px){#syllabus{border-radius:0 26px 26px 0}}
+@media(max-width:500px){#front .sample{padding:20px 10px}#example b{font-size:31px}#front nav .go{padding-inline:16px}}

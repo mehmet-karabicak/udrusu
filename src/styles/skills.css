@@ -1,0 +1,13 @@
+#studio .transformGrid{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:20px auto}
+#studio .transformGrid>div{display:grid;gap:8px}
+#studio .transformGrid button,#studio #vowelKeys button,#studio .listenPrompt button{
+ margin:0;border:1px solid var(--rule);border-radius:var(--control-radius);padding:8px 16px;min-height:var(--control-height);color:inherit;background:transparent}
+#studio .transformGrid button[aria-pressed=true]{color:var(--ui-paper)!important;background:var(--ui-primary)!important;box-shadow:inset 0 0 0 2px var(--ui-gilt)}
+#studio .transformResult strong{text-decoration:underline 2px var(--ui-gilt);text-underline-offset:.28em;font:inherit}
+#studio .listenPrompt,#studio #vowelKeys{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:18px 0}
+#studio .listenPrompt button[aria-pressed=true]{outline:2px solid var(--ui-gilt)}
+#studio .listenPrompt span:empty{display:none}
+#studio #vowelKeys button.arab{font-size:30px;line-height:1.6;min-width:50px}
+#desk #response .ruleJump{display:block;margin:8px 0 0;background:none;color:inherit;text-decoration:underline;text-underline-offset:4px;padding:6px 0;font-size:16px}
+[data-reveal]{cursor:help;touch-action:pan-y;-webkit-touch-callout:none;user-select:none;text-decoration:underline dotted var(--ui-gilt);text-underline-offset:.3em}
+@media(max-width:500px){#studio .transformGrid button{font-size:24px;padding-inline:8px}}

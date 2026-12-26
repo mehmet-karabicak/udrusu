@@ -21,3 +21,14 @@ Before schema changes back up the PostgreSQL volume and verify restore procedure
 Verify udrusu.com in Resend and create a sending-only key scoped to that domain. Store RESEND_API_KEY in Railway web service variables and deploy. Keep the key server-side. Verification and reset messages come from accounts, welcomes from hello and password changes from security at udrusu.com. Codes expire in 15 minutes, with five attempts and a one-minute resend cooldown. Verification requires a code before new account creation. Existing users can verify from My account. Legacy saved recovery codes remain usable until a password change.
 
 Run npm test for mocked delivery. After activation, test each flow with a mailbox you own and check delivery in the Resend dashboard. Welcome and password-change notifications are best effort after retries. Rotating the key requires a redeploy. Removing it reverts to legacy recovery-code mode.
+
+## Application structure
+
+Run `npm start` with Node 24 or later. The local server reads the source files on refresh. Restart it after editing server modules. Run `npm test` before releasing.
+
+- `Hala.app.html` is the ordered shell. Include directives resolve against `src/` in `src/page.mjs`. Both server entry points use the same renderer. Browser scripts share the existing account and learning scopes. Keep definitions before their first use.
+- `src/account/` owns sign-in, profile, onboarding and session boot. Database and API code remains in `server.mjs`.
+- `src/curriculum/book-1/` contains the lesson groups, vocabulary, excerpts, editorial corrections, grammar guides and practice data. Keep set indices stable for existing progress and audio.
+- `src/learning/` handles exercise flow, grading, review, checkpoint gates and saved progress. `src/components/` renders the screens and shared wordmark. `src/audio/` handles playback.
+- `src/styles/tokens.css` defines shared type, palette, layout, motion and control values. Use these variables in screen styles. Keep the base styles before the component and theme rules. Use the shared wordmark placeholder for new headers.
+- Check guest and signed-in views in both themes at narrow and desktop widths. Test reduced motion, Arabic text, navigation, saved progress and checkpoint reports. The hosted renderer caches the assembled source only, never account data.

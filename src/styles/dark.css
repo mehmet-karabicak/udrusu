@@ -1,0 +1,55 @@
+.night body{--ink:var(--text);--rule:var(--line);--vellum:var(--text)}
+.night body,.night #front,.night #desk,.night #studyBar,.night #panel,.night main{background:var(--page);color:var(--text)}
+.night :is(#front,#studyBar,#desk,#studio,#account,#panel,#syllabus) :is(h1,h2,h3,p,b,strong,span,small,label,summary,a,button,output,.question,.instruction,.context,.explanation,.studytext,.ar,.arab,.opt,.lessonname,.caption,.row,.relatedNote,.previewEn,.previewQ,.unit,.afrow,.hint,em){color:inherit!important;border-color:var(--line)}
+.night :is(#front,#studyBar,#desk,#studio,#account,#panel) :is(p,.instruction,.context,.caption,em,.hint){color:var(--quiet)!important}
+.night :is(#front,#studyBar,#desk,#studio,#account,#panel,#syllabus) :is(small,a,output,.star),.night #front #brand:after{color:var(--gold)!important}
+.night :is(#account,#studio,#syllabus),.night #account .top,.night #studio .cap,.night #hub .afstats,.night #topics .module[open],.night #front .checkpoint,.night #desk details[open],.night #studio .afrow,.night #studio .feedback,.night #studio .pill,.night #studio .afreading,.night #front #extra,.night #studyBar #menuToggle,.night #studyBar #lessonToggle,.night #front #dashToggle,.night #front #dashLinks>*{background:var(--panel);color:var(--text);border-color:var(--line)}
+.night #front #dashLinks>*{background:transparent}
+.night #hub .afnext{background:#183e35}
+.night #syllabus{background:#122521}
+.night #account .setup .option,.night #topics .module button,.night #hub .dayBox,.night #studio #afList .afrow,.night #studio #glist .afrow{background:transparent;color:var(--text)}
+.night #account :is(.prev,.plan),.night #account .setup .option:has(input:checked),.night #topics .module[open] summary,.night #studio :is(.specimen,.pitfall,.afkeys button),.night #desk :is(.specimen,.line,.opt,section>button:not(.go)),.night #account .previewBtn,.night #hub .afreading.personal,.night #studio #afbody .afrow{background:var(--raised);color:var(--text);border-color:var(--line);box-shadow:none}
+.night :is(#account,#studio,#desk,#front,#syllabus) :is(input:not([type=range],[type=radio],[type=checkbox]),select,textarea,code){background:#0d1a18;color:var(--text);border-color:#5b756b;accent-color:var(--gold)}
+.night :is(input,textarea)::placeholder{color:#a8bdb4}
+.night :is(#front,#account,#desk,#studio,#studyBar,#panel) button.go,.night #front #dashLinks button.go,.night #hub .afnext .go{background:var(--gold);color:var(--ui-pine)!important}
+.night :is(#front,#studio,#desk,#account,#studyBar,#syllabus) button:not(:disabled):hover,.night #account .setup .option:hover,.night #topics .module button:not(:disabled):hover,.night #studio :is(#glist,#afList) button.afrow:hover{background:#335449!important;color:var(--text)!important}
+.night #desk #task button.opt.chosen,.night #studio #afbody button:is(.selected,.chosen,[aria-pressed=true]){
+ background:var(--active)!important;border-color:var(--gold)!important;box-shadow:inset 0 0 0 1px var(--gold)
+}
+.night #desk button.chosen,.night #desk #placed button,.night #studio #afbody button:is(.selected,.chosen,[aria-pressed=true]),.night #syllabus button.current{background:var(--active)!important;color:white!important;border-color:#abdabf!important}
+.night #desk #response:not(:empty),.night #studio .feedback{background:var(--ui-night-success);color:var(--ui-night-success-text)}
+.night #desk #response.miss,.night #studio .feedback.wrong,.night #studio .wrong{background:var(--ui-night-error);color:var(--ui-night-error-text)}
+.night #accError{color:#ffbda4}
+.night #hub .focusGrid .afreading:not(.personal),.night #desk .usage,.night #studio .gpage .usage,.night #studio .verseAF{--tone:var(--ui-night-verse-text);--source:var(--ui-night-verse-bg);--edgeInk:#9f854c;--rule:#85734c;--ink:var(--tone);background:var(--source);color:var(--tone);border-color:var(--edgeInk)}
+.night #hub .focusGrid .afreading.sea,.night #desk .usage.hadith,.night #studio .gpage .usage.hadith{--tone:var(--ui-night-hadith-text);--source:var(--ui-night-hadith-bg);--edgeInk:#468b80;--rule:#468b80}
+.night :is(#hub,#desk,#studio) :is(.usage,.afreading,.verseAF) :is(p,a,small,button.meaning,details,.translated,.rendering){color:inherit!important;background:transparent;border-color:var(--edgeInk)}
+.night :is(#hub,#desk,#studio) button.meaning:is(.activeWord,.showing,:focus-visible){background:#ffffff20!important}
+.night #studio .afword .star[aria-pressed=true]{background:#504327}
+.night :focus-visible{outline-color:#edca7a}
+.night #desk .meter i:not(.fill){background:#54665e}
+.night #desk .meter i.fill{background:var(--gold)}
+
+.night #account .top button,.night #studio .cap button,.night #studyBar #studyLinks button,.night #front:not(.visitor) #dashLinks>:is(button,a):not(.go),.night #studio .afkeys button:not(.go),.night #desk .tray button:not(.chosen){background:var(--raised);color:var(--text)!important}
+.night #studio .afkeys button.go,.night #studio #afbody button.go,.night #front #dashLinks button.go{background:var(--gold);color:var(--ui-pine)!important}
+.night #hub #dayRing{background:radial-gradient(circle,var(--page) 56%,transparent 58%),conic-gradient(var(--gold) var(--arc,0deg),var(--line) 0)}
+.night #hub .afstats button.unit:hover,.night #hub .afreading .meaning:hover,.night #account .setup .option:has(input:checked){background:#345449}
+.night #account .setup .option:has(input:checked){box-shadow:inset 3px 0 var(--gold)}
+.night #desk #placed button.chosen,.night #desk .tray button.chosen,.night #studio .afkeys button.chosen{background:var(--active);color:white!important}
+.night #desk #submitAnswer:disabled{background:var(--line);color:var(--quiet)!important}
+.night #desk .usage details[open],.night #studio .citation details[open]{background:transparent}
+.night #desk #response p,.night #studio .feedback p{color:inherit!important}
+.night #account .stepMeter i:not(.lit){background:var(--line)}
+.night #account input[type=range]{accent-color:var(--gold)}
+.night #front #topics .checkpoint,.night #studio .checkpoint,.night #desk .previewNotice,.night #bank{
+ background:var(--panel);color:var(--text);border-color:var(--line);opacity:1
+}
+.night #front #topics .checkpoint:disabled{color:var(--quiet)!important}
+.night #front #topics .checkpoint:not(:disabled){border-color:#948052}
+.night #syllabus .module .seal.finished,.night #topics .module .seal.finished{background:#326756;color:#fff!important;border-color:#94cbb6}
+.night #front #topics .checkpoint:not(:disabled):hover,
+.night #studio :is(#glist,#afList) .afrow:is(:hover,:focus-visible),
+.night #studio .afpairs [data-pair]:not([data-pair=""]),.night #desk .paired{
+ background:var(--active);color:var(--text)!important
+}
+.night #studio button.go:disabled,.night #desk button.go:disabled{background:var(--line);color:var(--quiet)!important}
+.memberView body{display:block!important;overflow:auto!important;height:auto!important}

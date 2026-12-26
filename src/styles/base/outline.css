@@ -1,0 +1,8 @@
+
+#desk .question{font:500 clamp(21px,1.7vw,26px)/1.52 'Source Sans 3','Segoe UI',Arial;color:#193c34;margin:18px 0 14px;text-wrap:pretty}
+#desk .question.build{font-size:clamp(25px,2.1vw,32px);font-weight:600}
+#desk .question bdi[lang=ar]:not(:has(.blank)){font-size:clamp(32px,3vw,44px);font-weight:400;display:block;text-align:start;direction:rtl;width:fit-content;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.75;margin-top:.5em}
+#desk .context,#desk .instruction{font:400 17px/1.55 'Source Sans 3','Segoe UI',Arial;color:#53665e}
+#desk .context{display:block;margin-bottom:8px;font-size:19px}
+#desk .instruction{max-width:58ch}
+#desk #placed button:disabled{opacity:1}

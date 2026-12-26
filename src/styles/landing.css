@@ -1,0 +1,90 @@
+#front.visitor{--pine:var(--ui-pine);--paper:var(--ui-paper);--gilt:var(--ui-gilt);--line:#d3c7ab;--edge:max(6vw, (100vw - var(--ui-width))/2);background:var(--paper);color:var(--pine);padding:0;margin:0;max-width:none;width:100%}
+#front.visitor nav,#front.visitor .entrance,#reader #plan{background:var(--pine);color:var(--paper);padding-inline:var(--edge)}
+#front.visitor nav{padding-block:16px;border-bottom:1px solid #d8bf834d}
+#front.visitor nav #brand{margin:0;color:inherit;display:flex;align-items:center;gap:10px;font:500 34px Newsreader,Georgia}
+
+#front.visitor nav #homeMark,#front.visitor nav #dashLinks button{color:var(--paper)}
+#front.visitor nav .signature{font:29px/1.55 Amiri;color:var(--gilt);border-left:1px solid #d8bf8377;padding-left:15px;margin-left:5px}
+#front.visitor nav #dashLinks{display:flex;align-items:center;gap:24px}
+#front.visitor nav #dashLinks>*{display:inline-block;font:500 17px 'Source Sans 3';padding-block:11px}
+#front.visitor nav #dashLinks .beginLink{border:1px solid var(--gilt);color:var(--gilt);background:none;border-radius:4px;padding:10px 18px}
+#front.visitor nav #dashLinks button:hover,#front.visitor nav #dashLinks .beginLink:hover{background:#214c40}
+#front.visitor :focus-visible{outline:3px solid #b18d43;outline-offset:4px}
+#front #reader{width:auto;max-width:none;margin:0;padding:0;color:inherit;background:none}
+#front #reader section,#front.visitor .split{max-width:none;display:grid;grid-template-columns:36% 1fr;gap:8%;margin:0;padding:clamp(54px,6vw,90px) var(--edge);border-top:1px solid var(--line);text-align:left}
+#front #reader section.entrance{grid-template-columns:1.18fr 1fr;gap:5%;align-items:center;padding-top:clamp(32px,4vw,68px);padding-bottom:0;border:0;border-bottom:3px double var(--gilt)}
+#reader .entrance>div:first-child{padding-bottom:4vw}
+#reader .portal{position:relative;color:var(--gilt);align-self:end;container-type:inline-size}
+#reader .portal svg{display:block;width:100%}
+#reader .portal span{position:absolute;top:60%;left:50%;transform:translate(-50%,-50%);color:var(--paper);font:23cqw/1.55 Amiri;white-space:nowrap}
+#front #reader h1{font:500 clamp(46px,5.3vw,76px)/1.06 Newsreader,Georgia;letter-spacing:-.037em;margin:0;color:inherit;text-wrap:balance}
+#front #reader h2,#front.visitor .split h2{font:500 clamp(36px,3.65vw,54px)/1.08 Newsreader,Georgia;letter-spacing:-.03em;margin:0 0 18px;color:inherit;text-wrap:balance}
+#front #reader p{font:400 19px/1.55 'Source Sans 3';margin:12px 0 22px;color:#475b51;max-width:490px}
+#front #reader .entrance p,#front #plan p{color:#e0e4d8;margin:20px 0 30px}
+#front #reader a,#front #library>a{font-size:18px;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#b59a5b}
+#front #reader button,#front #library button{border-radius:4px;font-size:18px;padding:12px 21px}
+#front #reader .entrance .go,#front #plan .go{background:var(--gilt);color:var(--pine);font-weight:600;padding:15px 24px;margin-right:24px}
+#front #reader .entrance .go:hover,#front #plan .go:hover{background:#ecd59f}
+#front #reader .opening{border:0}
+#discovery,.verse>div:last-child{text-align:center}
+#front #reader .ink,#front #reader .verse button{font:normal clamp(38px,4.4vw,64px)/1.65 var(--ui-arabic);color:inherit;padding:0 4px;background:none}
+#reader .ink span{color:#8a5f19}
+#reader .translation{margin:6px auto 20px;font:italic 500 26px/1.35 Newsreader,Georgia}
+#front #reader #discovery p,#front #reader #verseNote{margin:20px auto}
+#front #reader .guess{border:1px solid #a1aa94;margin:4px;font:22px/1.6 Amiri,'Source Sans 3';padding:7px 13px}
+#front #reader .again{display:block;margin:8px auto}
+#front #reader section.verse{background:#f3ead2;border-block:3px double #cbb17a;color:#493716}
+#front #reader .verse button{border-bottom:2px solid transparent}
+#front #reader .verse button:is(:hover,[aria-pressed=true]){border-color:#946c27;color:#805514}
+#front #reader #verseNote{color:#513914;max-width:480px;margin:24px auto 0;border-top:1px solid #ceb886;padding-top:14px}
+#verseNote .glossParts,#verseNote .glossParts span{display:flex;align-items:center;justify-content:center}
+#verseNote .glossParts span{gap:14px;font-size:21px;font-weight:500;padding:0 clamp(14px,2vw,28px)}
+#verseNote .glossParts span+span{border-right:1px solid #ceb886}
+#verseNote bdi{font:32px/1.65 var(--ui-arabic)}
+#front #reader .verse p{color:#604a27;text-wrap:pretty}
+#front #reader #verseNote p{font-size:18px;line-height:1.5;margin:8px auto 0;min-height:3em;text-wrap:balance}
+@media(max-width:480px){#front #reader #verseNote p{min-height:4.5em}#verseNote .glossParts span{font-size:18px;gap:10px}}
+#front #reader .journey{border:0}
+#reader .journey header{display:block;font:inherit}
+#reader .contents>div{display:grid;grid-template-columns:86px 1fr;padding:24px 0;border-top:1px solid var(--line)}
+#front #reader .contents h3{font:500 28px/1.15 Newsreader;margin:0}
+#front #reader .contents small{font:500 18px 'Source Sans 3';color:#866327;letter-spacing:0}
+#front #reader .contents p{grid-column:2;margin:8px 0 0}
+#front #reader .contents a{margin-top:10px}
+#front #reader section#plan{background:var(--pine);color:var(--paper)}
+#front #plan div button:not(.go){display:block;width:100%;text-align:left;color:inherit;background:none;border-radius:0;border-top:1px solid #d8bf8355;padding:13px 0;font-size:20px}
+#front #plan div button:not(.go):before{content:"◇";margin-right:14px;color:var(--gilt)}
+#front #plan div button[aria-pressed=true]:before{content:"◆"}
+#front #plan div button:not(.go):is(:hover,[aria-pressed=true]){color:var(--gilt)}
+#front #plan #goalNote:empty{margin:20px 0}
+#front #library{padding:36px var(--edge) 0}
+#front #library .split{padding-inline:0;margin-top:32px}
+#front.visitor footer{padding:28px var(--edge);border-top:1px solid var(--line)}
+#front.visitor #reader[hidden],#front #library[hidden]{display:none}
+#front #library [lang=ar]{font-family:var(--ui-arabic);line-height:1.8}
+@media(max-width:950px){
+#front.visitor{--edge:5vw}
+#front.visitor nav #dashLinks{gap:14px}
+#front #reader .entrance a{display:block;width:fit-content;margin-top:20px}
+#front #reader section.entrance{grid-template-columns:1fr 1fr;gap:3%}
+}
+@media(max-width:740px){
+#front.visitor nav{display:flex;flex-wrap:wrap;gap:8px;padding-block:10px}
+#front.visitor nav #dashLinks{width:100%;justify-content:space-between;gap:6px}
+#front.visitor nav #dashLinks>*{font-size:16px;padding:10px 0;border:none}
+#front.visitor nav #dashLinks .beginLink{padding:8px 10px}
+#front.visitor nav #brand{font-size:28px}
+#front.visitor nav .signature{font-size:25px}
+#front #reader section,#front.visitor .split,#front #reader section.entrance{grid-template-columns:minmax(0,1fr);gap:24px}
+#front #reader h1{font-size:clamp(37px,9vw,54px)}
+#front #reader .entrance p{margin:14px 0 20px;font-size:17px}
+#front #reader .entrance .go{padding:12px 15px;margin-right:12px;font-size:16px}
+#front #reader .entrance a{display:inline-block;margin-top:12px;font-size:16px}
+#reader .portal{width:min(76%,290px);margin:auto}
+#reader .entrance>div:first-child{padding:0}
+#front #reader .verse button{font-size:clamp(29px,8.4vw,44px)}
+#reader .contents>div{grid-template-columns:65px 1fr}
+#front #reader .contents h3{font-size:24px}
+#front #reader h2{margin-bottom:10px}
+#front #reader .ink{font-size:clamp(30px,9vw,46px)}
+}

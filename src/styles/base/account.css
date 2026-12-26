@@ -1,0 +1,39 @@
+
+#account{box-sizing:border-box;border:none;border-radius:24px;color:#163a33;background:#fbfaf5;width:min(570px,94vw);max-height:92dvh;padding:25px 30px;text-align:left;font:16px/1.5 'Source Sans 3',Arial}
+#account::backdrop{background:#0d2d29ad}
+#account h2{font:500 35px/1.14 Newsreader,Georgia;letter-spacing:-1px;margin:20px 0 12px}
+#account h3{font-size:18px;margin:25px 0 5px}
+#account p{font-size:15px;margin:6px 0 14px}
+#account input,#account select{font:inherit;background:white;width:100%;min-height:0;border:1px solid #cfd8d0;border-radius:12px;padding:12px;margin:5px 0 8px}
+#account label{display:block;font-weight:500;margin:10px 0}
+#account input[type=range]{padding:0;accent-color:#1b5a4a}
+#account .go{width:100%;margin:12px 0}
+#account output{float:right;color:#6e6131}
+#account button{font-size:15px}
+#account .danger,#accError{color:#a03b1d}
+#account .prev{background:#e8eee5;border-radius:15px;padding:18px;text-align:center}
+#account code{display:block;background:#f3e5bf;padding:15px;overflow-wrap:anywhere;user-select:all}
+#account .row{flex-wrap:wrap;gap:4px}
+#syncNote{position:fixed;bottom:8px;right:10px;background:#ffe9c6;color:#502e12;border-radius:10px;padding:8px;z-index:20;max-width:90vw}
+#syncNote:empty{display:none}
+#front #member{background:#e4eee7;color:#1a5345;font-weight:600}
+#front .welcomeAccount{display:flex;gap:14px;flex-wrap:wrap}
+#front .welcomeAccount .go{font-size:17px}
+#front .freeIntro{padding:35px 0;font-size:18px}
+#front .previewGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+#front .previewGrid div{border-top:1px solid #cad3c8;padding-top:16px}
+#front .previewGrid h3{font:26px Newsreader;margin:10px 0}
+#front .previewGrid p{font-size:16px}
+#goalView{margin-bottom:18px;color:#466557}
+#account .previewAr,#desk .specimen .ar,#desk .usage [lang=ar],#studio .verseAF [lang=ar],#studio .arab:not(button),#studio .afword b,#studio .gpage .specimen .ar,#studio .usage [lang=ar],#hub .arab,#studio #answerAF,#desk input[lang=ar]{font-size:var(--ars,32px)!important}
+#account .previewEn,#desk .explanation,#studio .explanation,#desk p,#desk .usage,#studio .usage,#desk #response,#studio .feedback,#studio p,#desk .instruction,#studio .verseAF p,#desk .specimen p,#desk .studytext{font-size:var(--ens,18px)!important}
+#account .previewQ,#desk .question,#studio .afprompt{font-size:var(--qs,23px)!important}
+#desk .question [lang=ar]{font-size:var(--ars,32px)!important}
+#account .previewBtn,#desk #task button,#studio #afbody button:not(.go){font-size:var(--bs,20px)!important;overflow-wrap:anywhere}
+#desk #task button.ar,#studio #afbody button.arab,#desk #placed button{font-size:calc(var(--bs,20px)*1.4)!important}
+#desk #task .ar,#desk #task input{line-height:1.55}
+#account .previewBtn{background:white;border:1px solid #cfd8d0;max-width:100%}
+#account .switch{font-size:14px;text-decoration:underline}
+#account .top{display:flex;justify-content:space-between;align-items:center}
+#account .top button{padding:7px}
+@media(max-width:650px){#account{padding:16px}#front nav #member{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}

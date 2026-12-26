@@ -1,0 +1,8 @@
+
+#desk .usage .meaning{display:inline-block;padding:0 .07em;font:inherit;line-height:1.55;color:inherit;border-radius:7px;cursor:help;background:none}
+#desk .usage .meaning:is(:hover,:focus-visible,.showing){background:#fff9;box-shadow:inset 0 -2px currentColor}
+#wordTip{position:fixed;z-index:9999;pointer-events:none;max-width:min(260px,90vw);background:#44310e;color:#fff9e4;border-radius:10px;padding:9px 15px;font:600 16px/1.35 'Source Sans 3','Segoe UI',Arial;text-align:center;box-shadow:0 4px 14px #182f2b26}
+#wordTip.turquoise{background:#064c49;color:#ecfffc}
+#wordTip:after{content:'';position:absolute;top:100%;left:var(--arrow);transform:translateX(-50%);border:6px solid transparent;border-top-color:#44310e}
+#wordTip.turquoise:after{border-top-color:#064c49}
+#wordTip.below:after{top:auto;bottom:100%;transform:translateX(-50%) rotate(180deg)}

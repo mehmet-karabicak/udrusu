@@ -1,0 +1,14 @@
+#desk details.setGloss,#desk details.setGloss[open]{margin:20px 0;border:0;border-block:1px solid var(--rule);border-radius:0;padding:6px 0;background:transparent;box-shadow:none}
+#desk .setGloss dl{margin:0;display:grid;grid-template-columns:fit-content(32%) minmax(0,1fr) auto;column-gap:20px}
+#desk .setGloss dl>div{display:grid;grid-template-columns:subgrid;grid-column:1/-1;align-items:center;padding:10px 0;border-top:1px solid var(--rule)}
+#desk .setGloss dt{font:var(--ars,32px)/1.75 Amiri;text-align:left}
+#desk .setGloss dd{margin:0;overflow-wrap:anywhere}
+#desk .setGloss .recording{margin:0;justify-content:flex-end}
+@media(max-width:700px){
+ #desk .setGloss dl{grid-template-columns:fit-content(45%) minmax(0,1fr);column-gap:16px}
+ #desk .setGloss .recording{grid-column:1/-1;justify-content:flex-start;margin:4px 0}
+}
+.recording bdi{font:1.5rem/1.8 Amiri}
+.recording{display:flex;align-items:center;justify-content:center;direction:ltr;font-size:1rem;line-height:1.4;flex-wrap:wrap;gap:8px;margin-top:18px}
+.recording button{min-height:var(--control-height);border:1px solid var(--rule);border-radius:var(--control-radius);padding:8px 16px;color:inherit}
+.recording button[aria-pressed=true]{background:#285748;color:white!important}

@@ -1,0 +1,10 @@
+.stampFlight{position:fixed;inset:0;z-index:9999;overflow:hidden;height:100dvh;pointer-events:auto;background:radial-gradient(ellipse at 50% 49%,#154439,#071e1c 82%);color:#fff0c9}
+.stampFlight>svg{position:absolute;inset:0;width:100%;height:100%}
+.stampFlight span{position:absolute;font:clamp(32px,5vw,76px)/1.65 var(--ui-arabic);white-space:nowrap;text-shadow:0 2px 14px #08211d}
+.stampFlight .flightSeal{position:absolute;left:50%;top:49%;translate:-50% -50%;aspect-ratio:1;background:var(--seal) center/contain no-repeat;filter:drop-shadow(0 0 18px #ffda855c)}
+@media (prefers-reduced-motion:no-preference){
+ .flightSeal::before,.flightSeal::after{content:'';position:absolute;inset:0;border:1px solid #ffdf90;border-radius:50%;animation:stampRipple calc(.76s * var(--flight-scale)) calc(.7s * var(--flight-scale)) ease-out both}
+ .flightSeal::after{animation-delay:calc(.82s * var(--flight-scale))}
+ @keyframes stampRipple{from{opacity:.85;transform:scale(.6)}to{opacity:0;transform:scale(2.6)}}
+}
+@media(prefers-reduced-motion:reduce){.stampFlight{display:none}}

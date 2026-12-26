@@ -1,0 +1,22 @@
+
+#hub .afwelcome,.focusGrid{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:26px}
+#hub h1{font-size:clamp(34px,4vw,58px);margin:10px 0 0;overflow-wrap:anywhere}
+#hub h2{font-size:clamp(29px,3vw,39px);margin:13px 0 8px}
+#hub .dayBox{display:flex;gap:14px;text-align:left;align-items:center;flex:none;color:#38665b;font-size:14px;padding:6px}
+#dayRing{width:72px;height:72px;border-radius:50%;background:radial-gradient(circle,#faf9f4 56%,transparent 58%),conic-gradient(#ac803e var(--arc,0deg),#dfe6dd 0)}
+#hub #goalView{display:block;font-size:22px;color:#153d35;margin:3px 0}
+#hub .afdash{grid-template-columns:1.13fr 1fr}
+#hub .afnext{background:radial-gradient(ellipse at top right,#27594e,transparent 70%),#103831}
+#hub .afnext p{color:#e3eae2;margin:0 0 16px}
+#hub .unit{display:block;text-align:left;padding:14px 10px;border-radius:15px;background:#eef2ec;font-size:14px}
+#hub .unit strong{display:block;font-size:26px}
+#hub button.unit:hover{background:#d8e6dc}
+#hub .afstats p,.focusGrid p{font-size:var(--ens);line-height:1.5}
+.focusGrid{margin-top:32px;padding:30px 0;border-block:1px solid #d8ded3}
+.focusGrid>div:first-child{flex:0 1 38%}
+.focusGrid .afreading{margin:0;flex:1;min-width:0}
+.focusGrid .personal{background:#e7efe8}
+#hub .focusGrid .arab{font-size:var(--ars);margin:12px 0;line-height:1.8}
+#hub .focusGrid summary{cursor:pointer}
+#member{max-width:180px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:#e5ece4}
+@media(max-width:830px){#hub .afdash{grid-template-columns:1fr}#hub .afwelcome,.focusGrid{flex-direction:column;align-items:stretch;gap:14px}#hub .dayBox{padding:0}#dayRing{width:52px;height:52px}#hub .unit{padding:10px 6px;font-size:13px}#hub .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}

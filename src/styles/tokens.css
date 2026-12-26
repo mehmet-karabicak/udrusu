@@ -1,0 +1,43 @@
+/* Shared palette, typography, spacing, geometry and motion. */
+:root {
+  --ui-pine: #102d28;
+  --ui-paper: #faf6eb;
+  --ui-gilt: #d8bf83;
+  --ui-rule: #d6c9ac;
+  --ui-canvas: #faf8f1;
+  --ui-sheet: #fdfbf5;
+  --ui-verse-bg: #f6edd3;
+  --ui-verse-edge: #bca167;
+  --ui-verse-text: #513b18;
+  --ui-hadith-bg: #e1f3ee;
+  --ui-hadith-edge: #57998d;
+  --ui-hadith-text: #114e46;
+  --ui-night-verse-bg: #342f20;
+  --ui-night-verse-text: #f8e5ba;
+  --ui-night-hadith-bg: #103632;
+  --ui-night-hadith-text: #c0f5e8;
+  --ui-night-success: #1d4436;
+  --ui-night-success-text: #d7f6dd;
+  --ui-night-error: #512e27;
+  --ui-night-error-text: #ffdcc8;
+  --ui-primary: #174b40;
+  --ui-focus: #976821;
+  --ui-heading: Newsreader,Georgia,serif;
+  --ui-body: 'Source Sans 3','Segoe UI',sans-serif;
+  --ui-arabic: Amiri,serif;
+  --ui-width: 1190px;
+  --ui-space: 8px;
+  --control-gap: var(--ui-space);
+  --control-height: 44px;
+  --control-radius: 6px;
+  --brand-edge: max(5vw, (100vw - var(--ui-width))/2);
+  --brand-size: 34px;
+  --nav-pad: 16px;
+  --seal: url("/favicon.svg?v=stamp1");
+  --ui-transition: .15s;
+  --ui-arrival: 185ms;
+}
+@media(max-width:800px){
+  :root { --nav-pad:10px; --brand-size:28px }
+}
+.night{color-scheme:dark;--page:#101d1b;--panel:#192c29;--raised:#243c36;--text:#f5efdf;--quiet:#bbcec6;--gold:#e7cb8c;--line:#40564d;--active:#326756}

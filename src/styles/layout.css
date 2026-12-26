@@ -1,0 +1,168 @@
+:where(button,a,summary,input,select):focus-visible{outline:3px solid var(--ui-focus);outline-offset:3px}
+#syllabus :focus-visible,.afnext :focus-visible{outline-color:#f4d491}
+:where(button,a,summary){touch-action:manipulation}
+:where(button,a){transition:background-color var(--ui-transition),color var(--ui-transition),box-shadow var(--ui-transition)}
+body:has(dialog[open]){overflow:hidden}
+dialog{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#98ada2 transparent}
+#account,#studio{overflow-wrap:anywhere}
+#account .top,#studio .cap{position:sticky;top:0;z-index:5;background:#fbfaf6;gap:8px;min-height:54px;border-bottom:1px solid #dce1d7}
+#account .top button,#studio .cap button{flex:none;color:#28564c;font-size:15px;padding:9px 12px;min-height:42px;border-radius:30px;background:#edf1ea}
+#account .top{top:-28px}
+#studio .cap{top:-24px}
+#studio .afkeys select,#account input:not([type=range],[type=radio],[type=checkbox]),#account select{font-size:16px;min-height:var(--control-height)}
+#account input[type=range]{min-height:32px}
+#account code{border-radius:12px;line-height:1.65}
+#studio .pill{border-radius:10px;font-size:14px}
+#studio .verseAF [lang=ar]{text-align:right;margin-top:12px}
+#studio .verseAF a{font-weight:600;text-underline-offset:4px}
+#studio .surahs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;max-width:450px}
+#studio .surahs button{min-height:var(--control-height);border-radius:24px;padding:6px!important;font-size:clamp(13px,3.7vw,16px)}
+#studio .afrow,#studio .star,#studio summary,#studio .afkeys button{min-height:var(--control-height)}
+#studio .afrow:disabled{opacity:1;color:#50635b}
+#studio .afkeys select{flex:1;min-width:125px}
+#studio .afword .star{min-width:44px}
+#studio #afList h3{font-size:16px;font-weight:600;line-height:1.55;margin:26px 0 10px;color:#285248;border-top:1px solid #dce0d5;padding-top:16px}
+#studio .afword .afrow span{font-size:14px;color:#50685f}
+#studio .afword .afrow b{justify-self:end;padding-right:12px}
+#studio .afword .afrow{column-gap:22px}
+#studio .afword .star[aria-pressed=true]{background:#faedc8;border-radius:50%}
+@media(max-width:790px){dialog#account .top{top:-20px}}
+@media(max-width:560px){#studio .afword .afrow b{padding:0}}
+
+#studio .afword .afrow{flex:1}
+#studio .afrow strong{line-height:1.45}
+#studio .afrow span{line-height:1.45}
+#studio .verseAF summary{padding-block:9px}
+#studio input,#desk input{min-width:0;max-width:100%}
+#desk section{margin-inline:auto}
+#desk .question bdi[lang=ar]:not(:has(.blank)){margin-inline:auto;text-align:center}
+#desk .opt:disabled.chosen,#desk #placed button:disabled{opacity:1}
+#desk #response:not(:empty){padding:16px 20px;border-radius:18px;background:#e5efe6;line-height:1.6}
+#desk #response.miss{background:#f9e8dc;color:#793a1d}
+#desk #response b:first-child{display:block;margin-bottom:4px}
+#desk #response b:first-child+br{display:none}
+#desk nav{gap:9px}
+#desk section>button:not(.go){background:#e8eee7;border-radius:18px;margin:4px 6px 6px 0;min-height:46px}
+#desk section>details>summary{padding-block:10px}
+#account .setup .option{min-height:52px}
+#account .option input[type=radio]{min-height:18px}
+#account .top,#studio .cap{padding-block:5px}
+#studio .afkeys:has(select){display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+#studio .afkeys select{width:100%}
+#studio .afkeys:has(select) select{min-width:0}
+#studio .afword .afrow{overflow-wrap:anywhere}
+#studio .afword .afrow b{max-width:100%}
+#studio .afrow:focus-visible,#studio input:focus-visible{scroll-margin-top:72px}
+#studio .afpairs button{overflow-wrap:anywhere}
+#studyBar button[aria-expanded=true],#front #dashToggle[aria-expanded=true],#studyBar #lessonToggle[aria-expanded=true]{color:white;background:#194e41}
+#desk .usage .meaning,#studio .verseAF .meaning{scroll-margin-block:72px}
+#studyBar:not(.trialMode) #studyLinks button{min-height:var(--control-height)}
+@media(max-width:800px){
+#studyLinks{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+#studyLinks button{background:#edf0e9}
+#studyLinks button:last-child{grid-column:1/-1}
+#desk .previewNotice{flex-wrap:wrap}
+#desk section>button:not(.go){font-size:15px;padding:12px}
+#desk section>footer>span:empty{display:none}
+#desk section>footer>.go{margin-left:auto}
+#desk .tray .ar{max-width:100%}
+#studio .afkeys:has(select){grid-template-columns:1fr 1fr}
+#studio .afkeys:has(select) select:last-child:nth-child(odd){grid-column:1/-1}
+#account h2{font-size:clamp(28px,8.3vw,35px)}
+}
+@media(max-width:790px){#front.visitor #account .top{top:-20px}}
+@media(min-width:801px) and (max-width:960px){#studyBar #studyLinks button{padding-inline:9px}}
+@media(max-width:480px){#hub h1{font-size:clamp(28px,8.3vw,34px)}}
+
+#desk #task .tray button{min-height:48px}
+#desk #task .tray:not(.line) button{min-width:46px}
+#desk #task .tray button:not(.ar){min-width:44px}
+#desk #task .tray button:focus-visible{outline-offset:1px}
+#desk #task button:not(:disabled):active{transform:translateY(1px)}
+#desk .instruction{line-height:1.5}
+#hub h1,#desk h1,#topics .lessonname{overflow-wrap:anywhere}
+#syllabus{scrollbar-width:thin;scrollbar-color:#54786b transparent}
+#syllabus .module button:disabled{opacity:1;color:#acbeb7}
+#syllabus .module button.current{background:#30594d;color:#fff}
+#syllabus .module summary{min-height:46px}
+#dashToggle,#lessonToggle{display:none}
+#front #dashToggle,#studyBar #lessonToggle{border-radius:24px;background:#e9eee7;padding:10px 16px;min-height:var(--control-height);color:#17463c}
+#front.visitor nav button,#front nav #member,#studyBar button{min-height:var(--control-height)}
+#front.visitor h1{text-wrap:balance}
+#front.visitor .folio{border-color:#e0d9c8}
+#front.visitor .actions a{padding-block:10px}
+#front.visitor summary{line-height:1.45}
+#front.visitor section,#course{scroll-margin-top:24px}
+@media(min-width:801px){
+.studying #chapter{grid-template-columns:clamp(238px,22vw,300px) minmax(0,1fr);min-height:calc(100dvh - 78px)}
+body.studying:not(.exercising) #chapter #syllabus{position:sticky;top:0;align-self:start;max-height:100dvh;overflow-y:auto;min-height:calc(100dvh - 78px);display:block}
+body.exercising #chapter{min-height:0}
+#desk{padding-inline:clamp(28px,5vw,96px)}
+#desk nav{max-width:840px;margin:auto}
+#desk section{margin-top:clamp(24px,4vh,48px)}
+}
+#front:not(.visitor) nav #dashLinks{gap:8px}
+#front:not(.visitor) nav #dashLinks>:is(button,a){
+ width:100%;max-width:100%;min-width:0;height:44px;margin:0;padding:0 6px;
+ border:0;border-radius:var(--control-radius);font:500 15px/44px 'Source Sans 3',sans-serif;
+ text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none
+}
+@media(min-width:1201px){
+#front:not(.visitor) nav #dashLinks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:0 1 560px;min-width:0}
+#front:not(.visitor) nav{flex-wrap:nowrap;gap:22px}
+#front:not(.visitor) nav #homeMark{flex:none}
+}
+@media(min-width:1201px) and (max-width:1340px){
+#front:not(.visitor) nav #dashLinks>:is(button,a){padding-inline:2px;font-size:14px}
+}
+@media(max-width:1200px){
+#front:not(.visitor) nav{display:grid;grid-template-columns:1fr auto;gap:0;padding:12px 0}
+#front:not(.visitor) nav #dashToggle{display:block}
+#front:not(.visitor) nav #dashLinks{display:none}
+}
+@media(max-width:830px){#studio .cap{top:-16px}}
+@media(max-width:800px){
+#studyBar:not(.trialMode) #lessonToggle{display:block;margin-left:auto}
+body.studying #studyBar{gap:8px;padding:9px 4vw}
+body.studying #studyBar button{font-size:14px;padding:10px 13px;border-radius:24px}
+#studyHome{font-size:29px}
+body.studying #chapter #syllabus{display:none}
+body.studying #studyBar:not(.trialMode):has(#lessonToggle[aria-expanded=true])+#chapter #syllabus{display:block;max-height:45dvh;overflow:auto;padding:10px 16px 16px;overscroll-behavior:contain}
+#chapter #syllabus details button{display:flex;width:100%;font-size:15px;padding:12px;gap:12px}
+#chapter #syllabus details[open]{display:block}
+#chapter #syllabus summary{padding:12px 6px}
+#chapter #desk{padding:0 5vw 30px}
+#desk section{margin-top:24px}
+#desk nav{font-size:13px;padding:14px 0}
+#desk h1{font-size:clamp(29px,8vw,37px);margin:12px 0}
+#desk .question{margin:12px 0}
+#desk .question bdi[lang=ar]:not(:has(.blank)){margin-block:6px}
+#desk #task{margin-top:12px!important}
+#desk .opt{min-height:52px;padding:9px 11px}
+#desk .tray{gap:9px;min-height:58px}
+#desk #task .tray button{margin:0}
+#desk footer{margin-top:20px;padding-top:16px}
+#desk footer .go{padding-inline:20px}
+#desk .specimen{padding:14px 12px;margin:18px 0}
+#desk .studytext{margin:16px 0}
+#front:not(.visitor){padding-inline:5vw}
+#hub .afwelcome{margin-block:0 22px;padding-top:26px}
+#hub .dayBox{gap:12px}
+#hub .afwelcome h1{margin-bottom:0}
+#hub .afdash{gap:16px}
+#front nav #brand{font-size:29px}
+#front .module summary{min-height:65px}
+#studio .afkeys select{font-size:16px}
+#studio .verseAF{padding:16px}
+#studio .verseAF button.meaning{padding-inline:3px}
+}
+@media(min-width:651px) and (max-width:790px){#account .top{top:-20px}}@media(max-width:650px){#account .top{top:-16px}#account .top small,#studio .cap small{font-size:11px;letter-spacing:1px}#account .row button{min-height:var(--control-height)}}
+@media(max-width:360px){
+#front.visitor nav .go{padding:9px}
+#front.visitor nav #brand{font-size:23px;gap:4px}
+#front.visitor nav{gap:4px}
+#studyBar #lessonToggle,#studyBar #menuToggle{padding-inline:10px}
+#studyHome{font-size:25px}
+#desk nav{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition:none!important;scroll-behavior:auto!important}}

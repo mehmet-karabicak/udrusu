@@ -1,0 +1,14 @@
+
+#syllabus details{margin:10px 0 0}
+#syllabus summary{color:#edce92;letter-spacing:1.4px;text-transform:uppercase;font-size:12px;font-weight:600;padding:13px 8px}
+#syllabus details button{width:100%}
+#syllabus summary:hover{color:white}
+#desk .usage{margin-top:26px;padding:22px 26px;border-radius:20px;line-height:1.55}
+#desk .verse{background:linear-gradient(125deg,#fff5cf,#f7df9d);color:#533b0e;border:1px solid #dfbf68}
+#desk .hadith{background:linear-gradient(125deg,#ddfaf5,#a7e6de);color:#084f4a;border:1px solid #70cbc0}
+#desk .usage a,#desk .usage summary{color:inherit;font-weight:600;font-size:14px}
+#desk .usage a{text-decoration:none}
+#desk .usage [lang=ar]{font:normal clamp(26px,2.5vw,36px)/1.85 'Source Sans 3','Segoe UI',Arial;margin:8px 0}
+#desk .usage details{margin:12px 0 0;background:transparent;padding:0}
+#desk .usage details[open] summary{margin-bottom:8px}
+@media(max-width:800px){#chapter #syllabus{display:block;white-space:normal;padding:6px 14px}#syllabus details{margin:0}#syllabus details[open]{display:flex;flex-wrap:wrap}#syllabus details button{display:inline-flex;width:auto;padding:8px;font-size:13px}#syllabus summary{padding:7px}#desk .usage{padding:18px}}

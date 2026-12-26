@@ -1,0 +1,25 @@
+#hub .journalActions,#studio .journalActions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:16px 0}
+#hub .journalActions{justify-content:flex-start;border-bottom:1px solid var(--rule);padding:0 0 16px}
+#hub .journalActions button,#desk .saveEntry,#studio .saveEntry{font:500 16px var(--ui-body);background:transparent;color:inherit;min-height:var(--control-height);margin:0 10px 0 0;padding:7px 10px;border:1px solid var(--rule);border-radius:var(--control-radius)}
+#desk .saveEntry,#studio .saveEntry{margin-block:6px}
+#studio .studyRecord h1{margin:12px 0 20px;font-size:clamp(34px,5vw,50px)}
+#studio .studyRecord select,#studio .journalEntry textarea{background:transparent;color:inherit;max-width:100%;padding:10px 14px;font:17px var(--ui-body);border:1px solid var(--rule);border-radius:var(--control-radius)}
+#studio .studyRecord option{color:var(--ui-pine);background:var(--ui-paper)}
+#studio .journalEntry{padding:22px 0 8px;border-top:1px solid var(--rule);overflow-wrap:anywhere}
+#studio .journalEntry h3{margin:8px 0}
+#studio .journalEntry textarea{display:block;width:100%;min-height:100px;resize:vertical;line-height:1.65}
+#studio .journalEntry a{color:inherit;text-underline-offset:5px}
+#studio .journalEntry mark,#desk .explanation mark{background:#d5a53444;color:inherit}
+#studio .weekDays,#studio .weekStats{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+#studio .weekDays div{padding:10px 0;font-size:14px;border-bottom:2px solid var(--rule)}
+#studio .weekDays .studied{background:#c5a45a29;border-color:var(--ui-gilt)}
+#studio .weekDays strong,#studio .weekStats strong{display:block;font:500 24px var(--ui-heading);margin:10px 0}
+#studio .weekStats{grid-template-columns:repeat(4,1fr);margin:24px 0;padding-bottom:24px;border-bottom:3px double var(--rule);font-size:16px}
+#studio .weekStats strong{font-size:32px}
+@media(max-width:530px){
+ #studio .weekStats{grid-template-columns:repeat(2,1fr)}
+ #studio .weekDays{gap:2px}
+ #studio .weekDays div{font-size:12px}
+ #studio .weekDays strong{font-size:20px}
+ #studio .studyRecord.cpCard{padding-inline:0}
+}

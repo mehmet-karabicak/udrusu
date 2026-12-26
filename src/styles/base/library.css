@@ -1,0 +1,23 @@
+
+#front #topics{display:block}
+#topics .module{border:1px solid #dedfd5;border-radius:18px;background:#fffef9;margin:12px 0;overflow:hidden}
+#topics .module summary,#syllabus .module summary{display:flex;align-items:center;gap:12px;list-style:none}
+.module summary::-webkit-details-marker{display:none}
+.module summary:after{content:'';width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 4px 4px}
+.module[open] summary:after{transform:rotate(225deg);margin-top:6px}
+#topics .module summary{padding:19px 22px;color:#25443b}
+.lessonname{font:23px 'Newsreader','Segoe UI',Georgia;color:inherit}
+.lessonname small{display:block;margin-bottom:5px}
+.module .count{margin-left:auto;color:inherit;font-size:13px;letter-spacing:0;text-transform:none;white-space:nowrap}
+.module .seal{width:17px;height:17px;border:1.5px solid currentColor;border-radius:50%;display:inline-grid;place-items:center;flex:none;color:inherit;font:700 12px Arial}
+.module .ongoing{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.module .finished{background:#286452;color:white;border-color:transparent}
+#syllabus .finished{color:#133a32;background:#aee2c4}
+#syllabus .module summary{letter-spacing:1px;padding:13px 6px}
+#syllabus .module{margin:4px 0}
+#topics .module button{display:flex;align-items:center;gap:15px;width:100%;padding:14px 24px;background:transparent;border:0;border-top:1px solid #eeeae2;border-radius:0;font:17px 'Source Sans 3','Segoe UI',Arial}
+#topics .module button:hover:not(:disabled){background:#eef4ed}
+.module button:disabled{opacity:.64;cursor:default}
+.module .lock{position:relative;width:12px;height:10px;border-radius:2px;background:currentColor;margin:4px 3px 0 auto;flex:none}
+.lock:before{content:'';position:absolute;left:2px;top:-6px;width:5px;height:6px;border:1.5px solid currentColor;border-radius:var(--control-radius) 6px 0 0}
+@media(max-width:600px){#topics .module summary{padding:14px 10px;gap:8px}.lessonname{font-size:18px}.module .count{font-size:11px}#syllabus .module[open]{display:block}}

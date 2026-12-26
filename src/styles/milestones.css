@@ -1,0 +1,33 @@
+.mapHeading,.sealShelf,.bookHonours{border-top:1px solid var(--rule);margin-top:36px;padding:28px 0 20px}
+.mapHeading{display:flex;align-items:center;gap:18px}
+.rosette{display:block;width:56px;height:auto;flex:none;color:var(--muted);opacity:.6}
+.earned .rosette,.bookMedal .rosette{color:#a47120;opacity:1}
+.night .earned .rosette,.night .bookMedal .rosette{color:#edca80}
+.mapHeading h3{font:500 clamp(24px,3vw,36px)/1.1 var(--ui-heading);margin:7px 0 0}
+.mapCount{margin-left:auto;font-size:16px;white-space:nowrap}
+#syllabus .mapLabel{border-top:1px solid #ffffff38;padding:22px 8px 10px;margin-top:18px;font:500 21px/1.25 var(--ui-heading);color:#eee5cd}
+.sealGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);margin:22px 0}
+.sealGrid>div{background:#faf7ef;text-align:center;padding:24px 10px;display:grid;justify-items:center;align-content:start;gap:6px;font-size:16px}
+.night .sealGrid>div{background:#162c28}
+.sealGrid>div:last-child{grid-column:span 2}
+.sealGrid .rosette{width:78px;margin-bottom:10px}
+.sealGrid .waiting .rosette{opacity:.36}
+#studio .bookHonours{text-align:center;border-block:3px double var(--rule);padding:32px 0}
+.bookMedal .rosette{width:clamp(115px,17vw,180px);margin:0 auto 18px}
+#studio .bookHonours h1{margin:14px auto}
+#studio .bookRecord{margin:36px auto;max-width:700px}
+#studio .bookRecord h3{margin:30px 0 10px}
+#studio .bookRecord .afrow{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left}
+.bookRecord strong{white-space:nowrap}
+@media(max-width:720px){
+ .sealGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mapHeading{display:grid;grid-template-columns:auto 1fr;gap:6px 12px}
+ .mapHeading .rosette{grid-row:span 2;width:44px}
+ .mapCount{margin:0;grid-column:2}
+}
+@media(prefers-reduced-motion:no-preference){
+ .celebrateBook .rosette{animation:bookSeal 1.65s cubic-bezier(.2,.75,.22,1) both}
+ .celebrateBook>:not(.bookMedal){animation:bookReveal .75s .65s both}
+ @keyframes bookSeal{0%{transform:rotate(-135deg) scale(.15);opacity:0}65%{transform:rotate(8deg) scale(1.12);filter:drop-shadow(0 0 12px #deb252)}100%{transform:none}}
+ @keyframes bookReveal{from{opacity:0;transform:translateY(12px)}}
+}

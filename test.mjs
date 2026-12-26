@@ -28,12 +28,14 @@ test('origin, registration, sync conflict, profile, logout and login',async()=>{
  const settings=(await call('load')).user.settings
  assert.equal(settings.theme,'light')
  await call('profile',{id,name:'Student',settings:{...settings,theme:'unknown'}},400)
- await call('profile',{id,name:'Student',settings:{...settings,theme:'dark'}})
+ await call('profile',{id,name:'Student',settings:{...settings,vowels:'adaptive',theme:'dark',language:'Urdu'}})
  await call('logout')
  assert.equal((await call('load')).user,null)
  const login=await call('login',credentials)
  assert.equal(login.user.name,'Student')
  assert.equal(login.user.settings.theme,'dark')
+ assert.equal(login.user.settings.vowels,'adaptive')
+ assert.equal(login.user.settings.language,'Urdu')
  assert.deepEqual(login.user.progress,data.progress)
  await call('delete',credentials)
 })
@@ -66,6 +68,23 @@ test('email verification, welcome, reset, revocation and security notices',async
  const result=await call('register',{...credentials,emailCode})
  assert.equal(result.user.verified,true)
  assert.equal(result.recovery,null)
+ const {sendWeeklyReports}=await import('./server.mjs')
+ const id=result.user.id,weekDate=new Date('2026-12-28T14:00:00Z')
+ const d=Date.UTC(2026,11,25)/86400000
+ const log={days:{[d]:{answers:5,right:4,words:3,sets:1,topics:{8:[0,1]}}},journal:{'0-rule':{note:'PRIVATE',highlight:''}}}
+ await call('sync',{id,rev:0,progress:{halaStudy2:JSON.stringify(log)}})
+ await sendWeeklyReports(weekDate)
+ assert.equal(mails.length,2)
+ const options={english:18,arabic:32,question:22,answer:18,goal:10,vowels:'full'}
+ await call('profile',{id,name:'Demo',settings:{...options,weeklyEmail:true}})
+ await sendWeeklyReports(weekDate)
+ await sendWeeklyReports(weekDate)
+ assert.equal(mails.length,3)
+ const weekly=mails.pop()
+ assert.match(weekly.text,/4 of 5 correct/)
+ assert.doesNotMatch(weekly.text,/PRIVATE/)
+ assert.equal(JSON.parse((await call('load')).user.progress.halaStudy2).journal['0-rule'].note,'PRIVATE')
+ await call('profile',{id,name:'Demo',settings:options})
  assert.match(mails[1].from,/hello@udrusu.com/)
  const old=cookie
  cookie=''
@@ -103,4 +122,159 @@ test('checkpoint order and marks persist across sessions, stale updates and inva
  await request('sync',{id,rev:second.user.rev,progress:progress({...attempt,marks:[1]})},second.cookie,400)
  await request('sync',{id,rev:second.user.rev,progress:progress({...attempt,marks:[]})},second.cookie)
  await request('sync',{id,rev:second.user.rev,progress:progress(attempt)},first.cookie,409)
+})
+
+test('page assembly, branding and design tokens',async()=>{
+ const {page}=await import('./server.mjs')
+ const html=await page().text()
+ assert.doesNotMatch(html,/<!-- include |\{\{udrusuWordmark\}\}|\/\*lessonAudio\*\//)
+ const scripts=[...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)]
+ assert.ok(scripts.length>=5)
+ for(const [,source] of scripts)assert.doesNotThrow(()=>new Function(source))
+ assert.ok(html.match(/class=udBrand/g)?.length>=5)
+ const css=[...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m=>m[1]).join('\n')
+ for(const [,token] of css.matchAll(/var\((--(?:ui-|brand-|control-)[\w-]+)/g)){
+  assert.ok(css.includes(token+':'),'Missing design token '+token)
+ }
+ assert.match(css,/\.night\{color-scheme:dark/)
+ assert.match(css,/prefers-reduced-motion:reduce/)
+})
+
+test('Book 1 assembles all lessons, exercises, references and vocabulary',async()=>{
+ const {assemble}=await import('./src/page.mjs')
+ const html=assemble()
+ const source=html.slice(html.indexOf('const categories='),html.indexOf('function arabicAnswer'))
+ const {course,words,outlines,extracts,meanings}=new Function(source+'\nreturn {course,words,outlines,extracts,meanings}')()
+ assert.equal(outlines.length,23)
+ assert.equal(course.length,92)
+ assert.equal(extracts.length,92)
+ assert.equal(meanings.length,92)
+ assert.ok(words.length>=326)
+ for(const [i,set] of course.entries()){
+  assert.equal(set[6].length,6,'Exercise count in set '+(i+1))
+  assert.ok(set[0]&&set[2]&&set[3]&&set[5]&&extracts[i][1]&&meanings[i].length,'Missing content for set '+(i+1))
+ }
+})
+
+test('Qur’an links, verse references and coverage follow completed sets',async()=>{
+ const {assemble}=await import('./src/page.mjs')
+ const html=assemble()
+ const source=html.slice(html.indexOf('const qIndex='),html.indexOf('function qParts('))
+ const {chapters,qIndex,qStats,verseRef}=new Function(source+';return {chapters,qIndex,qStats,verseRef}')()
+ assert.equal(chapters.length,7)
+ assert.equal(qIndex.total,77429)
+ assert.equal(qStats({}).count,0)
+ const progress={}
+ for(let i=0;i<92;i++){
+  const previous=qStats(progress)
+  progress[i]={best:6}
+  const current=qStats(progress)
+  assert.ok(current.count>=previous.count&&current.verses>=previous.verses)
+  assert.ok(current.verses<=6236&&current.count<=qIndex.total)
+  assert.equal(current.complete,Object.values(qIndex.ready).filter(n=>n<=i+1).length)
+ }
+ for(const [id,,lines] of chapters){
+  lines.forEach(([ar,tr,set],v)=>{
+   const ref=verseRef(id,v)
+   assert.equal(ar.split(' ').length,tr.split('|').length,ref)
+   assert.equal(ar.split(' ').length,qIndex.passages[ref].length,ref)
+   assert.ok(set>=0&&set<92)
+  })
+ }
+ assert.equal(verseRef(2,0),'2:255')
+ assert.equal(qIndex.passages['113:2'][0],15)
+ assert.equal(qIndex.passages['2:255'][19],4)
+})
+
+test('practice follows completed sets, recorded files, word familiarity and specific errors',async()=>{
+ const {page,lessonAudio}=await import('./server.mjs')
+ const html=await page().text()
+ const source=html.slice(html.indexOf('const categories='),html.indexOf('function arabicAnswer'))
+ const skills=html.slice(html.indexOf('function adaptive(text)'),html.indexOf('function weekSummary('))
+ const feedback=html.slice(html.indexOf('const contrastNotes='),html.indexOf('function notebookFeedback'))
+ const cards={},saved={}
+ const api=new Function('cards','saved',source+'\n'+feedback+'\n'+skills+`
+ const record=k=>cards[k]||{level:0}
+ const clean=x=>x.replace(/[ً-ْٰـ]/g,'')
+ const ids=()=>words.map((_,i)=>i).filter(i=>saved[words[i].set])
+ const shuffle=a=>[...a].reverse()
+ const task=(set,kind,prompt,a,b,reason)=>({set,kind,prompt,a,b,reason})
+ const mastery=i=>record('w'+i).level>=3&&record('r'+i).level>=2
+ const num=i=>String(i+1).padStart(2,'0')
+ const lessonClips=new Set(${JSON.stringify([...lessonAudio])})
+ const wordPath=i=>'/audio/lesson-'+num(words[i].unit)+'/word-'+num(i)+'.mp3'
+ const isolateArabic=s=>s
+ return {words,wordPath,adaptive,transformTasks,listeningTasks,vocalTasks,explainChoice}`)(cards,saved)
+ assert.equal(api.transformTasks().length,0)
+ assert.equal(api.listeningTasks().length,0)
+ saved[0]={best:6}
+ assert.equal(api.adaptive('قَلَمٌ'),'قَلَمٌ')
+ cards.w2={level:1}
+ assert.equal(api.adaptive('قَلَمٌ'),'قلمٌ')
+ cards.w2.level=3;cards.r2={level:2}
+ assert.equal(api.adaptive('قَلَمٌ'),'قلم')
+ cards.r2.missed=true
+ assert.equal(api.adaptive('قَلَمٌ'),'قَلَمٌ')
+ assert.match(api.explainChoice('فِي بَيْتٌ','فِي بَيْتٍ'),/below/)
+ assert.match(api.explainChoice('فِي الْبَيْتِ','فِي بَيْتٍ'),/article/)
+ for(let i=0;i<92;i++)saved[i]={best:6}
+ for(const t of api.transformTasks()){
+  const target=t.b.split(' '),other=t.alt.split(' ')
+  assert.equal(target.length,t.a.split(' ').length)
+  target.forEach((w,i)=>assert.notEqual(w,other[i]))
+ }
+ assert.ok(api.vocalTasks().length)
+ assert.ok(lessonAudio.size>=246)
+ for(let i=0;i<246;i++)assert.ok(lessonAudio.has(api.wordPath(i)))
+ const audio=api.listeningTasks()
+ assert.deepEqual(new Set(audio.map(t=>t.kind)),new Set(['select','recognize','recall','tiles']))
+ for(const t of audio)assert.ok(lessonAudio.has(api.wordPath(t.audioId)))
+})
+
+test('grammar review separates vocabulary, limits same-day gains and prioritizes misses',async()=>{
+ const {assemble}=await import('./src/page.mjs')
+ const {topics,weekSummary}=await import('./src/learning/week.mjs')
+ const html=assemble()
+ const code=html.slice(html.indexOf('const topicOf='),html.indexOf('state.journal??='))
+ let day=Date.UTC(2026,11,21)/86400000
+ const state={}
+ const t=new Function('state','today','topics',`
+ const saved={0:true,16:true},acct={active:true},record=()=>({due:today()})
+ ${code}
+ return {evidence,priorities,topicOf}`)(state,()=>day,topics)
+ for(let i=0;i<92;i++)assert.ok(t.topicOf(i)>=0)
+ t.evidence(16,'word',true,'',false)
+ assert.equal(Object.keys(state.concepts).length,0)
+ t.evidence(16,'first',true)
+ t.evidence(16,'second',true)
+ const c=state.concepts[t.topicOf(16)]
+ assert.equal(c.due,day+1)
+ day++
+ t.evidence(16,'third',true)
+ assert.equal(c.due,day+3)
+ const r=weekSummary(day-1,state.days,{'Mon Dec 21 2026':180})
+ assert.equal(r.active,2)
+ assert.equal(r.minutes,3)
+ assert.equal(r.answers,4)
+ assert.deepEqual(r.strong,[t.topicOf(16)])
+ t.evidence(16,'third',false)
+ assert.equal(c.due,day)
+ assert.equal(t.priorities()[0].focus,16)
+})
+
+test('Book 1 final samples all parts and keeps the final three lessons in focus',async()=>{
+ const {page}=await import('./server.mjs')
+ const html=await page().text()
+ const extract=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b))
+ const source=extract('const categories=','function arabicAnswer')+
+  extract('const checkpoints=[','const roman=')+
+  extract('const task=(set,kind','let run=[],pos=')
+ const generate=new Function('state','shuffle',source+'\nreturn exam(6)')
+ for(let tries=0;tries<4;tries++){
+  const tasks=generate({tests:{6:{tries}}},a=>tries<2?[...a].reverse():[...a])
+  assert.equal(new Set(tasks.map(t=>t.set)).size,20)
+  assert.deepEqual([0,1,2,3,4,5].map(j=>tasks.filter(t=>Math.floor(t.set/16)===j).length),[2,3,3,3,3,6])
+  for(const lesson of [20,21,22])assert.equal(tasks.filter(t=>Math.floor(t.set/4)===lesson).length,2)
+  assert.ok(tasks.every(t=>t.prompt&&t.reason&&t.b))
+ }
 })

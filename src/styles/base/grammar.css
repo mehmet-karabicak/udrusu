@@ -1,0 +1,13 @@
+
+#topics .overview{grid-column:1/-1;padding:28px 0 4px}
+#topics .overview h2{margin:7px 0;font-size:30px}
+#topics .overview p{font-size:17px;line-height:1.6;max-width:720px;margin:0 0 10px}
+.overview [lang=ar]{width:fit-content}
+#bank{box-sizing:border-box;width:min(680px,94vw);max-height:86dvh;border:none;border-radius:24px;background:#faf9f4;color:#193932;padding:24px;text-align:left}
+#bank::backdrop{background:#0c292672}
+#bank input,#bank select{min-height:46px;background:white;border:1px solid #ccd9d1;padding:10px;border-radius:12px;min-width:0;font:inherit;color:inherit}
+#bank .filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 22px}
+#bank h2{margin:8px 0}
+#bank h3{font:600 15px var(--ui-body);color:#336558;margin:24px 0 8px}
+.wordrow{display:grid;grid-template-columns:42% 1fr;gap:20px;align-items:center;border-bottom:1px solid #dedfd6;padding:12px 0}
+@media(max-width:650px){#front nav{flex-wrap:wrap}#front .banklink{margin:0;padding:9px}#bank{padding:16px}.wordrow{gap:12px}}

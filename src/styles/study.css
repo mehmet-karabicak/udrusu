@@ -1,0 +1,56 @@
+#front nav #brand,#rail header,#studyHome,#front.visitor footer strong{display:inline-flex;align-items:center;gap:.28em}
+#studyHome{padding-top:0}
+.udBrand::before,#front.visitor footer strong::before{content:"";display:inline-block;flex:none;width:1em;height:1em;background:var(--seal) center/contain no-repeat}
+/* Study surfaces share the entrance palette, with quieter reading pages. */
+body{--ink:var(--ui-pine);--vellum:var(--ui-paper);--rule:var(--ui-rule);--brass:var(--ui-gilt);--arabic:Amiri,'Segoe UI',Arial;background:var(--ui-canvas)}
+#account,#studio{color:var(--ink);background:var(--ui-sheet);border-radius:10px;border-top:4px solid var(--brass)}
+#account::backdrop,#studio::backdrop{background:#0b2522aa}
+#account .top,#studio .cap{background:var(--ui-sheet);border-bottom:1px solid var(--rule)}
+#account .top small,#studio .cap small{display:flex;align-items:center;gap:10px;letter-spacing:.05em;color:#715323}
+#hub .afnext:before{content:'';width:24px;height:24px;flex:none;background:center/contain no-repeat var(--seal)}
+#account #accountTitle,#studio h1,#studio .gpage h2{font-family:Newsreader,Georgia;font-weight:500;color:var(--ink)}
+#account #accountTitle{margin:28px 0 16px;line-height:1.15}
+#account .setup .option{border:0;border-top:1px solid var(--rule);margin:0;padding:14px 10px;border-radius:0;background:transparent}
+#account .setup .option:has(input:checked){background:#eaf0e7;box-shadow:inset 3px 0 #285748}
+#account .setup .option:hover{background:#f5efde}
+#account .setup .option:focus-within{outline:2px solid #946d2a;outline-offset:-2px}
+#account .stepMeter i{background:#e6ddc7;border-radius:0}
+#account .stepMeter .lit{background:#99732f}
+#account :is(.prev,.plan),#studio .pitfall{background:#f4eedf;border-radius:3px;border-inline-start:3px solid #b4975d}
+#account :is(input:not([type=radio],[type=range]),select),#studio :is(input,select){border-radius:var(--control-radius);border-color:#b9bfaf}
+#account button.go,#front:not(.visitor) button.go,#desk button.go,#studio button.go,#studyBar button,#front:not(.visitor) nav button{border-radius:var(--control-radius)}
+#front:not(.visitor) nav,#studyBar{border-bottom:1px solid var(--rule)}
+#front:not(.visitor) #brand:after{content:"اُدْرُسُوا";font:27px/1.6 Amiri;color:#896626;border-left:1px solid var(--rule);padding-left:13px;direction:rtl}
+#hub .afwelcome{padding:clamp(26px,4vw,54px) 0 14px}
+#hub .afwelcome h1{font-size:clamp(34px,4.3vw,60px);line-height:1.13}
+#hub .dayBox{background:transparent;border:0;border-radius:0;text-align:left}
+#hub .afdash{gap:0;border-block:1px solid var(--rule)}
+#hub .afnext,#hub .afstats{border-radius:0;border:none;padding:clamp(24px,3vw,42px)}
+#hub .afnext{background:var(--ink);position:relative;color:var(--vellum)}
+#desk .exerciseTools{display:flex;align-items:center;gap:4px}
+#desk .exerciseTools button{background:transparent;display:inline-flex;align-items:center;justify-content:center;color:inherit;font:inherit;min-width:40px;min-height:42px;padding:0 6px;border:0;box-shadow:none;white-space:nowrap}
+#desk .exerciseTools svg{width:19px}
+#desk .exerciseTools button:last-child{padding-right:0}
+.resetPrompt{width:min(400px,90vw);padding:26px;border:1px solid var(--rule);border-radius:14px;background:var(--ui-canvas);color:#15352d}
+.resetPrompt::backdrop{background:#061e19a6}
+.resetPrompt h2{font:500 32px Newsreader,serif;margin:0}
+.resetPrompt p{font-size:17px;line-height:1.55;margin:16px 0 24px}
+.resetPrompt form div{display:flex;align-items:center;justify-content:space-between}
+.resetPrompt button{font-size:16px;padding:12px 16px;color:inherit}
+.resetPrompt button.go{background:#164c41;color:white}
+.night .resetPrompt{background:var(--panel);color:var(--text);border-color:var(--line)}
+.night .resetPrompt button.go{background:var(--gold);color:var(--page)}
+@media(max-width:420px){#desk>nav:has(.exerciseTools){padding:4px 0;flex-wrap:wrap;gap:2px}}
+
+#desk .setAward{position:relative;display:flex;align-items:center;justify-content:center;gap:18px;height:96px;margin:0 0 20px;pointer-events:none;isolation:isolate;color:#aa7928}
+.night #desk .setAward{color:var(--gold)}
+.setAward .awardSeal{position:relative;width:70px;height:70px;background:var(--seal) center/82% no-repeat;z-index:1}
+.setAward .awardLine{height:1px;flex:1;background:linear-gradient(90deg,transparent,currentColor);transform-origin:right}
+.setAward .awardLine:last-of-type{background:linear-gradient(90deg,currentColor,transparent);transform-origin:left}
+.setAward i{position:absolute;background:currentColor;mask:var(--seal) center/contain no-repeat}
+@media(prefers-reduced-motion:no-preference){
+ .setAward .awardSeal{animation:sealPress .67s cubic-bezier(.22,.72,.29,1) both}
+ .setAward .awardLine{animation:awardThread .75s .23s cubic-bezier(.12,.8,.3,1) backwards}
+ @keyframes sealPress{0%{opacity:0;transform:scale(1.8) rotate(-55deg)}35%{opacity:1;transform:scale(.84) rotate(4deg)}65%{transform:scale(1.07) rotate(-2deg)}100%{transform:none}}
+ @keyframes awardThread{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
