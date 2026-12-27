@@ -10,7 +10,7 @@ function openTutor(b){
 }
 function askBox(i,floating=false){
  if(!acct.active)return ''
- if(floating)return '<button type=button class=tutorBubble title="Ask Udrusu" aria-label="Ask Udrusu" aria-haspopup="dialog" onclick="H.openTutor(this)"><img alt="" src="/favicon.svg?v=kufic02i"><svg aria-hidden="true" viewBox="0 0 22 22"><path fill-rule="evenodd" d="M11 0a11 11 0 1 0 0 22a11 11 0 1 0 0-22 M7 6.6Q8.5 4.6 11 4.6C16 4.6 16 9 13 11Q11.8 12 11.8 13.4H9.5Q9.4 11 11.4 9.5C14 7.4 11 5.3 8.5 8.1Z M10.7 14.7a1.4 1.4 0 1 0 0 2.8a1.4 1.4 0 1 0 0-2.8"/></svg></button><dialog class="askBox tutorPanel" aria-label="Ask Udrusu" data-set="'+i+'"></dialog>'
+ if(floating)return '<button type=button class=tutorBubble title="Ask Udrusu" aria-label="Ask Udrusu" aria-haspopup="dialog" onclick="H.openTutor(this)"><img alt="" src="/favicon.svg?v=kufic02j"><svg aria-hidden="true" viewBox="0 0 22 22"><path fill-rule="evenodd" d="M11 0a11 11 0 1 0 0 22a11 11 0 1 0 0-22 M7 6.6Q8.5 4.6 11 4.6C16 4.6 16 9 13 11Q11.8 12 11.8 13.4H9.5Q9.4 11 11.4 9.5C14 7.4 11 5.3 8.5 8.1Z M10.7 14.7a1.4 1.4 0 1 0 0 2.8a1.4 1.4 0 1 0 0-2.8"/></svg></button><dialog class="askBox tutorPanel" aria-label="Ask Udrusu" data-set="'+i+'"></dialog>'
  return '<details class=askBox data-set="'+i+'" ontoggle="if(this.open&&!this.querySelector(\'form\'))H.askView(this,false)"><summary>Ask Udrusu</summary></details>'
 }
 function askView(box,source){
@@ -18,7 +18,7 @@ function askView(box,source){
  const ref=citationFor(extracts[i][0])[0]
  box.dataset.source=source?'1':'0'
  const floating=box.tagName==='DIALOG'
- const head=floating?'<header><img src="/favicon.svg?v=kufic02i" width="34" height="34" alt=""><strong tabindex=-1 style="outline:none">Ask Udrusu</strong><button type=button aria-label="Close tutor" onclick="this.closest(\'dialog\').close()">×</button></header>':'<summary>Ask Udrusu</summary>'
+ const head=floating?'<header><img src="/favicon.svg?v=kufic02j" width="34" height="34" alt=""><strong tabindex=-1 style="outline:none">Ask Udrusu</strong><button type=button aria-label="Close tutor" onclick="this.closest(\'dialog\').close()">×</button></header>':'<summary>Ask Udrusu</summary>'
  const tabs='<select aria-label="Choose a text" onchange="H.askView(this.closest(\'.askBox\'),this.selectedIndex===1)"><option>Set '+num(i)+' · Lesson example</option><option '+(source?'selected':'')+'>'+esc(ref)+'</option></select>'
  const actions=[source?'Language notes':'Grammar','Meaning','Seen before?']
  box.innerHTML=head+'<form onsubmit="event.preventDefault();H.askAnswer(this)">'+
