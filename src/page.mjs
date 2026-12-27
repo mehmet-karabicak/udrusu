@@ -2,17 +2,17 @@ import {readFileSync} from 'node:fs'
 import {join} from 'node:path'
 
 // Include paths come exclusively from the checked-in shell, never from a request.
-export function assemble(root = process.cwd()) {
+export function assemble(root = process.cwd(), adapt = (_, source) => source) {
   const read = path => readFileSync(join(root, path), 'utf8').replaceAll('\r\n', '\n')
   const html = read('Hala.app.html').replace(/<!-- include ([a-z0-9/-]+\.(?:mjs|js|css|html)) -->/g,
-    (_, path) => read('src/' + path).replace(/^export (?=function |const )/gm,'').replace(/\n$/, ''))
+    (_, path) => adapt(path, read('src/' + path)).replace(/^export (?=function |const )/gm,'').replace(/\n$/, ''))
   return html.replaceAll('{{udrusuWordmark}}', read('src/components/wordmark.html').trim())
 }
 
 // Production assets are immutable for the lifetime of a deployment.
 let deployedTemplate
-export function renderPage({hosted, lessonAudio}){
- let html=hosted ? (deployedTemplate ??= assemble()) : assemble()
+export function renderPage({hosted, lessonAudio, adapt}){
+ let html=hosted ? (deployedTemplate ??= assemble()) : assemble(process.cwd(), adapt)
  html=html.replace('/*lessonAudio*/[]',JSON.stringify([...lessonAudio]))
  if(hosted)html=html.replace('Local accounts don’t send email','We don’t send recovery emails').replace('Local accounts','Accounts')
  .replace('Your progress and study preferences stay on this computer.', 'Your account saves your progress and study preferences across devices.')

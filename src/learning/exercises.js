@@ -45,7 +45,6 @@ el('studyBar').classList.toggle('trialMode',!acct.active);el('lessonToggle').set
 el('menuToggle').setAttribute('aria-expanded','false')
 el('syllabus').innerHTML=acct.active?H.courseMap(true):''
 el('desk').innerHTML='<nav class=row><span>Lesson '+(1+Math.floor(lesson/4))+'　 /　 Set '+num(lesson)+'</span><span>'+Object.keys(saved).length+' of '+course.length+' complete</span></nav>'+(previewing?'<div class=previewNotice>Admin preview · Practice won’t be saved. <button onclick="grammar.home()">Exit preview ↗</button></div>':'')+'<section>'+content+'</section>'+H.askBox(lesson,true)
-
 if(exercise)exerciseTools()
 el('desk').scrollTo({top:0,behavior:'instant'})
 if(matchMedia('(min-width:801px)').matches){
@@ -71,13 +70,18 @@ q=course[lesson][6][queue[0]]
 let [kind,title,desc,text,answer,why,extra]=q,html='';if(title==='Choose the English translation')desc=desc.replace('Which English sentence matches this Arabic sentence? ','')
 desc=desc.replace(/___ ([\u0600-\u06ff]+)/g,'<bdi dir="rtl" lang="ar"><span class="blank"></span>$1</bdi>')
 picks=[];checked=false
-items=kind==='choice'?text:text.split(' ')
+items=kind==='choice'?text:text.split(kind==='match'?'|':' ')
 if(kind==='build'){
-items=shuffle(extra?[...items,extra]:items)
+items=shuffle(extra?items.concat(extra):items)
 if(items.join(' ')===text)items.reverse()
 html='<div class="tray line" dir=rtl id=placed></div>'
 }
-if(kind==='tag'){
+if(kind==='match'){
+ picks=items.map(()=>-1)
+ const order=shuffle(answer.map((_,i)=>i))
+ if(order.every((v,i)=>v===i))order.reverse()
+ html='<div class=afpairs>'+items.map((w,i)=>btn(w,'select('+i+',0)','ar')+btn(answer[order[i]],'select('+order[i]+',1)')).join('')+'</div>'
+}else if(kind==='tag'){
 picks=items.map(()=>-1)
 html=items.map((w,i)=>'<div class=annotate><div class=ar lang=ar>'+w+'</div>'+categories.map((c,k)=>btn(c,'select('+i+','+k+')')).join('')+'</div>').join('')
 }else if(kind==='type'){
@@ -85,7 +89,7 @@ html='<input dir=rtl lang=ar id=entry aria-label="Arabic answer" placeholder="�
 }else{
 html+='<div class="'+(kind==='choice'?'col':'tray')+'" '+(kind==='choice'?'':'dir=rtl')+'>'+items.map((w,i)=>btn(w,'select('+i+')','opt '+(/^[\u0600-\u06ff ]+$/.test(w)?'ar':''))).join('')+'</div>'
 }
-const labels={build:'Choose tiles in Arabic reading order. Leave one unused. Tap again to undo.',pick:'Select one word',choice:'Choose one answer',tag:'Choose one class per row',type:'Type or tap the letters below. Vowel marks are optional and checked if included.'}
+const labels={match:'Choose an item on the left, then its match on the right.',build:'Choose tiles in Arabic reading order. Tap again to undo.',pick:'Select one word',choice:'Choose one answer',tag:'Choose one class per row',type:'Type or tap the letters below. Vowel marks are optional and checked if included.'}
 shell('<div class=row><small>'+(attempts>=6?'Review':num(attempts)+' / 06')+'</small><div class=meter>'+course[lesson][6].map((_,i)=>'<i class="'+(i<6-queue.length?'fill':'')+'"></i>').join('')+'</div></div><h1>'+title+'</h1><div class="question '+kind+'">'+desc+'</div><div class=instruction>'+labels[kind]+'</div><div style="margin-top:16px" id=task>'+html+'</div>'+H.journalAction(lesson,'q'+queue[0],'Save exercise')+'<div role=status id=response></div><footer>'+(past.length?btn('← Back','browse(-1)'):'')+'<span id=statusText></span><button class=go id=submitAnswer disabled>Check answer</button></footer><details><summary>Review the rule</summary>'+notes()+usage()+'</details>',true)
 el('submitAnswer').onclick=check
 if(kind==='type'){el('entry').oninput=draw;el('entry').onkeydown=e=>{if(e.key==='Enter'&&!checked)el('submitAnswer').click()}}
@@ -94,7 +98,14 @@ draw()
 function draw(){
 let kind=q[0],ready=picks.length>0
 if(kind==='type')ready=el('entry').value.trim().length>0
-else if(kind==='tag'){
+else if(kind==='match'){
+ ready=!picks.includes(-1)
+ el('task').querySelectorAll('button').forEach((b,j)=>{
+ const pos=j%2?picks.indexOf(q[4].indexOf(b.textContent)):Math.floor(j/2)
+ b.dataset.pair=pos<0||picks[pos]<0?'':String(pos+1)
+ mark(b,!(j%2)&&picks.active===pos)
+ })
+}else if(kind==='tag'){
 ready=!picks.includes(-1)
 el('task').querySelectorAll('button').forEach((b,i)=>mark(b,picks[Math.floor(i/3)]===i%3))
 }else{
@@ -107,7 +118,10 @@ function mark(b,on){b.classList.toggle('chosen',on);b.setAttribute('aria-pressed
 function select(i,k){
 if(checked)return
 const origin=q[0]==='build'&&typeof matchMedia==='function'&&!matchMedia('(prefers-reduced-motion: reduce)').matches?el('task').querySelector('button[onclick="grammar.select('+i+')"]:not([hidden])')?.getBoundingClientRect():null
-if(q[0]==='tag')picks[i]=k
+if(q[0]==='match'){
+ if(!k){picks.active=i;picks[i]=-1}
+ else if(picks.active!=null){const old=picks.indexOf(i);if(old>=0)picks[old]=-1;picks[picks.active]=i;delete picks.active}
+}else if(q[0]==='tag')picks[i]=k
 else if(q[0]==='choice'||q[0]==='pick')picks=[i]
 else if(picks.includes(i))picks=picks.filter(j=>j!==i)
 else if(q[0]!=='build'||picks.length<q[3].split(' ').length)picks.push(i)
@@ -125,6 +139,7 @@ let e=el('entry');e.value=i<0?e.value.slice(0,-1):e.value+q[6][i];draw()
 function check(){
 if(checked){remember();cursor=past.length;let j=queue.shift();if(!correct)queue.push(j);attempts++;show();return}
 let [kind,,,text,a,why]=q,solution
+if(kind==='match'){correct=picks.every((v,i)=>v===i);solution=items.map((w,i)=>'<bdi>'+w+'</bdi> — '+a[i]).join(' · ')}
 if(kind==='choice'){correct=picks[0]===a;solution=items[a]}
 if(kind==='tag'){correct=picks.join()===a.join();solution=items.map((w,i)=>'<bdi>'+w+'</bdi> — '+categories[a[i]]).join(' · ')}
 if(kind==='build'){correct=picks.map(i=>items[i]).join(' ')===text;solution=text}

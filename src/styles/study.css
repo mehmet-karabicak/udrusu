@@ -54,3 +54,8 @@ body{--ink:var(--ui-pine);--vellum:var(--ui-paper);--rule:var(--ui-rule);--brass
  @keyframes sealPress{0%{opacity:0;transform:scale(1.8) rotate(-55deg)}35%{opacity:1;transform:scale(.84) rotate(4deg)}65%{transform:scale(1.07) rotate(-2deg)}100%{transform:none}}
  @keyframes awardThread{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 }
+
+#desk .afpairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#desk .afpairs button{position:relative;white-space:normal;min-width:0;padding:12px 24px;overflow-wrap:anywhere;border:1px solid var(--line,#c4d0c9);border-radius:8px}
+#desk .afpairs [data-pair]:not([data-pair=""]){background:#174b40;color:#fff8ed}
+#desk .afpairs [data-pair]:not([data-pair=""])::after{content:attr(data-pair);position:absolute;left:7px;top:6px;margin:0;background:none;padding:0;font:600 14px var(--ui-body);color:#f8d38a}

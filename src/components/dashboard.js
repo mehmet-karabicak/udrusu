@@ -10,7 +10,7 @@ if(i===0&&go!=='Resume exercise')go='Start first lesson'
 const tile=(label,n,fn)=>n?button('<strong>'+n+'</strong>'+label+' ↗',fn,'unit'):'<div class=unit><strong>0</strong>'+label+'</div>'
 const spoken=focus==='Speak Arabic',grammarGoal=focus==='Study grammar',prayer=focus==='Understand my Salah',had=focus==='Read hadith'
 const pick=list=>list[today()%list.length]
-const relevant=done.filter(k=>/^[a-z]/.test(extracts[k][0])===had)
+const relevant=done.filter(k=>extracts[k]&&/^[a-z]/.test(extracts[k][0])===had)
 const j=n?done[n-1]:0
 let feature=''
 if(prayer){
@@ -22,7 +22,7 @@ const [ar,en,src,hint,url]=pick(lines.slice(1))
 feature='<div class="afreading gold"><a target="_blank" rel="noopener" href="https://quran.com/'+url+'">'+src+' ↗</a><div class=arab dir=rtl lang=ar>'+ar.split(' ').map((w,k)=>'<button class=meaning data-gloss="'+(url==='1/2'?['All praise','belongs to Allah']:['You alone','we worship'])[k]+'">'+w+'</button>').join(' ')+'</div><details><summary>Translation</summary><div class=translated>'+en+'</div></details><details><summary>Grammar notes</summary><p>'+hint+' We’ll explore the grammar behind this in a later lesson.</p></details></div>'
 }else if(spoken||grammarGoal){
 feature='<div class="afreading personal"><small>'+(n?'From set '+num(j):'First lesson preview')+'</small><div class=arab dir=rtl lang=ar>'+acct.display(course[j][3])+'</div><details><summary>'+(spoken?'Check what you said':'Reveal the explanation')+'</summary>'+course[j][4]+(spoken?'':'<p>'+course[j][2]+'</p>')+'</details>'+(n?button(grammarGoal?'Practise this rule →':'Practise this set →','train('+j+')'):'')+'</div>'
-}else feature=highlight(relevant.length?pick(relevant):had?3:0).replace('From Set ',relevant.length?'From set ':'Preview · Set ')
+}else feature=highlight(relevant.length?pick(relevant):extracts.findIndex(x=>x&&/^[a-z]/.test(x[0])===had)).replace('From Set ',relevant.length?'From set ':'Preview · Set ')
 let message=prayer?'A line from al-Fātiḥah to reflect on in your next prayer.':spoken?'How would you say “'+course[j][4]+'” aloud? See if you can say it before reading the Arabic.':grammarGoal?'How do the words fit together in this example?':had?'A short hadith excerpt. Select a word to see what it means.':'A verse excerpt. Select a word to explore its meaning.'
 if(i<0&&state.attempts[-i])go='Resume checkpoint'
 const total=v.length+g.length+m.length

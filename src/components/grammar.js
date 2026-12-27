@@ -8,13 +8,13 @@ if(have.length)searchG(false)
 function searchG(reset=true){
 queryG=el('gfind').value;topicG=el('Topic').value;unitG=el('Unit').value
 const norm=x=>clean(x).normalize('NFD').replace(/[\u0300-\u036f\u0640\u0653-\u0655ʿʾ’]/g,'').replace(/idafa(h)?/g,'idafah')
-let matches=sets().filter(i=>(!topicG||guides[i][0]===topicG)&&(!unitG||Math.floor(i/4)==unitG)&&norm([...guides[i],...course[i].slice(0,6),extracts[i][1]].join(' ')).includes(norm(queryG)))
+let matches=sets().filter(i=>(!topicG||guides[i][0]===topicG)&&(!unitG||Math.floor(i/4)==unitG)&&norm([...guides[i],...course[i].slice(0,6),extracts[i]?.[1]].join(' ')).includes(norm(queryG)))
 el('glist').innerHTML=matches.map(i=>button('<div><small>Lesson '+(1+Math.floor(i/4))+' · Set '+num(i)+' · '+guides[i][0]+'</small><br><strong>'+guides[i][1]+'</strong></div>›','note('+i+')','afrow')).join('')||'<p>No matching notes yet. Only completed sets appear here.</p>'
  paginateShelf('grammar',null,reset)
 }
 function note(i){
 if(!saved[i])return library()
-libraryScreen('grammar/'+i,button('← All notes','library(false)')+'<div class=gpage><h2>'+guides[i][1]+'</h2>'+notes(i,course[i])+askBox(i)+journalAction(i,'rule','Save rule or selection')+'<div class=pitfall><strong>Common mix-up</strong><br>'+guides[i][4]+'</div>'+button('Practise this rule →','train('+i+')','go')+usage(i,true)+journalAction(i,'source','Save excerpt')+'</div>')
+libraryScreen('grammar/'+i,button('← All notes','library(false)')+'<div class=gpage><h2>'+guides[i][1]+'</h2>'+notes(i,course[i])+askBox(i)+journalAction(i,'rule','Save rule or selection')+'<div class=pitfall><strong>Common mix-up</strong><br>'+guides[i][4]+'</div>'+button('Practise this rule →','train('+i+')','go')+usage(i,true)+(extracts[i]?journalAction(i,'source','Save excerpt'):'')+'</div>')
 const tokens=el('studio').querySelectorAll('.citation .meaning')
 tokens.forEach(b=>{
  const explain=()=>{

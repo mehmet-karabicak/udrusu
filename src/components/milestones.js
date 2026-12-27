@@ -7,13 +7,17 @@ function rosette(index){
  return '<svg class=rosette aria-hidden=true viewBox="-52 -52 104 104" fill="none" stroke="currentColor" stroke-width="1.45"><circle r="48"/>'+ring+(index===6?'<circle r="40"/><g transform="scale(.79) rotate(11.25)">'+ring+'</g>':'')+'<path fill="currentColor" stroke="none" d="M0 -16L5 -11L12 -12L11 -5L16 0L11 5L12 12L5 11L0 16L-5 11L-12 12L-11 5L-16 0L-11 -5L-12 -12L-5 -11Z"/><circle r="5" stroke="none" fill="#143b33"/></svg>'
 }
 function courseMap(side=false){
- return previewMenu()+checkpoints.map(({end},i)=>{
+ const parts=checkpoints.slice()
+ if((parts.at(-1)?.end||0)<course.length)parts.push({end:course.length})
+ return previewMenu()+parts.map(({end},i)=>{
   const start=checkpoints[i-1]?.end||0,n=i+1
   const done=course.slice(start,end).filter((_,j)=>saved[start+j]).length
-  const range='Lessons '+(start/4+1)+'–'+end/4
+  const range=end-start===4?'Lesson '+end/4:'Lessons '+(start/4+1)+'–'+end/4
   const heading=side?'<div class=mapLabel>'+roman[n]+' · '+divisions[i]+'</div>':
    '<div class="mapHeading '+(passed(n)?'earned':'')+'">'+rosette(i)+'<div><small>Part '+roman[n]+' · '+range+'</small><h3>'+divisions[i]+'</h3></div><div class=mapCount>'+(passed(n)?'✓ Passed':done+' / '+(end-start)+' sets')+'</div></div>'
-  return heading+outlines.slice(start/4,end/4).map((_,k)=>outline(start/4+k,side)).join('')+(side?'':checkpoint(n))
+  const rows=outlines.slice(start/4,end/4).map((_,k)=>outline(start/4+k,side)).join('')
+  if(side)return '<details class="coursePart"'+(rows.includes('class="current"')?' open':'')+'><summary class="mapLabel">'+roman[n]+' · '+divisions[i]+'</summary>'+rows+'</details>'
+  return heading+rows+(checkpoints[i]?checkpoint(n):'')
  }).join('')
 }
 function graduated(){return complete(6)&&checkpoints.every((_,i)=>passed(i+1))}

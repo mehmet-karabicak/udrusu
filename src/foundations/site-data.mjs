@@ -1,0 +1,72 @@
+import foundations from './course.mjs'
+import {curriculum} from './engine.mjs'
+const {sets,lessons}=curriculum(foundations,{results:{}})
+const pitfalls=[
+ 'English adds “is” when translating this pattern. Looking for a third Arabic word can make you miss the complete thought.',
+ 'The topic is what we are discussing. The news can be a description or a noun.',
+ 'A star can be visible even if it is faint. Only مُنِيرٌ explicitly calls it bright.',
+ 'After the full stop the topic can change. Each description belongs to its own sentence.',
+ 'The article and tanwīn do not occur together on these nouns.',
+ 'Even when the next consonant doubles, the letter ل stays in the spelling.',
+ 'In وَالْقَمَرُ the opening alif stays in writing, even though you move straight from wa to l.',
+ 'Both people can know which door is meant even if neither has mentioned it before.',
+ 'In a definite label, the article belongs on the adjective too.',
+ 'An English translation with “is” needs the reporting pattern here.',
+ 'In “a new book”, the adjective is indefinite just like the noun. Both take tanwīn here.',
+ 'The difference between “the new book” and “The book is new” is the article on the adjective.',
+ 'الشَّمْسُ (the sun) is feminine even though it has no ة.',
+ 'A feminine adjective can give news or form part of a label. The article helps you tell which.',
+ 'The first letter of وَاسِعٌ belongs to the word itself.',
+ 'In النَّافِذَةُ الْمَفْتُوحَةُ وَاسِعَةٌ, الْمَفْتُوحَةُ is the naʿt. The khabar is وَاسِعَةٌ.'
+]
+pitfalls.push('فِي means “in”. عَلَى means “on”.','A preposition changes case without changing definiteness.','أَيْنَ does not make the noun majrūr.','After عَلَى, the adjective in الْمَكْتَبِ الْكَبِيرِ shares the final kasrah of the noun.')
+const clips={'بَيْتٌ':'02/word-16','فِي':'04/word-37','عَلَى':'04/word-38','مَكْتَبٌ':'04/word-39','حَقِيبَةٌ':'04/word-40','أَيْنَ':'04/word-41','يَدٌ':'06/word-71','حَمْزَةُ':'10/word-135','جَدِيدَةٌ':'09/word-101','كَبِيرٌ':'03/word-30','وَاسِعٌ':'21/word-288','قَلَمٌ':'01/word-03','جَدِيدٌ':'03/word-29','بَابٌ':'01/word-06','مَفْتُوحٌ':'03/word-27','مُغْلَقٌ':'03/word-28','كِتَابٌ':'01/word-02','الْكِتَابُ':'03/word-25','نَجْمٌ':'03/word-34','وَالشَّمْسُ':'03/word-36'}
+const words=[]
+for(const [set,s] of sets.entries())for(const [ar,en] of s.words){
+ if(words.some(w=>w.ar===ar))continue
+ const group=ar==='أَيْنَ'?'Questions':['فِي','عَلَى'].includes(ar)?'Prepositions':/genitive|preposition/.test(en)?'Grammar':/desk|bag|vessel|house|room|escape/.test(en)?'Nouns':/^وَ(?!اس)/.test(ar)?'Connectors':/^(masculine|feminine)$|topic|news|noun being described|adjective/.test(en)?'Grammar':/hand|Hamzah|lamp|\bpen\b|garden|book|moon|door|star|sun|window|courtyard/.test(en)?'Nouns':'Descriptions'
+ words.push({ar,en,group,set,unit:s.lesson-1,clip:clips[ar]?'/audio/lesson-'+clips[ar]+'.mp3':null})
+}
+function exercise(q,n){
+ const {kind,prompt,answer,why,options,pairs}=q
+ if(kind==='tiles')return ['build','Translate into Arabic',prompt,answer,null,why,options.slice(answer.split(' ').length)]
+ if(kind==='word')return ['pick','Find the word',prompt,options.join(' '),[options.indexOf(answer)],why]
+ if(kind==='match')return ['match',q.target==='pronunciation'?'Match the pronunciations':'Match the meanings',prompt,pairs.map(p=>p[0]).join('|'),pairs.map(p=>p[1]),why]
+ const choices=options.slice(1)
+ const i=(n*7+Math.floor(n/3)+1)%options.length
+ choices.splice(i,0,answer)
+ return ['choice',prompt.startsWith('What does')?'Read for meaning':'Choose the best answer',prompt,choices,i,why]
+}
+// Keep existing review card indices stable when adding the definite form.
+const added=['الْكِتَابُ','الْمِصْبَاحُ','قَلَمٌ','الْقَلَمُ','جَدِيدٌ','الْجَدِيدُ','الْحَدِيقَةُ','مَنْعُوتٌ','نَعْتٌ','يَدٌ','حَمْزَةُ','مُذَكَّرٌ','مُؤَنَّثٌ','نَافِذَةٌ','جَدِيدَةٌ','كَبِيرٌ','كَبِيرَةٌ','الْمَفْتُوحَةُ','الْمُغْلَقَةُ']
+const order=c=>['وَاسِعٌ','وَاسِعَةٌ','مَفْتُوحَةٌ','مُغْلَقَةٌ','ظَاهِرَةٌ'].indexOf(c.ar)
+words.sort((a,b)=>Number(a.set>=16)-Number(b.set>=16)||(a.set===13&&b.set===13&&order(a)>=0&&order(b)>=0?order(a)-order(b):added.indexOf(a.ar)-added.indexOf(b.ar)))
+const firstClips={'الْقَمَرُ':'moon','النَّجْمُ':'star','مُنِيرٌ':'bright','مَحْجُوبٌ':'hidden','اللَّهُ':'allah'}
+words.push({ar:'اللَّهُ',en:'Allah',set:0,unit:0,group:'Names'})
+for(const word of words)if(firstClips[word.ar])word.clip='/audio/foundations/'+firstClips[word.ar]+'.mp3'
+const guides=sets.map((s,i)=>[lessons[s.lesson-1].title,s.title,null,null,pitfalls[i]])
+const course=sets.map((s,i)=>[s.title,s.intro,s.intro,s.example,s.translation,s.rule,s.questions.map((q,k)=>exercise(q,i*6+k))])
+const outlines=lessons.map(l=>[l.title,l.sets[0].intro,l.sets[0].example,l.sets[0].translation])
+const topics=lessons.map(l=>[l.title,...l.sets.map(s=>s.number)])
+// Only flag an unexplained form in the excerpt itself. Omit general previews.
+const later={
+ switch:'هُوَ means “it” here. English supplies “is” after it. Lesson 7 explores how this pronoun refers back to something already mentioned.',
+ label:'In Set 7, وَ meant “and”. Here it introduces an oath and means “by”. It gives الْكِتَابِ a final kasrah, the short “i” vowel, and الْمُبِينِ takes the same ending. We’ll study this use of وَ when we cover oaths.',
+ news:'You might recognise the letters ال in الصَّلَاةُ but hear a doubled ṣ instead of an l. Set 6 explains that sound. In Set 7, you’ll see how وَ joins this part of the hadith to what came before it.',
+ gender:'In وَالشَّمْسِ, the first وَ means “by” and introduces an oath. In وَضُحَاهَا, the second وَ means “and” and joins the sun to its brightness. We’ll study oaths later. Lesson 7 will cover pronoun endings like هَا (“its”).',
+ agreement:'Both words end in the sound “in” here. In Lesson 5, you’ll learn how فِي affects the ending of the noun that follows it. The description follows that change too.'
+}
+const extracts=sets.map(({source,id})=>{
+ if(!source)return null
+ const [name,,ar,,en,note]=source
+ return [name.startsWith('Qur')?name.split(' ')[1]:'muslim:223',ar,en,[note,later[id]].filter(Boolean)]
+})
+const meanings=sets.map(s=>s.source?.[3].split('|')||[])
+const links=Object.fromEntries(sets.flatMap((s,i)=>s.source?[[extracts[i][0],s.source.slice(0,2)]]:[]))
+const assessment=foundations.parts[0].assessment
+const checkpoints=[{end:foundations.parts[0].lessons.flatMap(l=>l.sets).length,title:assessment.title,pass:assessment.pass,size:assessment.questions.length}]
+const divisions=foundations.parts.map(p=>p.title)
+export const data={course,words,outlines,guides,topics,extracts,meanings,links,assessment,checkpoints,divisions}
+export const id=foundations.id
+
+

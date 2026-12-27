@@ -28,7 +28,7 @@ function review(tab=practiceTab){
   if(available)cards.push(row('Grammar progress','Review by topic','strengths()'))
  }else if(tab===1&&available){
   for(const [key,name,desc] of [
-   ['match','Match the pairs','Arabic and English'],['vowel','Final vowels','Choose the ending'],
+   ['match','Match the pairs','Connect related items'],['vowel','Final vowels','Choose the ending'],
    ['fix','Find the error','Correct a sentence'],['change','Rewrite from memory','Practise sentence patterns'],
    ['write','Write in Arabic','Translate from memory']]){
    if(key==='write'||special.some(t=>t.kind===key&&saved[t.set]))cards.push(drillRow(name,desc,key))

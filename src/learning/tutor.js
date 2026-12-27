@@ -15,11 +15,11 @@ function askBox(i,floating=false){
 }
 function askView(box,source){
  const i=Number(box.dataset.set),[text]=tutorSources(i,source)
- const ref=citationFor(extracts[i][0])[0]
+ const ref=extracts[i]&&citationFor(extracts[i][0])[0]
  box.dataset.source=source?'1':'0'
  const floating=box.tagName==='DIALOG'
  const head=floating?'<header><img src="/favicon.svg?v=kufic02m" width="34" height="34" alt=""><strong tabindex=-1 style="outline:none">Ask Udrusu</strong><button type=button aria-label="Close tutor" onclick="this.closest(\'dialog\').close()">×</button></header>':'<summary>Ask Udrusu</summary>'
- const tabs='<select aria-label="Choose a text" onchange="H.askView(this.closest(\'.askBox\'),this.selectedIndex===1)"><option>Set '+num(i)+' · Lesson example</option><option '+(source?'selected':'')+'>'+esc(ref)+'</option></select>'
+ const tabs=!ref?'<small>Set '+num(i)+' · Lesson example</small>':'<select aria-label="Choose a text" onchange="H.askView(this.closest(\'.askBox\'),this.selectedIndex===1)"><option>Set '+num(i)+' · Lesson example</option><option '+(source?'selected':'')+'>'+esc(ref)+'</option></select>'
  const actions=[source?'Language notes':'Grammar','Meaning','Seen before?']
  box.innerHTML=head+'<form onsubmit="event.preventDefault();H.askAnswer(this)">'+
  '<div class=askScroll>'+tabs+

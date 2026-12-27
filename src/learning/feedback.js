@@ -53,6 +53,7 @@ function explainChoice(given,target){
  return 'At word '+(i+1)+', you chose '+quote(x)+(meaning?' (“'+quote(meaning)+'”)':'')+'. This sentence needs '+quote(y)+'.'
 }
 function notebookFeedback(kind,solution){
+ if(kind==='match')return ''
  const answer=kind==='type'?el('entry').value.trim():picks.map(i=>items[i]).join(' ')
  return explainChoice(answer,solution)
 }

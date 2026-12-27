@@ -19,6 +19,7 @@ function exerciseTask(set,n){
 const e={set,n}
 const [kind,title,prompt,text,a,why,extra]=course[e.set][6][e.n]
 let t=task(e.set,kind==='build'||kind==='type'?'write':'select',prompt,null,text,why)
+if(kind==='match')return task(set,'match',prompt,text,a.join('|'),why)
 if(kind==='build')t.prompt='Write the Arabic translation. '+prompt.replace(/<\/?span[^>]*>/g,' ').trim()
 if(kind==='choice'){const parts=prompt.split('<bdi dir="rtl" lang="ar">');if(parts[1]){t.prompt=parts[0];t.a=parts[1].split('<')[0]}t.options=shuffle(text);t.b=text[a]}
 if(kind==='type')t.b=course[e.set][6][e.n][7]||text

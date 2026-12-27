@@ -13,8 +13,8 @@ else if(k==='tiles'){
  placed=[]
  body='<p>Choose the tiles in order, leaving one unused. Tap a tile again to return it.</p><div class=cpTiles id=cpBuilt dir=rtl lang=ar></div><div class=cpTiles id=cpPool dir=rtl lang=ar></div>'
 }else if(k==='match'){
-matchOrder=shuffle([0,1,2]);if(matchOrder.every((x,i)=>x===i))matchOrder.reverse()
-body='<div class=afpairs>'+t.a.split('|').map((a,i)=>button(a,'pair('+i+',0)','arab')+button(t.b.split('|')[matchOrder[i]],'pair('+i+',1)')).join('')+'</div><p id=pairInfo>Choose Arabic, then English. Select a pair again to change it.</p>'
+matchOrder=shuffle(t.a.split('|').map((_,i)=>i));if(matchOrder.every((x,i)=>x===i))matchOrder.reverse()
+body='<div class=afpairs>'+t.a.split('|').map((a,i)=>button(a,'pair('+i+',0)','arab')+button(t.b.split('|')[matchOrder[i]],'pair('+i+',1)')).join('')+'</div><p id=pairInfo>Choose an item on the left, then its match on the right. Select a pair again to change it.</p>'
 }else if(spacing){body=''}else if(k==='fix'){
 body='<p>Write the corrected sentence below.</p><div class="arab fixWords" dir="rtl" lang="ar">'+esc(t.a)+'</div>'
 }else if(t.a)body=arabic(t.a)
@@ -73,7 +73,7 @@ if(t.kind==='tiles'||t.kind==='transform'){
  return grade(given===t.b,explainChoice(given,t.b))
 }
 if(t.kind==='vocal')return grade(e.value.trim().normalize()===t.b.normalize(),explainChoice(e.value,t.b))
-if(t.kind==='match'&&matchMap.filter(x=>x!==undefined).length===3)return grade(matchMap.every((n,i)=>matchOrder[n]===i))
+if(t.kind==='match'&&matchMap.filter(x=>x!==undefined).length===matchOrder.length)return grade(matchMap.every((n,i)=>matchOrder[n]===i))
 if(!e||!e.value.trim()){el('outAF').textContent=t.kind==='fix'?'Type the corrected sentence in the answer box first.':'Complete the task above before checking.';if(e)e.focus();return}
 grade(arabicAnswer(e.value,t.b),explainChoice(e.value,t.b))
 }
@@ -117,9 +117,9 @@ function finishCheckpoint(){
  const right=run.length-fail.length
  const c=state.tests[test]||{}
  const marks=state.attempts[test].marks
- bookCelebration=test===6&&!c.passed&&right>=16
+ bookCelebration=test===6&&!c.passed&&right>=(checkpoints[test-1].pass??16)
  delete state.attempts[test]
- state.tests[test]={history:reports(c),passed:c.passed||right>=16,best:Math.max(c.best||0,right),tries:(c.tries||0)+1,failed:fail,report:{sets:run.map(t=>t.set),marks,date:Date.now()}}
+ state.tests[test]={history:reports(c),passed:c.passed||right>=(checkpoints[test-1].pass??16),best:Math.max(c.best||0,right),tries:(c.tries||0)+1,failed:fail,report:{sets:run.map(t=>t.set),marks,date:Date.now()}}
 }
 function results(){
 let right=run.length-fail.length,extra=''

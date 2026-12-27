@@ -16,7 +16,7 @@ function dashboardNotes(i,tips){
  }
  const explanation=i===4?'The double vowel mark on <bdi lang=ar>رَجْعٌ</bdi> helps you recognise “a return”. The adjective <bdi lang=ar>بَعِيدٌ</bdi> (“far-fetched”) has the same ending because it describes that return.':tips[1]
  const timeless=text=>text.split(/(?<=[.!?])\s+/).filter(line=>!/(?:you’ll|we’ll|you will|we will|later|next (?:set|lesson)|(?:set|lesson)\s+\d+)/i.test(line)).join(' ')
- const notes=[timeless(tips[0]),timeless(explanation)].filter(Boolean)
+ const notes=[timeless(tips[0]),timeless(explanation||'')].filter(Boolean)
  return notes.map(note=>'<p>'+note+'</p>').join('')+([...refs.values()].join('')|| (saved[i]?button('Review Set '+num(i)+' →','note('+i+')','relatedNote'):''))
 }
 function highlight(i){
