@@ -20,7 +20,7 @@ function publicPricing(){
  <h2>$0</h2>
  <p>Work through the course at your own pace. Save your progress and review words and rules as they come due.</p>
  ${btn('Create a free account →','auth()','go')}</div>
- <div class="pricePlus"><small><img src="/favicon.svg?v=kufic02j" width="21" height="21" alt="">Premium</small>
+ <div class="pricePlus"><small><img src="/favicon.svg?v=kufic02k" width="21" height="21" alt="">Premium</small>
  <h2>${money(prices.monthly)} <span>/ month</span></h2>
  <p>Get more help from Ask Udrusu, practise your weakest topics and track your progress each week.</p>
  <div class="yearPrice"><strong>${money(prices.annual)} / year</strong> · ${money(prices.annual/12)} a month <b>Save ${saving}%</b></div>

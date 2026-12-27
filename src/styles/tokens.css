@@ -33,7 +33,7 @@
   --brand-edge: max(5vw, (100vw - var(--ui-width))/2);
   --brand-size: 34px;
   --nav-pad: 16px;
-  --seal: url("/favicon.svg?v=kufic02j");
+  --seal: url("/favicon.svg?v=kufic02k");
   --ui-transition: .15s;
   --ui-arrival: 185ms;
 }

@@ -64,7 +64,7 @@
 }
 #memberPage .premiumIdentity:before{
  content:"";position:absolute;z-index:-1;pointer-events:none;height:190%;aspect-ratio:1;right:6%;top:50%;transform:translate(50%,-50%);
- background:url('/favicon.svg?v=kufic02j') center/contain no-repeat;opacity:.078
+ background:url('/favicon.svg?v=kufic02k') center/contain no-repeat;opacity:.078
 }
 #memberPage .premiumIdentity>div{min-width:0;overflow-wrap:anywhere}
 #memberPage .premiumMark,#memberPage .premiumPlan{
@@ -76,7 +76,7 @@
  padding:6px 14px 6px 10px;border-radius:4px;box-shadow:inset 0 0 0 1px #ffdf91
 }
 #memberPage :is(.premiumMark,.premiumPlan):before{
- content:"";width:22px;height:22px;mask:url('/favicon.svg?v=kufic02j') center/contain no-repeat;background:currentColor
+ content:"";width:22px;height:22px;mask:url('/favicon.svg?v=kufic02k') center/contain no-repeat;background:currentColor
 }
 #memberPage .premiumPlan:before{background:#b88936}
 .night #memberPage .premiumPlan:before{background:#efcf8c}
