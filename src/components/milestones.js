@@ -70,7 +70,7 @@ async function bookPDF(report){
  if(!graduated())return
  try{
   const stamp=new Image(),medal=new Image()
-  stamp.src='/favicon.svg?v=stamp1'
+  stamp.src='/favicon.svg?v=kufic02i'
   const svg=rosette(6).replace('<svg class=rosette aria-hidden=true','<svg xmlns="http://www.w3.org/2000/svg" width="520" height="520"').replaceAll('currentColor','#ae8131')
   medal.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
   await Promise.all([stamp.decode(),medal.decode(),document.fonts.ready])

@@ -3,7 +3,7 @@ function stampFlight(){
  layer.className='stampFlight'
  layer.setAttribute('aria-hidden','true')
  const w=innerWidth,h=innerHeight,small=w<650,size=Math.min(w*.18,h*.14,116)
- const star='/favicon.svg?v=stamp1'
+ const star='/favicon.svg?v=kufic02i'
  const paths=[
  'M-10 68 C20 70 19 5 50 49 S85 103 111 36',
  'M106 18 C69 4 85 96 50 49 S12 31 -9 57',
@@ -22,6 +22,7 @@ function stampFlight(){
  document.body.append(layer)
  const seal=layer.querySelector('.flightSeal')
  seal.style.width=size+'px'
+ layer.querySelector('svg').style.maskImage='radial-gradient(circle at 50% 49%,transparent '+size*.72+'px,black '+size*.96+'px)'
  const play=(node,frames,duration,delay=0)=>node.animate(frames,{duration:duration*scale,delay:delay*scale,fill:'both'})
  const fade=play(layer,[{opacity:0},{opacity:1,offset:180/2200},{opacity:1,offset:.72},{opacity:0}],1700)
  fade.onfinish=()=>layer.remove()

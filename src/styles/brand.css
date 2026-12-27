@@ -8,3 +8,5 @@ body.studying #studyBar,#front#front>nav,#memberPage>nav,#studio.cpPage>.cap{pad
 #chapter #syllabus .previewMenu{margin-top:14px}
 .inlineAr{display:inline-block;max-width:100%;padding-inline:.14em;font-family:var(--ui-arabic)}
 @media(max-width:480px){#studio.cpPage .cap small{flex-direction:column;align-items:flex-start;gap:4px;padding-top:8px}}
+
+html:not(.night) :is(#front:not(.visitor)>nav,#studyBar,#memberPage>nav,#studio>.cap) .udBrand::before{background:#996e21;mask:var(--seal) center/contain no-repeat}

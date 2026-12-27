@@ -122,7 +122,7 @@ async function exportNotes(unit){
  if(!await acct.authorize('exports'))return
  try{
  const pages=[],stamp=new Image()
- stamp.src='/favicon.svg?v=stamp1'
+ stamp.src='/favicon.svg?v=kufic02i'
  await Promise.all([stamp.decode(),document.fonts.ready])
  let ctx,y
  function page(){
