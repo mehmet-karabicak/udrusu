@@ -3,7 +3,7 @@ function stampFlight(){
  layer.className='stampFlight'
  layer.setAttribute('aria-hidden','true')
  const w=innerWidth,h=innerHeight,small=w<650,size=Math.min(w*.18,h*.14,116)
- const star='/favicon.svg?v=kufic02k'
+ const star='/favicon.svg?v=kufic02m'
  const paths=[
  'M-10 68 C20 70 19 5 50 49 S85 103 111 36',
  'M106 18 C69 4 85 96 50 49 S12 31 -9 57',

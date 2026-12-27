@@ -133,7 +133,7 @@ if(practiceTest){
  return
 }
 const flash=run.every(t=>t.kind==='flash')
-panel(mode,'<div class=practiceSummary><img src="/favicon.svg?v=kufic02k" width="62" height="62" alt=""><small>Session complete</small><h1>'+right+' of '+run.length+(flash?' remembered':' correct')+'</h1><p>'+(fail.length?fail.length+(fail.length===1?' item':' items')+' to revisit.':flash?'You remembered every card.':'All answers correct.')+'</p><div>'+button(libraryReturn?'Back to '+shelves[libraryReturn.split('/')[0]]:'Back to practice','backToLibrary()',fail.length?'':'go')+(fail.length?button(flash?'Repeat missed cards':'Practise mistakes','retry()','go'):'')+'</div></div>',true)
+panel(mode,'<div class=practiceSummary><img src="/favicon.svg?v=kufic02m" width="62" height="62" alt=""><small>Session complete</small><h1>'+right+' of '+run.length+(flash?' remembered':' correct')+'</h1><p>'+(fail.length?fail.length+(fail.length===1?' item':' items')+' to revisit.':flash?'You remembered every card.':'All answers correct.')+'</p><div>'+button(libraryReturn?'Back to '+shelves[libraryReturn.split('/')[0]]:'Back to practice','backToLibrary()',fail.length?'':'go')+(fail.length?button(flash?'Repeat missed cards':'Practise mistakes','retry()','go'):'')+'</div></div>',true)
 practiceFrame('summary')
 }
 function retry(){start([...fail],'Targeted practice',0,practiceTest)}
