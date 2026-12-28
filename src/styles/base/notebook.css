@@ -82,3 +82,13 @@ body .go,#front nav .go{border-radius:32px;padding-inline:26px}
  #desk nav .sidebarToggle:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
  .sidebarToggle[aria-expanded=false] .railArrow{transform:translateX(31px) scaleX(-1)}
 }
+#chapter #syllabus .previewMenu select{background:transparent;border-color:#dabb8066}
+#chapter #syllabus .previewMenu option{background:#11332e;color:#fff}
+#chapter #syllabus .module button:is(.current,:hover){background:transparent!important;color:#ffda91!important;border-color:transparent!important}
+#chapter #syllabus .module button.current{box-shadow:inset 2px 0 #efc879;border-radius:0}
+:is(#chapter #syllabus,#front #topics) .module .seal.finished{
+ border:0;border-radius:0;background:#f7d386;mask:url('/favicon.svg') center/contain no-repeat
+}
+.setComplete{display:block;flex:none;width:7px;height:7px;transform:rotate(45deg);margin-inline: auto 4px;background:#f7d386}
+#front #topics .module .seal.finished,#topics .setComplete{background:#946719}
+.night #front #topics .module .seal.finished,.night #topics .setComplete{background:#f7d386}

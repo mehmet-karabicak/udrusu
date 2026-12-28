@@ -9,13 +9,13 @@ function previewMenu(){
 function outline(j,side=false){
 const start=j*4,ids=[start,start+1,start+2,start+3],done=ids.filter(i=>saved[i]).length
 const status=done===4?'Complete':done||ids.some(i=>started[i])?'In progress':'Not started'
-const sign='<span class="seal '+(done===4?'finished':status==='In progress'?'ongoing':'')+'" aria-label="'+status+'" title="'+status+'">'+(done===4?'✓':'')+'</span>'
+const sign='<span class="seal '+(done===4?'finished':status==='In progress'?'ongoing':'')+'" aria-label="'+status+'" title="'+status+'"></span>'
 const first=course.findIndex((_,i)=>!saved[i])
 const title=side?'Lesson '+(j+1):'<span class=lessonname><small>Lesson '+(j+1)+'</small>'+outlines[j][0]+'</span>'
 const open=side?expanded[j]:Math.floor(first/4)===j
 return '<details class=module '+(open?'open':'')+'><summary '+(side?'onclick="grammar.fold('+j+',this)"':'')+'>'+sign+title+'<span class=count>'+(side?'':status+' · ')+done+'/4</span></summary>'+ids.map(i=>{
 const peek=acct.admin&&(previewing||!allowed(i)),locked=!peek&&!allowed(i)
-return '<button '+(locked&&H.blocked(i)?'disabled title="Pass Checkpoint '+(H.roman[H.gate(i)])+' first"':locked?'disabled title="Finish Set '+num(first)+' first"':'onclick="grammar.begin('+i+(peek?',true':'')+')"')+' class="'+(side&&lesson===i?'current':'')+'"><span>'+num(i)+'</span>'+course[i][0]+(locked?'<span class=lock aria-label="Locked"></span>':peek?' · Preview':saved[i]?' ✓':i===first?' →':'')+'</button>'
+return '<button '+(locked&&H.blocked(i)?'disabled title="Pass Checkpoint '+(H.roman[H.gate(i)])+' first"':locked?'disabled title="Finish Set '+num(first)+' first"':'onclick="grammar.begin('+i+(peek?',true':'')+')"')+' class="'+(side&&lesson===i?'current':'')+'"><span>'+num(i)+'</span>'+course[i][0]+(locked?'<span class=lock aria-label="Locked"></span>':peek?' · Preview':saved[i]?'<i class="setComplete" role="img" aria-label="Completed" title="Completed"></i>':i===first?' →':'')+'</button>'
 }).join('')+'</details>'
 }
 
