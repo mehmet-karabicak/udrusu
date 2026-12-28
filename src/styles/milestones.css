@@ -8,10 +8,10 @@
 #syllabus .mapLabel{border-top:1px solid #ffffff38;padding:22px 8px 10px;margin-top:18px;font:500 21px/1.25 var(--ui-heading);color:#eee5cd}
 .sealGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);margin:22px 0}
 .sealGrid>div{background:#faf7ef;text-align:center;padding:24px 10px;display:grid;justify-items:center;grid-template-rows:auto auto 1fr auto;gap:6px;font-size:16px;overflow-wrap:anywhere}
-.night .sealGrid>div{background:#162c28}
+.night .sealGrid>div{background:#2b1f2e}
 .sealGrid>div:last-child{grid-column:span 2}
-.achievementStamp{width:56px;height:56px;margin:4px auto 14px;background:#929c92;mask:url('/favicon.svg') center/contain no-repeat}
-.night .achievementStamp{background:#637972}
+.achievementStamp{width:56px;height:56px;margin:4px auto 14px;background:#a388a6;mask:url('/favicon.svg') center/contain no-repeat}
+.night .achievementStamp{background:#7a5f7d}
 .sealGrid>div:nth-child(1){--metal:#874724;--glint:#c5804c;--night-metal:#cc8654;--night-glint:#ffcd98}
 .sealGrid>div:nth-child(2){--metal:#194381;--glint:#518ed0;--night-metal:#639cea;--night-glint:#bbdcff}
 .sealGrid>div:nth-child(3){--metal:#66358b;--glint:#a574ca;--night-metal:#b087df;--night-glint:#e8caff}
@@ -53,7 +53,7 @@
  --cp-gold:#f4cf81;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
  gap:22px;width:100%;margin:12px 0 24px;padding:24px 26px;text-align:left;border:0;
  border-block:1px solid #b99350;border-radius:0;opacity:1;
- background:linear-gradient(105deg,#102f29,#1e483d)!important;color:#fff8e7!important
+ background:linear-gradient(105deg,#302033,#49334c)!important;color:#fff8e7!important
 }
 :is(#front #topics,#studio) button.courseCheckpoint.checkpoint:disabled{color:#fff8e7!important;cursor:default}
 .courseCheckpoint .cpStamp{width:42px;aspect-ratio:1;background:#aaa;mask:url('/favicon.svg') center/contain no-repeat}
@@ -61,7 +61,7 @@
 .courseCheckpoint .cpCopy{display:grid;gap:6px}
 .courseCheckpoint .cpCopy small{color:var(--cp-gold)!important;font:600 12px/1.4 'Source Sans 3',sans-serif;letter-spacing:.15em;text-transform:uppercase}
 .courseCheckpoint .cpCopy strong{font:500 27px/1.14 var(--ui-heading);color:#fff8e7}
-.courseCheckpoint .cpCopy>span{font-size:16px;line-height:1.35;color:#d2dfd9}
+.courseCheckpoint .cpCopy>span{font-size:16px;line-height:1.35;color:#ddd3de}
 .courseCheckpoint :is(svg,.cpArrow){color:var(--cp-gold);font-size:25px}
 .courseCheckpoint:enabled:hover .cpArrow{transform:translateX(3px)}
 @media(max-width:600px){

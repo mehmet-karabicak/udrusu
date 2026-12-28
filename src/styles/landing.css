@@ -1,13 +1,13 @@
 #front.visitor{--pine:var(--ui-pine);--paper:var(--ui-paper);--gilt:var(--ui-gilt);--line:#d3c7ab;--edge:max(6vw, (100vw - var(--ui-width))/2);background:var(--paper);color:var(--pine);padding:0;margin:0;max-width:none;width:100%}
 #front.visitor nav,#front.visitor .entrance,#reader #plan{background:var(--pine);color:var(--paper);padding-inline:var(--edge)}
-#front.visitor nav{padding-block:16px;border-bottom:1px solid #d8bf834d}
+#front.visitor nav{padding-block:16px;border-bottom:1px solid #e9c7844d}
 #front.visitor nav #brand{margin:0;color:inherit;display:flex;align-items:center;gap:10px;font:500 34px Newsreader,Georgia}
 
 #front.visitor nav #homeMark,#front.visitor nav #dashLinks button{color:var(--paper)}
 #front.visitor nav #dashLinks{display:flex;align-items:center;gap:24px}
 #front.visitor nav #dashLinks>*{display:inline-block;font:500 17px 'Source Sans 3';padding-block:11px}
 #front.visitor nav #dashLinks .beginLink{border:1px solid var(--gilt);color:var(--gilt);background:none;border-radius:4px;padding:10px 18px}
-#front.visitor nav #dashLinks button:hover,#front.visitor nav #dashLinks .beginLink:hover{background:#214c40}
+#front.visitor nav #dashLinks button:hover,#front.visitor nav #dashLinks .beginLink:hover{background:#3f2c41}
 #front.visitor :focus-visible{outline:3px solid #b18d43;outline-offset:4px}
 #front #reader{width:auto;max-width:none;margin:0;padding:0;color:inherit;background:none}
 #front #reader section,#front.visitor .split{max-width:none;display:grid;grid-template-columns:36% 1fr;gap:8%;margin:0;padding:clamp(54px,6vw,90px) var(--edge);border-top:1px solid var(--line);text-align:left}
@@ -18,7 +18,7 @@
 #reader .portal>span{position:absolute;top:55%;left:50%;transform:translate(-50%,-50%);color:#f7d386;font:23cqw/1.55 Amiri,serif;white-space:nowrap}
 #front #reader h1{font:500 clamp(46px,5.3vw,76px)/1.06 Newsreader,Georgia;letter-spacing:-.037em;margin:0;color:inherit;text-wrap:balance}
 #front #reader h2,#front.visitor .split h2{font:500 clamp(36px,3.65vw,54px)/1.08 Newsreader,Georgia;letter-spacing:-.03em;margin:0 0 18px;color:inherit;text-wrap:balance}
-#front #reader p{font:400 19px/1.55 'Source Sans 3';margin:12px 0 22px;color:#475b51;max-width:490px}
+#front #reader p{font:400 19px/1.55 'Source Sans 3';margin:12px 0 22px;color:#5e4161;max-width:490px}
 #front #reader .entrance p,#front #plan p{color:#e0e4d8;margin:20px 0 30px}
 #front #reader a,#front #library>a{font-size:18px;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#b59a5b}
 #front #reader button,#front #library button{border-radius:4px;font-size:18px;padding:12px 21px}
@@ -51,7 +51,7 @@
 #front #reader .contents p{grid-column:2;margin:8px 0 0}
 #front #reader .contents a{margin-top:10px}
 #front #reader section#plan{background:var(--pine);color:var(--paper)}
-#front #plan div button:not(.go){display:block;width:100%;text-align:left;color:inherit;background:none;border-radius:0;border-top:1px solid #d8bf8355;padding:13px 0;font-size:20px}
+#front #plan div button:not(.go){display:block;width:100%;text-align:left;color:inherit;background:none;border-radius:0;border-top:1px solid #e9c78455;padding:13px 0;font-size:20px}
 #front #plan div button:not(.go):before{content:"◇";margin-right:14px;color:var(--gilt)}
 #front #plan div button[aria-pressed=true]:before{content:"◆"}
 #front #plan div button:not(.go):is(:hover,[aria-pressed=true]){color:var(--gilt)}

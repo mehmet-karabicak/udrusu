@@ -4,14 +4,14 @@
 /* Study surfaces share the entrance palette, with quieter reading pages. */
 body{--ink:var(--ui-pine);--vellum:var(--ui-paper);--rule:var(--ui-rule);--brass:var(--ui-gilt);--arabic:Amiri,'Segoe UI',Arial;background:var(--ui-canvas)}
 #account,#studio{color:var(--ink);background:var(--ui-sheet);border-radius:10px;border-top:4px solid var(--brass)}
-#account::backdrop,#studio::backdrop{background:#0b2522aa}
+#account::backdrop,#studio::backdrop{background:#1c131daa}
 #account .top,#studio .cap{background:var(--ui-sheet);border-bottom:1px solid var(--rule)}
 #account .top small,#studio .cap small{display:flex;align-items:center;gap:10px;letter-spacing:.05em;color:#715323}
 #hub .afnext:before{content:'';width:24px;height:24px;flex:none;background:center/contain no-repeat var(--seal)}
 #account #accountTitle,#studio h1,#studio .gpage h2{font-family:Newsreader,Georgia;font-weight:500;color:var(--ink)}
 #account #accountTitle{margin:28px 0 16px;line-height:1.15}
 #account .setup .option{border:0;border-top:1px solid var(--rule);margin:0;padding:14px 10px;border-radius:0;background:transparent}
-#account .setup .option:has(input:checked){background:#eaf0e7;box-shadow:inset 3px 0 #285748}
+#account .setup .option:has(input:checked){background:#eaf0e7;box-shadow:inset 3px 0 #4a334c}
 #account .setup .option:hover{background:#f5efde}
 #account .setup .option:focus-within{outline:2px solid #946d2a;outline-offset:-2px}
 #account .stepMeter i{background:#e6ddc7;border-radius:0}
@@ -30,13 +30,13 @@ body{--ink:var(--ui-pine);--vellum:var(--ui-paper);--rule:var(--ui-rule);--brass
 #desk .exerciseTools button{background:transparent;display:inline-flex;align-items:center;justify-content:center;color:inherit;font:inherit;min-width:40px;min-height:42px;padding:0 6px;border:0;box-shadow:none;white-space:nowrap}
 #desk .exerciseTools svg{width:19px}
 #desk .exerciseTools button:last-child{padding-right:0}
-.resetPrompt{width:min(400px,90vw);padding:26px;border:1px solid var(--rule);border-radius:14px;background:var(--ui-canvas);color:#15352d}
-.resetPrompt::backdrop{background:#061e19a6}
+.resetPrompt{width:min(400px,90vw);padding:26px;border:1px solid var(--rule);border-radius:14px;background:var(--ui-canvas);color:#2b1e2c}
+.resetPrompt::backdrop{background:#150e16a6}
 .resetPrompt h2{font:500 32px Newsreader,serif;margin:0}
 .resetPrompt p{font-size:17px;line-height:1.55;margin:16px 0 24px}
 .resetPrompt form div{display:flex;align-items:center;justify-content:space-between}
 .resetPrompt button{font-size:16px;padding:12px 16px;color:inherit}
-.resetPrompt button.go{background:#164c41;color:white}
+.resetPrompt button.go{background:#39273b;color:white}
 .night .resetPrompt{background:var(--panel);color:var(--text);border-color:var(--line)}
 .night .resetPrompt button.go{background:var(--gold);color:var(--page)}
 @media(max-width:420px){#desk>nav:has(.exerciseTools){padding:4px 0;flex-wrap:wrap;gap:2px}}
@@ -55,6 +55,6 @@ body{--ink:var(--ui-pine);--vellum:var(--ui-paper);--rule:var(--ui-rule);--brass
 }
 
 #desk .afpairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-#desk .afpairs button{position:relative;white-space:normal;min-width:0;padding:12px 24px;overflow-wrap:anywhere;border:1px solid var(--line,#c4d0c9);border-radius:8px}
-#desk .afpairs [data-pair]:not([data-pair=""]){background:#174b40;color:#fff8ed}
+#desk .afpairs button{position:relative;white-space:normal;min-width:0;padding:12px 24px;overflow-wrap:anywhere;border:1px solid var(--line,#d0c3d1);border-radius:8px}
+#desk .afpairs [data-pair]:not([data-pair=""]){background:#49334c;color:#fff8ed}
 #desk .afpairs [data-pair]:not([data-pair=""])::after{content:attr(data-pair);position:absolute;left:7px;top:6px;margin:0;background:none;padding:0;font:600 14px var(--ui-body);color:#f8d38a}

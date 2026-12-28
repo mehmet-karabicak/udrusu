@@ -6,7 +6,7 @@ body:has(#studio.cpPage[open]){overflow:hidden}
 #studio.cpPage .cap #cpSave{margin-left:auto;font-size:14px}
 #studio.cpPage :is(h1,h2)[tabindex="-1"]:focus{outline:none}
 #studio.cpPage>h2{font-size:clamp(30px,4vw,44px);margin:28px 0 14px}
-#studio.cpPage progress{width:100%;height:8px;accent-color:#458976}
+#studio.cpPage progress{width:100%;height:8px;accent-color:#735975}
 #studio.cpPage footer{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap;margin-top:28px}
 #studio .cpStart{padding-block:3vh}
 #studio .cpPast{margin-top:36px;padding-top:12px;border-top:1px solid #ab955e88}
@@ -18,9 +18,9 @@ body:has(#studio.cpPage[open]){overflow:hidden}
 #studio .cpActions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:24px}
 #studio .cpActions button{min-height:46px}
 #studio .cpTiles{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;padding:14px 6px;min-height:94px;box-sizing:border-box}
-#studio #cpBuilt{background:#52795f14;border-radius:14px;border-bottom:2px solid #789689;margin-block:18px 4px}
-#studio .cpTiles button.arab{width:auto;min-width:54px;margin:0;padding:6px 14px;background:transparent;border:1px solid #8a9d91;border-radius:12px;box-shadow:0 2px #8a9d9177;color:inherit;line-height:1.7}
-#studio #cpBuilt button.arab{background:#245849;color:white}
+#studio #cpBuilt{background:#76517a14;border-radius:14px;border-bottom:2px solid #947698;margin-block:18px 4px}
+#studio .cpTiles button.arab{width:auto;min-width:54px;margin:0;padding:6px 14px;background:transparent;border:1px solid #a084a3;border-radius:12px;box-shadow:0 2px #a084a377;color:inherit;line-height:1.7}
+#studio #cpBuilt button.arab{background:#48324a;color:white}
 #studio .cpCard{border-block:3px double #b59759;padding:28px 0 0}
 #studio .cpByline{margin-top:8px;font-size:16px;opacity:.85}
 #studio .cpCard::before{content:'';float:right;width:52px;height:52px;background:var(--seal) center/contain no-repeat}
@@ -31,7 +31,7 @@ body:has(#studio.cpPage[open]){overflow:hidden}
 #studio .cpCard table{width:100%;border-collapse:collapse;text-align:left}
 #studio .cpCard :is(td,th){padding:14px 0;border-bottom:1px solid #8d957e66}
 #studio .cpCard :is(td,th):last-child{text-align:right;white-space:nowrap}
-#studio .cpDot{display:inline-grid;place-items:center;background:#295e50;color:white;border-radius:50%;width:22px;height:22px;margin:2px;font:15px sans-serif}
+#studio .cpDot{display:inline-grid;place-items:center;background:#4e3651;color:white;border-radius:50%;width:22px;height:22px;margin:2px;font:15px sans-serif}
 #studio .cpDot.miss{background:#904331}
 @media(max-width:600px){
  #studio.cpPage .cap{gap:2px;margin-bottom:16px}

@@ -1,14 +1,14 @@
 
-#desk .explanation,#studio .explanation{font:18px/1.78 'Source Sans 3','Segoe UI',Arial;color:#243e38;text-wrap:pretty}
+#desk .explanation,#studio .explanation{font:18px/1.78 'Source Sans 3','Segoe UI',Arial;color:#39273b;text-wrap:pretty}
 #studio .specimen{background:#ebf1ea;border:0;padding:18px;border-radius:16px}
 #studio .pitfall{margin:20px 0;padding:16px 20px;background:#f0ece2;border-radius:14px}
 #studio .usage{padding:20px;border-radius:16px;margin-top:24px}
-#studio .verse{background:#faebbd}#studio .hadith{background:#c8f2eb}
+#studio .verse{background:#faebbd}#studio .hadith{background:#e1d8e2}
 #studio .usage .meaning{padding:2px 5px;font:inherit}
 #studio .usage strong{display:block;margin-top:12px}
 
 #studio .gpage .citation{--ink:#634514;--rule:#99712242;--soft:#fff5d5;color:var(--ink);background:linear-gradient(125deg,var(--soft),#fae8b3);border:1px solid var(--rule);border-radius:22px;padding:24px 28px 10px;margin:30px 0 8px}
-#studio .gpage .citation.hadith{--ink:#0a554e;--rule:#19766b40;--soft:#e0faf4;background:linear-gradient(125deg,var(--soft),#bdeee4)}
+#studio .gpage .citation.hadith{--ink:#372639;--rule:#53395640;--soft:#efeaf0;background:linear-gradient(125deg,var(--soft),#dad0db)}
 #studio .citation .sourceLine{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
 #studio .citation small{font-size:11px;color:inherit;letter-spacing:1.65px}
 #studio .citation a{font-size:14px;color:inherit;font-weight:600;text-decoration:none}
@@ -25,7 +25,7 @@
 #studio .citation p{margin:0 0 20px;line-height:1.7;color:inherit}
 @media(max-width:560px){#studio .gpage .citation{padding:18px 16px 6px}#studio .citation .sourceLine{flex-direction:column;align-items:flex-start}#studio .citation [lang=ar]{margin-top:18px}}
 
-#studio .feedback strong{font-size:21px;display:block;color:#155839}
+#studio .feedback strong{font-size:21px;display:block;color:#3f2c41}
 #studio .wrong strong{color:#99351e}
 #studio .feedback .arab{margin:0}
 #studio .feedback p{margin:4px}

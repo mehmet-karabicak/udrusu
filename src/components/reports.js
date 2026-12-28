@@ -50,13 +50,13 @@ async function reportPDF(n,index){
  const score=r.marks.filter(Boolean).length
  const canvas=document.createElement('canvas')
  canvas.width=1785;canvas.height=2526
- const ctx=canvas.getContext('2d'),ink='#123831',gold='#eacb84',muted='#47655d'
+ const ctx=canvas.getContext('2d'),ink='#2b1e2c',gold='#eacb84',muted='#644567'
  ctx.scale(3,3)
  function text(value,x,y,size,color=ink,font='Arial',align='left',width=495){
   ctx.fillStyle=color;ctx.textAlign=align;ctx.font=size+'px '+font;ctx.fillText(value,x,y,width)
  }
  function rule(y){ctx.fillStyle='#d7c7a3';ctx.fillRect(44,y,507,1)}
- ctx.fillStyle='#faf8f1';ctx.fillRect(0,0,595,842)
+ ctx.fillStyle='#fbf7ef';ctx.fillRect(0,0,595,842)
  ctx.fillStyle=ink;ctx.fillRect(0,0,595,100)
  ctx.drawImage(stamp,41,30,40,40)
  text('udrusu',88,62,34,gold,'Newsreader, Georgia')

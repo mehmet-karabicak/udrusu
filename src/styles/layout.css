@@ -3,10 +3,10 @@
 :where(button,a,summary){touch-action:manipulation}
 :where(button,a){transition:background-color var(--ui-transition),color var(--ui-transition),box-shadow var(--ui-transition)}
 body:has(dialog[open]){overflow:hidden}
-dialog{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#98ada2 transparent}
+dialog{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ad96af transparent}
 #account,#studio{overflow-wrap:anywhere}
 #account .top,#studio .cap{position:sticky;top:0;z-index:5;background:#fbfaf6;gap:8px;min-height:54px;border-bottom:1px solid #dce1d7}
-#account .top button,#studio .cap button{flex:none;color:#28564c;font-size:15px;padding:9px 12px;min-height:42px;border-radius:30px;background:#edf1ea}
+#account .top button,#studio .cap button{flex:none;color:#49324c;font-size:15px;padding:9px 12px;min-height:42px;border-radius:30px;background:#edf1ea}
 #account .top{top:-28px}
 #studio .cap{top:-24px}
 #studio .afkeys select,#account input:not([type=range],[type=radio],[type=checkbox]),#account select{font-size:16px;min-height:var(--control-height)}
@@ -18,11 +18,11 @@ dialog{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#98ada2 
 #studio .surahs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;max-width:450px}
 #studio .surahs button{min-height:var(--control-height);border-radius:24px;padding:6px!important;font-size:clamp(13px,3.7vw,16px)}
 #studio .afrow,#studio .star,#studio summary,#studio .afkeys button{min-height:var(--control-height)}
-#studio .afrow:disabled{opacity:1;color:#50635b}
+#studio .afrow:disabled{opacity:1;color:#68486b}
 #studio .afkeys select{flex:1;min-width:125px}
 #studio .afword .star{min-width:44px}
-#studio #afList h3{font-size:16px;font-weight:600;line-height:1.55;margin:26px 0 10px;color:#285248;border-top:1px solid #dce0d5;padding-top:16px}
-#studio .afword .afrow span{font-size:14px;color:#50685f}
+#studio #afList h3{font-size:16px;font-weight:600;line-height:1.55;margin:26px 0 10px;color:#473149;border-top:1px solid #dce0d5;padding-top:16px}
+#studio .afword .afrow span{font-size:14px;color:#6b4a6e}
 #studio .afword .afrow b{justify-self:end;padding-right:12px}
 #studio .afword .afrow{column-gap:22px}
 #studio .afword .star[aria-pressed=true]{background:#faedc8;border-radius:50%}
@@ -37,7 +37,7 @@ dialog{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#98ada2 
 #desk section{margin-inline:auto}
 #desk .question bdi[lang=ar]:not(:has(.blank)){margin-inline:auto;text-align:center}
 #desk .opt:disabled.chosen,#desk #placed button:disabled{opacity:1}
-#desk #response:not(:empty){padding:16px 20px;border-radius:18px;background:#e5efe6;line-height:1.6}
+#desk #response:not(:empty){padding:16px 20px;border-radius:18px;background:#ece7ed;line-height:1.6}
 #desk #response.miss{background:#f9e8dc;color:#793a1d}
 #desk #response b:first-child{display:block;margin-bottom:4px}
 #desk #response b:first-child+br{display:none}
@@ -54,7 +54,7 @@ dialog{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#98ada2 
 #studio .afword .afrow b{max-width:100%}
 #studio .afrow:focus-visible,#studio input:focus-visible{scroll-margin-top:72px}
 #studio .afpairs button{overflow-wrap:anywhere}
-#studyBar button[aria-expanded=true],#front #dashToggle[aria-expanded=true],#studyBar #lessonToggle[aria-expanded=true]{color:white;background:#194e41}
+#studyBar button[aria-expanded=true],#front #dashToggle[aria-expanded=true],#studyBar #lessonToggle[aria-expanded=true]{color:white;background:#3c293e}
 #desk .usage .meaning,#studio .verseAF .meaning{scroll-margin-block:72px}
 #studyBar:not(.trialMode) #studyLinks button{min-height:var(--control-height)}
 @media(max-width:800px){
@@ -81,12 +81,12 @@ dialog{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#98ada2 
 #desk #task button:not(:disabled):active{transform:translateY(1px)}
 #desk .instruction{line-height:1.5}
 #hub h1,#desk h1,#topics .lessonname{overflow-wrap:anywhere}
-#syllabus{scrollbar-width:thin;scrollbar-color:#54786b transparent}
-#syllabus .module button:disabled{opacity:1;color:#acbeb7}
-#syllabus .module button.current{background:#30594d;color:#fff}
+#syllabus{scrollbar-width:thin;scrollbar-color:#715874 transparent}
+#syllabus .module button:disabled{opacity:1;color:#bdabbf}
+#syllabus .module button.current{background:#49334c;color:#fff}
 #syllabus .module summary{min-height:46px}
 #dashToggle,#lessonToggle{display:none}
-#front #dashToggle,#studyBar #lessonToggle{border-radius:24px;background:#e9eee7;padding:10px 16px;min-height:var(--control-height);color:#17463c}
+#front #dashToggle,#studyBar #lessonToggle{border-radius:24px;background:#e9eee7;padding:10px 16px;min-height:var(--control-height);color:#362538}
 #front.visitor nav button,#front nav #member,#studyBar button{min-height:var(--control-height)}
 #front.visitor h1{text-wrap:balance}
 #front.visitor .folio{border-color:#e0d9c8}

@@ -23,7 +23,7 @@
  --source:var(--ui-verse-bg);--edgeInk:var(--ui-verse-edge);--tone:var(--ui-verse-text);
  background:var(--source);color:var(--tone);border:0;border-block:3px double var(--edgeInk);border-radius:0;box-shadow:none}
 #hub .focusGrid .afreading.sea,#desk .usage.hadith,#studio .gpage .usage.hadith{--source:var(--ui-hadith-bg);--edgeInk:var(--ui-hadith-edge);--tone:var(--ui-hadith-text)}
-#hub .focusGrid .afreading.personal{--source:#eef0e7;--edgeInk:#98ac96;--tone:#214c40}
+#hub .focusGrid .afreading.personal{--source:#eef0e7;--edgeInk:#98ac96;--tone:#3f2c41}
 #desk .usage a,#studio .verseAF a,#hub .afreading a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--edgeInk)}
 #account .previewAr,#hub .arab,#desk :is(.ar,[lang=ar],.opt[dir=rtl],#placed button),#studio :is(.arab,[lang=ar],.afword b,.ar,#answerAF){font-family:var(--arabic);line-height:1.9}
 #studio .citation button.meaning,#desk .usage button.meaning,#hub .afreading button.meaning{font-family:inherit;line-height:1.9}

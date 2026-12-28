@@ -29,9 +29,9 @@ dialog.tutorPanel header img{width:34px;height:34px;opacity:1;filter:none;flex:n
 .roomGrid{display:grid;grid-template-columns:1.25fr 1fr;gap:12px}
 .roomZone{border:1px solid #b69a60;border-radius:12px;overflow:visible;cursor:pointer}
 .roomZone:last-child{grid-column:1/-1}
-#task .roomLabel{display:block;border-radius:11px 11px 0 0!important;background:#123932;color:#ffdfa0;width:100%;font:1.45rem/1.8 var(--ui-arabic);border:0;border-radius:0;padding:.4rem}
+#task .roomLabel{display:block;border-radius:11px 11px 0 0!important;background:#2b1e2d;color:#ffdfa0;width:100%;font:1.45rem/1.8 var(--ui-arabic);border:0;border-radius:0;padding:.4rem}
 .roomShelf{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-content:center;min-height:5rem;padding:.55rem;background:#b69a6012}
 #task>.roomShelf{margin-bottom:12px;border:1px dashed #b69a60;border-radius:12px}
 #task .roomChip{font:1.32rem/1.8 var(--ui-arabic);padding:.32rem .72rem;color:var(--text);background:var(--panel,#fffdf6);border:1px solid #b69a60;border-radius:9px;cursor:grab;box-shadow:0 2px #b69a6066}
-#task .roomChip[aria-pressed=true]{background:#ebcc84;color:#102f28;outline:2px solid #ba903e}
+#task .roomChip[aria-pressed=true]{background:#ebcc84;color:#251926;outline:2px solid #ba903e}
 @media(max-width:540px){.roomGrid{grid-template-columns:repeat(2,minmax(0,1fr))}#task .roomChip{padding:.3rem;font-size:1.1rem}}

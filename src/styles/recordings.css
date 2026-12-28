@@ -11,6 +11,6 @@
 .recording bdi{font:1.5rem/1.8 Amiri}
 .recording{display:flex;align-items:center;justify-content:center;direction:ltr;font-size:1rem;line-height:1.4;flex-wrap:wrap;gap:8px;margin-top:18px}
 .recording button{min-height:var(--control-height);border:1px solid var(--rule);border-radius:var(--control-radius);padding:8px 16px;color:inherit}
-.recording button[aria-pressed=true]{background:#285748;color:white!important}
+.recording button[aria-pressed=true]{background:#4a334c;color:white!important}
 .spokenWord{cursor:pointer}
 .spokenWord:hover,.spokenWord:focus-visible{text-decoration:underline;text-decoration-color:var(--gold,#b4843c);text-underline-offset:.22em;text-decoration-thickness:1px}

@@ -4,7 +4,7 @@ body.studying #studyBar,#front.visitor>nav{padding-inline:var(--brand-edge)}
 body.studying #studyBar,#front#front>nav,#memberPage>nav,#studio.cpPage>.cap{padding-block:var(--nav-pad);align-items:center}
 #studyHome,#front nav #homeMark,#memberPage nav .wordmark,#studio.cpPage>.cap small{padding:0;min-height:var(--control-height);align-items:center;display:inline-flex}
 #studio .cap small,#account .top small{flex-wrap:wrap;gap:6px 10px}
-#chapter #syllabus{scroll-padding-top:18px;box-shadow:inset 0 1px #d8bf8344}
+#chapter #syllabus{scroll-padding-top:18px;box-shadow:inset 0 1px #e9c78444}
 #chapter #syllabus .previewMenu{margin-top:14px}
 .inlineAr{display:inline-block;max-width:100%;padding-inline:.14em;font-family:var(--ui-arabic)}
 @media(max-width:480px){#studio.cpPage .cap small{flex-direction:column;align-items:flex-start;gap:4px;padding-top:8px}}

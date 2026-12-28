@@ -45,13 +45,13 @@ export function adapt(path,s,preview=false){
    @container(max-width:30rem){.sceneLookup dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
    .roomItems,.roomDesks{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-block:1rem}
    .roomItems button,.roomDesks button{color:inherit;border:1px solid #b69a60;padding:.6rem;min-width:0;background:transparent;border-radius:8px;font-size:1.25rem}
-   .roomItems [aria-pressed=true]{background:#17483e;color:white;box-shadow:0 0 0 2px #dabc74}
+   .roomItems [aria-pressed=true]{background:#49334c;color:white;box-shadow:0 0 0 2px #dabc74}
    .roomDesks{grid-template-columns:1.35fr 1fr}
    .roomDesks button{border-bottom:6px double #b69a60;min-height:7rem}
    .roomDesks button:last-child{grid-column:1/-1;min-height:4rem;border:2px dashed #b69a60}
    .roomDesks button>div{font-size:1rem;background:#b69a6020}
    .grammarTerm{cursor:help;text-decoration:underline dotted;text-underline-offset:.18em}
-   .grammarTip{position:fixed;z-index:10000;pointer-events:none;max-width:min(17rem,90vw);padding:.55rem .85rem;background:#11332e;color:#fff9ea;border:1px solid #dabe80;border-radius:8px;font-size:1rem;line-height:1.4;text-align:center}
+   .grammarTip{position:fixed;z-index:10000;pointer-events:none;max-width:min(17rem,90vw);padding:.55rem .85rem;background:#302033;color:#fff9ea;border:1px solid #dabe80;border-radius:8px;font-size:1rem;line-height:1.4;text-align:center}
   `
 
   case 'components/landing.js':

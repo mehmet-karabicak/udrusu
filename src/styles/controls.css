@@ -21,9 +21,9 @@
 #studyBar #studyLinks button{padding:8px 4px;width:100%}
 #chapter #syllabus .module button{min-height:var(--control-height)}
 #chapter #syllabus .previewMenu select,#topics .previewMenu select{min-height:var(--control-height);border-radius:var(--control-radius)}
-#studyBar #studyLinks button:not(:last-child){background:#eaf0ea}
+#studyBar #studyLinks button:not(:last-child){background:#efeaf0}
 .night #studyBar #studyLinks button:not(:last-child){background:var(--raised)}
-#studyBar #studyLinks button:hover{background:#d5e4dc}
+#studyBar #studyLinks button:hover{background:#e0d8e1}
 #chapter #desk>nav,#chapter #desk>section{max-width:760px;margin-inline:auto}
 #desk footer,#studio footer,#account .row{gap:var(--control-gap);align-items:center}
 #desk footer button,#studio footer button,#accountForm button:not(.option),#preferences button{min-height:46px;line-height:1.35;border-radius:var(--control-radius)}

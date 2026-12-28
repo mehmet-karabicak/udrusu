@@ -6,7 +6,7 @@
 #pricing .pricePair{display:grid;grid-template-columns:1fr 1.2fr}
 #pricing .pricePair>div{padding:clamp(26px,3vw,44px)}
 #pricing .priceBasic{background:#f1ecde;border:1px solid var(--line)}
-#pricing .pricePlus{background:linear-gradient(115deg,#0d302a,#19493e);color:var(--paper);position:relative;isolation:isolate;overflow:hidden;outline:1px solid #e6c47a66;outline-offset:-7px}
+#pricing .pricePlus{background:linear-gradient(115deg,#231825,#39273b);color:var(--paper);position:relative;isolation:isolate;overflow:hidden;outline:1px solid #e6c47a66;outline-offset:-7px}
 #pricing .pricePlus:before{content:"";position:absolute;inset:-15% -38% -15% 48%;background:url('/favicon.svg?v=kufic02n') center/contain no-repeat;opacity:.065;z-index:-1}
 #front #pricing small{display:inline-flex;gap:9px;align-items:center;text-transform:uppercase;letter-spacing:.16em;font:600 14px 'Source Sans 3';color:#81581a;min-height:34px}
 #front #pricing .pricePlus small{background:linear-gradient(115deg,#deb865,#ffe6a3,#e3bd70);padding:6px 14px;border-radius:4px;color:var(--pine)}

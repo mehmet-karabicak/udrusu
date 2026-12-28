@@ -13,9 +13,9 @@ body.exercising #desk{flex:1}
 body.exercising #studyBar{max-height:35dvh;overflow-y:auto}
 }
 .previewMenu{display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-size:15px;margin:12px 0 24px;font-weight:600}
-.previewMenu select{max-width:100%;min-width:0;border:1px solid #ccd7cd;padding:12px;border-radius:14px;background:#fffdf8;font:inherit;color:#143b32}
+.previewMenu select{max-width:100%;min-width:0;border:1px solid #d7cbd8;padding:12px;border-radius:14px;background:#fffdf8;font:inherit;color:#2e202f}
 #syllabus .previewMenu{margin:8px 4px 18px;color:#eed59e}
-#syllabus .previewMenu select{width:100%;background:#244940;color:white;border-color:#41635b}
+#syllabus .previewMenu select{width:100%;background:#3f2c41;color:white;border-color:#5f4262}
 .previewNotice{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;background:#e8eee6;border-radius:14px;margin-top:18px;font-size:15px}
 .previewNotice button{font-size:15px}
 .studying #studyBar{display:flex;align-items:center;justify-content:space-between;padding:16px 6vw 16px 30px;gap:12px;border-bottom:1px solid #dedfd5}
