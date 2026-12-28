@@ -1,7 +1,7 @@
 .planLinks{display:grid;justify-items:start}
 #memberPage .planLink,#memberPage .plansGrid th:last-child,.planTag{color:var(--accent,#855d16);font-weight:600}
 .planTag{display:inline-flex;align-items:center;gap:5px;margin-inline:8px;font-size:14px;letter-spacing:.02em}
-.planTag:before{content:"";width:16px;height:16px;mask:url('/favicon.svg?v=kufic02m') center/contain no-repeat;background:currentColor}
+.planTag:before{content:"";width:16px;height:16px;mask:url('/favicon.svg?v=kufic02n') center/contain no-repeat;background:currentColor}
 .night .planTag,.go .planTag{color:#f6d68b}
 .night .go .planTag{color:#153b31}
 #memberPage .planUsage{border-inline-start:1px solid #eed18e66;padding-inline-start:32px}
