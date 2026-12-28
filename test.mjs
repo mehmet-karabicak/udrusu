@@ -390,3 +390,25 @@ test('Free AI reservations share one UTC monthly cap and keep uncertain charges'
  assert.equal(sql('SELECT spent FROM tutor_budget WHERE month=?').get('2026-12').spent,5000000)
  db.close()
 })
+test('Foundations keeps real account progress separate from Book 1',async()=>{
+ const origin='http://localhost:3417'
+ let cookie=''
+ async function call(action,params={}){
+  const res=await api(new Request(origin+'/api',{method:'POST',headers:{host:'localhost:3417',origin,cookie,'content-type':'application/json'},body:JSON.stringify({action,...params})}))
+  cookie=res.headers.get('set-cookie')?.split(';')[0]||cookie
+  const body=await res.json()
+  assert.equal(res.status,200,body.error)
+  return body.user||body
+ }
+ const course='foundations',book={halaMadinaB1L1:'{"1":{"best":4}}'}
+ const {id}=await call('register',{email:'foundation@example.org',password:crypto.randomUUID(),name:'Learner',progress:book})
+ assert.deepEqual((await call('load',{course})).progress,{})
+ const progress={halaMadinaB1L1:'{"0":{"best":6}}',halaStudy2:JSON.stringify({tests:{1:{best:6,failed:[],report:{sets:[0,1,2,3,4,5],marks:Array(6).fill(true),date:Date.now()}}}})}
+ await call('sync',{id,course,rev:0,progress})
+ assert.deepEqual((await call('load')).progress,book)
+ await call('sync',{id,rev:1,progress:book})
+ assert.deepEqual((await call('load',{course})).progress,progress)
+ const {page}=await import('./server.mjs')
+ const html=await page(true).text()
+ assert.ok(html.includes("course:'foundations'")&&!html.includes("local-foundations")&&html.includes("A room with two desks"))
+})

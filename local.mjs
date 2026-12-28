@@ -1,5 +1,6 @@
 import {readFileSync} from 'node:fs'
 import {createServer} from 'node:http'
+import {resources} from './src/foundations/adapter.mjs'
 import {page,api,health,hosted,lessonAudio,sendWeeklyReports} from './server.mjs'
 import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('.',import.meta.url)))
@@ -12,6 +13,7 @@ if(hosted){
 }
 const icons=new Map([['/favicon.ico','image/x-icon'],['/favicon.svg','image/svg+xml'],['/apple-touch-icon.png','image/png']])
 for(const name of ['correct','wrong','complete'])icons.set('/audio/effects/'+name+'.wav','audio/wav')
+for(const path of resources)if(path.endsWith('.mp3'))icons.set(path,'audio/mpeg')
 for(const path of lessonAudio)icons.set(path,'audio/mpeg')
 const server=createServer(async(req,res)=>{
  try{
@@ -28,7 +30,7 @@ const server=createServer(async(req,res)=>{
    await health()
    res.writeHead(200,{'Cache-Control':'no-store'});res.end('ok');return
  }
- if(path==='/'&&['GET','HEAD'].includes(req.method))out=page()
+ if(['/', '/foundations','/foundations/'].includes(path)&&['GET','HEAD'].includes(req.method))out=page(path!=='/')
  else if(path==='/api'&&req.method==='POST'){
  let chunks=[],size=0
  for await(const chunk of req){if((size+=chunk.length)>2000000){res.writeHead(413);res.end();return}chunks.push(chunk)}

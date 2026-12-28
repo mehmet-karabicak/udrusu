@@ -10,5 +10,5 @@
 .sentencePairs>div{display:flex;align-items:center;justify-content:space-between;gap:.3rem 1rem;flex-wrap:wrap;padding:.78rem .4rem}
 .sentencePairs>div+div{border-top:1px solid color-mix(in srgb,currentColor 12%,transparent)}
 .sentencePairs .readingLine .ar{font-size:1.65rem;line-height:1.65}
-.sentencePlay{font:inherit;font-size:.85rem;color:inherit;background:transparent;border:1px solid #b69a60;padding:.35rem .6rem}
+
 @media(max-width:650px){.sentencePairs>div{flex-direction:column;text-align:center}}

@@ -12,5 +12,5 @@ for(const [i,c] of data.course.entries()){
   files.set(k,'set-'+String(i+1).padStart(2,'0')+'-'+String(++n).padStart(2,'0')+'.mp3')
  }
 }
-export const manifest=[...files].map(([s,f])=>f+'   '+s+(s.startsWith('أَيْنَ ')?'؟':'')).join('\n')
+export const manifest=[...files.keys()].map(s=>s+(s.startsWith('أَيْنَ ')?'؟':'')).join('\n')
 export const recordings=Object.fromEntries([...files].filter(([,f])=>existsSync(new URL('../../public/audio/sentences/'+f,import.meta.url))).map(([s,f])=>[s,'/audio/sentences/'+f]))

@@ -33,8 +33,8 @@ export async function reserveFree(sql,now,amount){
   await sql('UPDATE tutor_budget SET spent=spent+? WHERE month=?').run(cost(input,output)-amount,month)
  }
 }
-export async function askAI(b,saved,key,request=fetch,freeBudget=null){
- const [title,,intro,example,translation,rule]=curriculum()[b.set]
+export async function askAI(b,saved,key,request=fetch,freeBudget=null,course=null){
+ const [title,,intro,example,translation,rule]=(course||curriculum())[b.set]
  const word=example.trim().split(/\s+/).filter(w=>/[ء-ي]/.test(w))[b.word]
  const completed=Object.keys(saved).filter(i=>saved[i]&&Number.isInteger(+i)&&+i>=0&&+i<92).map(i=>Number(i)+1)
  const input=JSON.stringify({set:b.set+1,title,intro,example,translation,rule,word,completed,history:b.history,question:b.question})

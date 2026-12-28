@@ -10,9 +10,14 @@ export function assemble(root = process.cwd(), adapt = (_, source) => source) {
 }
 
 // Production assets are immutable for the lifetime of a deployment.
-let deployedTemplate
+const templates=new Map()
 export function renderPage({hosted, lessonAudio, adapt}){
- let html=hosted ? (deployedTemplate ??= assemble()) : assemble(process.cwd(), adapt)
+ if(hosted&&!templates.has(adapt))templates.set(adapt,assemble(process.cwd(),adapt))
+ let html=hosted?templates.get(adapt):assemble(process.cwd(),adapt)
+ if(adapt===undefined||hosted){
+  const notice=adapt?'Foundations is incomplete. Lessons 1–5 are available. Progress is saved separately. <a href="/">Return to Book 1</a>':'<a href="/foundations">Try Udrusu Foundations →</a> · Incomplete preview · Lessons 1–5'
+  html=html.replace('<dialog id="studio"', '<div id="courseNotice" style="text-align:center;background:#f6ebce;color:#11332e;padding:10px;font-size:16px">'+notice.replace('<a ','<a style="color:inherit;font-weight:600" ')+'</div><dialog id="studio"')
+ }
  html=html.replace('/*lessonAudio*/[]',JSON.stringify([...lessonAudio]))
  if(hosted)html=html.replace('Local accounts don’t send email','We don’t send recovery emails').replace('Local accounts','Accounts')
  .replace('Your progress and study preferences stay on this computer.', 'Your account saves your progress and study preferences across devices.')

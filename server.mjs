@@ -3,6 +3,8 @@ import {askAI,validAsk} from './src/tutor.mjs'
 import { DatabaseSync } from 'node:sqlite'
 import { randomBytes, createHash, timingSafeEqual, scrypt } from 'node:crypto'
 import { parseEnv, promisify } from 'node:util'
+import {adapt,lessonAudio as foundationAudio} from './src/foundations/adapter.mjs'
+import {data as foundationData} from './src/foundations/site-data.mjs'
 import {renderPage} from './src/page.mjs'
 import { existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -138,7 +140,7 @@ function checkStudy(data,me){
   if(v&&!['1','8','14'].includes(k)&&!before.readers?.[k])fail('Premium reading.',403)
  }
 }
-function progress(x,me){
+function progress(x,me,size=20){
  if(!x||typeof x!=='object'||Array.isArray(x))fail('Invalid progress.')
  for(const [key,value] of Object.entries(x)){
  if(!['halaMeaning','halaStudy2','halaMadinaB1L1','halaMadinaB1L1Started','halaResume','halaTime'].includes(key)||typeof value!=='string')fail('Unknown progress field.')
@@ -175,7 +177,7 @@ if(!data||typeof data!=='object'||Array.isArray(data))fail('Invalid record.')
  if(data.attempts!==undefined){
   if(!data.attempts||typeof data.attempts!=='object'||Array.isArray(data.attempts))fail('Invalid checkpoint progress.')
   for(const [n,d] of Object.entries(data.attempts)){
-   if(!/^[1-6]$/.test(n)||!Array.isArray(d?.questions)||d.questions.length!==20||!Array.isArray(d.marks)||d.marks.length>=20||d.marks.some(m=>typeof m!=='boolean'))fail('Invalid checkpoint progress.')
+   if(!/^[1-6]$/.test(n)||!Array.isArray(d?.questions)||d.questions.length!==size||!Array.isArray(d.marks)||d.marks.length>=size||d.marks.some(m=>typeof m!=='boolean'))fail('Invalid checkpoint progress.')
    for(const t of d.questions){
     if(!int(t?.set,91)||(Number(n)!==6&&Math.floor(t.set/16)!==Number(n)-1)||!['tiles','write','change','fix','select','match','vowel'].includes(t.kind)||![t.prompt,t.b,t.reason].every(v=>typeof v==='string')||t.a!=null&&typeof t.a!=='string')fail('Invalid checkpoint question.')
     if(['tiles','select'].includes(t.kind)&&(!Array.isArray(t.options)||t.options.length<2||!t.options.every(v=>typeof v==='string')))fail('Invalid checkpoint options.')
@@ -185,7 +187,7 @@ if(!data||typeof data!=='object'||Array.isArray(data))fail('Invalid record.')
  for(const item of Object.values(data.errors||{}))if(!int(item?.set,91)||(!item.task&&!int(item.n,5)))fail('Invalid review item.')
  for(const {report,history=[]} of Object.values(data.tests||{})){
  if(!Array.isArray(history))fail('Invalid report history.')
- for(const r of (report?[...history,report]:history))if(!r||(!Array.isArray(r.sets)||r.sets.length!==20||!r.sets.every(i=>int(i,91))||!Array.isArray(r.marks)||r.marks.length!==20||!r.marks.every(m=>typeof m==='boolean')||!int(r.date,8640000000000000)))fail('Invalid report card.')
+ for(const r of (report?[...history,report]:history))if(!r||(!Array.isArray(r.sets)||r.sets.length!==size||!r.sets.every(i=>int(i,91))||!Array.isArray(r.marks)||r.marks.length!==size||!r.marks.every(m=>typeof m==='boolean')||!int(r.date,8640000000000000)))fail('Invalid report card.')
  }
  for(const test of Object.values(data.tests||{}))if(!int(test?.best,20)||!Array.isArray(test.failed))fail('Invalid checkpoint.')
  }
@@ -231,7 +233,16 @@ function demo(u,action){
   return info
  }catch(e){db.exec('ROLLBACK');throw e}
 }
-export function page(){return renderPage({hosted, lessonAudio})}
+export function page(foundations=false){return renderPage(foundations?{hosted,lessonAudio:foundationAudio,adapt}:{hosted,lessonAudio})}
+function studyData(user,foundation){
+ const {foundationsV1,...book}=JSON.parse(user?.progress||'{}')
+ return foundation?foundationsV1||{}:book
+}
+function saveStudy(input,user,foundation){
+ const previous=JSON.parse(user?.progress||'{}')
+ const checked=JSON.parse(progress(input,user&&{...user,progress:JSON.stringify(studyData(user,foundation))},foundation?6:20))
+ return JSON.stringify(foundation?{...previous,foundationsV1:checked}:{...checked,foundationsV1:previous.foundationsV1})
+}
 export async function api(req){
  let headers={'Cache-Control':'no-store'},cookie=''
  function send(x,status=200){if(cookie)headers['Set-Cookie']='hala_session='+cookie+'; Path=/; HttpOnly; SameSite=Strict; Max-Age='+(cookie==='-'?0:2592000)+(hosted||new URL(req.url).protocol==='https:'?'; Secure':'');return Response.json(x,{status,headers})}
@@ -241,16 +252,16 @@ export async function api(req){
  if(!validHost||req.headers.get('origin')!==(hosted?'https://':'http://')+host||!req.headers.get('content-type')?.startsWith('application/json'))fail('Invalid request origin.',403)
  if(Number(req.headers.get('content-length'))>2000000)fail('Progress file too large.')
  await (ready??=connect())
- const now=Date.now(),body=await req.json(),act=body.action
+ const now=Date.now(),body=await req.json(),act=body.action,foundation=body.course==='foundations'
  const token=digest((req.headers.get('cookie')||'').match(/(?:^|; *)hala_session=([^;]+)/)?.[1]||'')
  if(now>cleanup){cleanup=now+60000;(await sql('DELETE FROM sessions WHERE expires<?').run(now))}
  const me=(await sql('SELECT u.* FROM users u JOIN sessions s ON s.uid=u.id WHERE s.token=? AND s.expires>?').get(token,now))
  const billing=demo(me)
  const remaining=async u=>Math.max(0,benefits(u.plan).questions-((await sql('SELECT n FROM attempts WHERE bucket=?').get(digest('tutor:'+Math.floor(now/86400000)+':learner:'+u.id)))?.n||0))
- const publicData=async u=>({billing:u===me?billing:demo(u),limits:benefits(u.plan),remaining:await remaining(u),verified:await verified(u),courseAdmin:!!(await sql("SELECT 1 FROM course_admins WHERE uid=?").get(u.id)),id:u.id,name:u.name,email:u.email,plan:u.plan,settings:effectiveSettings(u),progress:JSON.parse(u.progress),rev:u.revision})
+ const publicData=async u=>({billing:u===me?billing:demo(u),limits:benefits(u.plan),remaining:await remaining(u),verified:await verified(u),courseAdmin:!!(await sql("SELECT 1 FROM course_admins WHERE uid=?").get(u.id)),id:u.id,name:u.name,email:u.email,plan:u.plan,settings:effectiveSettings(u),progress:studyData(u,foundation),rev:u.revision})
  if(act==='ask'){
   if(!me||me.id!==body.id)fail('Please sign in again.',401)
-  if(!validAsk(body))fail('Check the lesson and question.',400)
+  if(!validAsk(body)||(foundation&&!foundationData.course[body.set]))fail('Check the lesson and question.',400)
   const key=process.env.OPENAI_API_KEY||(!hosted&&existsSync('.env.local')&&parseEnv(readFileSync('.env.local','utf8')).OPENAI_API_KEY)
   if(!key)return send({offline:true})
   if(!await verified(me))return send({verificationRequired:true,mailAvailable:mailEnabled()})
@@ -265,8 +276,8 @@ export async function api(req){
   }
   }
   try{
-   const saved=JSON.parse(JSON.parse(me.progress).halaMadinaB1L1||'{}')
-   const answer=await askAI(body,saved,key,fetch,me.plan==='Premium'?null:{sql,now})
+   const saved=JSON.parse(studyData(me,foundation).halaMadinaB1L1||'{}')
+   const answer=await askAI(body,saved,key,fetch,me.plan==='Premium'?null:{sql,now},foundation?foundationData.course:null)
    if(answer===null){
     for(const bucket of ['learner:'+me.id,'total'])await sql('UPDATE attempts SET n=n-1 WHERE bucket=?').run(digest('tutor:'+day+':'+bucket))
     return send({monthlyLimit:true})
@@ -327,7 +338,7 @@ export async function api(req){
  if(act==='register'){
  const name=String(body.name||'').trim().slice(0,48)
  if(!name)fail('Enter a display name.')
- await sql('INSERT INTO users(id,email,name,salt,password,recovery,progress) VALUES(?,?,?,?,?,?,?)').run(random(),email,name,salt,pw,recovery?digest(recovery):null,progress(body.progress||{}))
+ await sql('INSERT INTO users(id,email,name,salt,password,recovery,progress) VALUES(?,?,?,?,?,?,?)').run(random(),email,name,salt,pw,recovery?digest(recovery):null,saveStudy(body.progress||{},null,foundation))
  }else{
  if(act==='password'&&mailEnabled()&&!await verified(u))fail('Verify your email in My account before changing your password.')
  if(!(await sql('UPDATE users SET salt=?,password=?,recovery=? WHERE id=? AND salt=?').run(salt,pw,recovery?digest(recovery):null,u.id,u.salt)).changes)fail('Please try again.')
@@ -369,7 +380,7 @@ export async function api(req){
  return send({ok:true})
  }
  if(act==='sync'){
- if(!(await sql('UPDATE users SET progress=?,revision=revision+1 WHERE id=? AND revision=?').run(progress(body.progress,me),me.id,body.rev)).changes)fail('Another tab saved newer progress. Reload before continuing.',409)
+ if(!(await sql('UPDATE users SET progress=?,revision=revision+1 WHERE id=? AND revision=?').run(saveStudy(body.progress,me,foundation),me.id,body.rev)).changes)fail('Another tab saved newer progress. Reload before continuing.',409)
  return send({rev:body.rev+1})
  }
  fail('Unknown operation.')

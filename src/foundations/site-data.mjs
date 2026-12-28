@@ -41,8 +41,13 @@ function exercise(q,n){
 const added=['الْكِتَابُ','الْمِصْبَاحُ','قَلَمٌ','الْقَلَمُ','جَدِيدٌ','الْجَدِيدُ','الْحَدِيقَةُ','مَنْعُوتٌ','نَعْتٌ','يَدٌ','حَمْزَةُ','مُذَكَّرٌ','مُؤَنَّثٌ','نَافِذَةٌ','جَدِيدَةٌ','كَبِيرٌ','كَبِيرَةٌ','الْمَفْتُوحَةُ','الْمُغْلَقَةُ']
 const order=c=>['وَاسِعٌ','وَاسِعَةٌ','مَفْتُوحَةٌ','مُغْلَقَةٌ','ظَاهِرَةٌ'].indexOf(c.ar)
 words.sort((a,b)=>Number(a.set>=16)-Number(b.set>=16)||(a.set===13&&b.set===13&&order(a)>=0&&order(b)>=0?order(a)-order(b):added.indexOf(a.ar)-added.indexOf(b.ar)))
-const firstClips={'الْقَمَرُ':'moon','النَّجْمُ':'star','مُنِيرٌ':'bright','مَحْجُوبٌ':'hidden','اللَّهُ':'allah'}
+const firstClips={...{"ظَاهِرٌ":"vocab-1","الْبَابُ":"vocab-2","الشَّمْسُ":"vocab-3","وَ":"vocab-4","وَالْقَمَرُ":"vocab-5","وَالنَّجْمُ":"vocab-6","الْمُنِيرُ":"vocab-7","الْمَفْتُوحُ":"vocab-8","الْمُغْلَقُ":"vocab-9","الْفِنَاءُ":"vocab-10","النَّافِذَةُ":"vocab-11","وَاسِعَةٌ":"vocab-12","مَفْتُوحَةٌ":"vocab-13","مُغْلَقَةٌ":"vocab-14","ظَاهِرَةٌ":"vocab-15","وَمَفْتُوحٌ":"vocab-16","وَمَفْتُوحَةٌ":"vocab-17","وَمُغْلَقَةٌ":"vocab-18","الْوَاسِعُ":"vocab-19","الْوَاسِعَةُ":"vocab-20","الْقَلَمُ":"vocab-21","الْجَدِيدُ":"vocab-22","الْحَدِيقَةُ":"vocab-23","مَنْعُوتٌ":"vocab-24","نَعْتٌ":"vocab-25","مُذَكَّرٌ":"vocab-26","مُؤَنَّثٌ":"vocab-27","نَافِذَةٌ":"vocab-28","كَبِيرَةٌ":"vocab-29","الْمَفْتُوحَةُ":"vocab-30","الْمُغْلَقَةُ":"vocab-31","زُجَاجَةٌ":"vocab-32","الْبَيْتُ":"vocab-33","الْمَفَرُّ":"vocab-34","غُرْفَةٌ":"vocab-35","قَدِيمٌ":"vocab-36","صَغِيرٌ":"vocab-37","جَنَّةٌ":"vocab-38","عَالِيَةٌ":"vocab-40"},'أَحَدٌ':'ahad','مُبْتَدَأٌ':'mubtada','خَبَرٌ':'khabar','الْقَمَرُ':'moon','النَّجْمُ':'star','مُنِيرٌ':'bright','مَحْجُوبٌ':'hidden','اللَّهُ':'allah'}
 words.push({ar:'اللَّهُ',en:'Allah',set:0,unit:0,group:'Names'})
+words.push({ar:'أَحَدٌ',en:'One',set:0,unit:0,group:'Descriptions'})
+for(const word of words){
+ if(word.ar==='حَرْفُ الْجَرِّ')word.clip='/audio/sentences/set-18-03.mp3'
+ if(word.ar==='اِسْمٌ مَجْرُورٌ')word.clip='/audio/sentences/set-18-04.mp3'
+}
 for(const word of words)if(firstClips[word.ar])word.clip='/audio/foundations/'+firstClips[word.ar]+'.mp3'
 const guides=sets.map((s,i)=>[lessons[s.lesson-1].title,s.title,null,null,pitfalls[i]])
 const course=sets.map((s,i)=>[s.title,s.intro,s.intro,s.example,s.translation,s.rule,s.questions.map((q,k)=>exercise(q,i*6+k))])

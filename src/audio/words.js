@@ -58,6 +58,7 @@ function spokenWords(text,specimen=false){
  return found?html:text
 }
 function pronounce(target){
+ if(target.closest('.usage, .afreading, .citation'))return
  stopExample()
  const clip=new Audio(target.dataset.clip)
  playingExample=clip

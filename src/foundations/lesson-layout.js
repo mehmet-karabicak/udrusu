@@ -1,16 +1,17 @@
-function sentenceControl(ar){
+function lessonAudioText(ar,specimen=false){
  const path=sentenceFiles[ar.normalize().trim().replace(/[.؟]$/,'')]
- return path?'<button type="button" class="sentencePlay spokenWord" data-clip="'+path+'" aria-label="Listen to '+ar+'">▷ Listen</button>':''
+ if(!path)return spokenWords(ar,specimen)
+ return '<span class="spokenWord" tabindex="0" role="button" data-clip="'+path+'" aria-label="Listen to '+ar+'">'+ar+'</span>'
 }
 function lineOfArabic(ar){
- return '<div class="readingLine"><div class="ar" lang="ar" dir="rtl">'+spokenWords(ar,true)+'</div>'+sentenceControl(ar)+'</div>'
+ return '<div class="readingLine"><div class="ar" lang="ar" dir="rtl">'+lessonAudioText(ar,true)+'</div></div>'
 }
 function lessonProse(text){
  return text.split(/(?<=[.?])\s+(?=[A-Z\p{Script=Arabic}])/u).reduce((out,s)=>{
   if(!out.length||out.at(-1).length+s.length>170)out.push(s)
   else out[out.length-1]+=' '+s
   return out
- },[]).map(p=>'<div class="lessonParagraph">'+isolateArabic(p,spokenWords).replace(/<bdi [^>]+>.*?<\/bdi>/g,b=>b+sentenceControl(b.replace(/<[^>]+>/g,'')))+'</div>').join('')
+ },[]).map(p=>'<div class="lessonParagraph">'+isolateArabic(p,lessonAudioText)+'</div>').join('')
 }
 function notes(i=lesson,d=course[i]){
  const lines=lessonLines[i],translations=d[4].split(/(?<=[.?])\s+| · /)
