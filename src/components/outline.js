@@ -9,7 +9,7 @@ function previewMenu(){
 function outline(j,side=false){
 const start=j*4,ids=[start,start+1,start+2,start+3],done=ids.filter(i=>saved[i]).length
 const status=done===4?'Complete':done||ids.some(i=>started[i])?'In progress':'Not started'
-const sign='<span class="seal '+(done===4?'finished':status==='In progress'?'ongoing':'')+'" aria-label="'+status+'" title="'+status+'"></span>'
+const sign='<span class="seal lessonStamp" data-lesson="'+j+'" style="--filled:'+done*25+'%" role="img" aria-label="'+status+'" title="'+status+'"></span>'
 const first=course.findIndex((_,i)=>!saved[i])
 const title=side?'Lesson '+(j+1):'<span class=lessonname><small>Lesson '+(j+1)+'</small>'+outlines[j][0]+'</span>'
 const open=side?expanded[j]:Math.floor(first/4)===j

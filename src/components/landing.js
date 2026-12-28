@@ -42,11 +42,10 @@ ${btn(finished?'Save my progress →':'Begin learning →',finished?'auth()':'tr
 <use href="#vault" stroke-width="2"/>
 <use href="#vault" transform="translate(8 9) scale(.965 1)"/>
 <use href="#vault" transform="translate(12 15) scale(.948 1)" opacity=".55"/>
-<use href="#bloom" transform="translate(230 129) scale(.65)"/>
-<path d="M230 51V95M230 163V175M100 377H212M248 377H360M230 367 240 377 230 387 220 377Z"/>
+<path d="M100 377H212M248 377H360M230 367 240 377 230 387 220 377Z"/>
 <path d="M230 372 235 377 230 382 225 377Z" fill="currentColor"/>
 </svg>
-<img src="/favicon.svg" alt=""></div>
+<span lang="ar" dir="rtl">اُدْرُسُوا</span></div>
 </section>
 <section class=opening id=sample>
 <div><h2>Two letters change the meaning.</h2><p>Arabic can express a whole sentence in two words. See how adding the word for “the” changes what you’re saying.</p></div>

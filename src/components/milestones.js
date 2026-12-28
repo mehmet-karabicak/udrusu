@@ -1,10 +1,7 @@
 // The same six divisions drive the course outline, final exam and results.
 const divisions=['Foundations','Possession and reference','Description and pronouns','Plurals and agreement','Dual forms and numbers','Reading and case endings']
-function rosette(index){
- const count=[8,10,12,6,16,8,16][index%7]
- const shape=['M0 -45L10 -25L0 -10L-10 -25Z','M0 -44Q18 -25 0 -12Q-18 -25 0 -44Z','M0 -44L13 -19L-13 -19Z'][index%3]
- const ring=Array.from({length:count},(_,i)=>'<path transform="rotate('+360*i/count+')" d="'+shape+'"/>').join('')
- return '<svg class=rosette aria-hidden=true viewBox="-52 -52 104 104" fill="none" stroke="currentColor" stroke-width="1.45"><circle r="48"/>'+ring+(index===6?'<circle r="40"/><g transform="scale(.79) rotate(11.25)">'+ring+'</g>':'')+'<path fill="currentColor" stroke="none" d="M0 -16L5 -11L12 -12L11 -5L16 0L11 5L12 12L5 11L0 16L-5 11L-12 12L-11 5L-16 0L-11 -5L-12 -12L-5 -11Z"/><circle r="5" stroke="none" fill="#143b33"/></svg>'
+function courseSeal(){
+ return '<span class="courseSeal" aria-hidden="true"></span>'
 }
 function courseMap(side=false){
  const parts=checkpoints.slice()
@@ -14,7 +11,7 @@ function courseMap(side=false){
   const done=course.slice(start,end).filter((_,j)=>saved[start+j]).length
   const range=end-start===4?'Lesson '+end/4:'Lessons '+(start/4+1)+'–'+end/4
   const heading=side?'<div class=mapLabel>'+roman[n]+' · '+divisions[i]+'</div>':
-   '<div class="mapHeading '+(passed(n)?'earned':'')+'">'+rosette(i)+'<div><small>Part '+roman[n]+' · '+range+'</small><h3>'+divisions[i]+'</h3></div><div class=mapCount>'+(passed(n)?'✓ Passed':done+' / '+(end-start)+' sets')+'</div></div>'
+   '<div class="mapHeading '+(passed(n)?'earned':'')+'">'+courseSeal()+'<div><small>Part '+roman[n]+' · '+range+'</small><h3>'+divisions[i]+'</h3></div><div class=mapCount>'+(passed(n)?'✓ Passed':done+' / '+(end-start)+' sets')+'</div></div>'
   const rows=outlines.slice(start/4,end/4).map((_,k)=>outline(start/4+k,side)).join('')
   if(side)return '<details class="coursePart"'+(rows.includes('class="current"')?' open':'')+'><summary class="mapLabel">'+roman[n]+' · '+divisions[i]+'</summary>'+rows+'</details>'
   return heading+rows+(checkpoints[i]?checkpoint(n):'')
@@ -44,7 +41,7 @@ function keepSeals(){
 function collection(){
  const items=achievementList()
  if(items.some((x,i)=>x.earned&&!state.seals?.[i])&&!previewing){keepSeals();save()}
- return '<section class=sealShelf><small>Achievements · '+items.filter(x=>x.earned).length+' of 7</small><h2>My seals</h2><div class=sealGrid>'+items.map((x,i)=>'<div class="'+(x.earned?'earned':'waiting')+'">'+rosette(i)+'<strong>'+x.title+'</strong><span>'+x.goal+'</span><small>'+(x.earned?'✓ Earned':x.value+' / '+x.target)+'</small></div>').join('')+'</div>'+(graduated()?button('Book 1 report & certificate →','graduation()','go'):'')+'</section>'
+ return '<section class=sealShelf><small>Achievements · '+items.filter(x=>x.earned).length+' of 7</small><h2>My seals</h2><div class=sealGrid>'+items.map(x=>'<div class="'+(x.earned?'earned':'waiting')+'"><div class="achievementStamp" aria-hidden="true"></div><strong>'+x.title+'</strong><span>'+x.goal+'</span><small>'+(x.earned?'Earned':x.value+' / '+x.target)+'</small></div>').join('')+'</div>'+(graduated()?button('Book 1 report & certificate →','graduation()','go'):'')+'</section>'
 }
 function bookDate(){
  const dates=checkpoints.map((_,i)=>reports(state.tests[i+1]).find(r=>r.marks.filter(Boolean).length>=16)?.date).filter(Boolean)
@@ -63,7 +60,7 @@ function graduation(celebrate=false){
  if(location.hash==='#profile')location.hash=''
  const {scores,strong,revisit}=bookAnalysis()
  const date=bookDate()
- panel('Book 1 · Completion','<article class="bookHonours'+(celebrate?' celebrateBook':'')+'"><div class=bookMedal>'+rosette(6)+'</div><small>Madina Arabic · Book 1</small><h1>Book 1 complete</h1><p>'+esc(acct.learnerName)+(date?' · '+date:'')+'</p><p>23 lessons · 92 sets · 552 exercises</p><div class=cpActions>'+button('Download certificate','bookPDF(false)','go')+button('Download report','bookPDF(true)')+'</div></article>'+
+ panel('Book 1 · Completion','<article class="bookHonours'+(celebrate?' celebrateBook':'')+'"><div class=bookMedal>'+courseSeal()+'</div><small>Madina Arabic · Book 1</small><h1>Book 1 complete</h1><p>'+esc(acct.learnerName)+(date?' · '+date:'')+'</p><p>23 lessons · 92 sets · 552 exercises</p><div class=cpActions>'+button('Download certificate','bookPDF(false)','go')+button('Download report','bookPDF(true)')+'</div></article>'+
  '<div class=bookRecord><h2>Academic record</h2><p>Best scores across all attempts</p>'+scores.map((score,i)=>button('<span>'+roman[i+1]+' · '+(i===5?'Final exam':divisions[i])+'</span><strong>'+score+' / 20 ↗</strong>','take('+(i+1)+')','afrow')).join('')+
  (acct.limits.mastery?'<h3>Strengths</h3><p>'+strong+'</p><h3>Prepare for Book 2</h3><p>Book 2 is not available yet. '+(revisit.length?'Start with these topics from your recent mistakes.':'Keep your vocabulary fresh with a mixed review and a daily reading.')+'</p>'+
  revisit.map(r=>button(r.name+' ↗','focusPractice('+r.key+')')).join(''):button('Grammar progress','strengths()'))+button('Open review →','review()')+button('Daily reading →','readToday()')+'</div>',true)
@@ -73,11 +70,16 @@ async function bookPDF(report){
  if(report&&!await acct.authorize('exports'))return
  if(!graduated())return
  try{
-  const stamp=new Image(),medal=new Image()
+  const stamp=new Image()
   stamp.src='/favicon.svg?v=kufic02n'
-  const svg=rosette(6).replace('<svg class=rosette aria-hidden=true','<svg xmlns="http://www.w3.org/2000/svg" width="520" height="520"').replaceAll('currentColor','#ae8131')
-  medal.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
-  await Promise.all([stamp.decode(),medal.decode(),document.fonts.ready])
+  await Promise.all([stamp.decode(),document.fonts.ready])
+  const medal=document.createElement('canvas')
+  medal.width=medal.height=520
+  const inkStamp=medal.getContext('2d')
+  inkStamp.drawImage(stamp,0,0,520,520)
+  inkStamp.globalCompositeOperation='source-in'
+  inkStamp.fillStyle='#ae8131'
+  inkStamp.fillRect(0,0,520,520)
   const c=document.createElement('canvas');c.width=1785;c.height=2526
   const g=c.getContext('2d');g.scale(3,3)
   const ink='#102d28',gold='#926920'

@@ -1,19 +1,37 @@
 .mapHeading,.sealShelf,.bookHonours{border-top:1px solid var(--rule);margin-top:36px;padding:28px 0 20px}
 .mapHeading{display:flex;align-items:center;gap:18px}
-.rosette{display:block;width:56px;height:auto;flex:none;color:var(--muted);opacity:.6}
-.earned .rosette,.bookMedal .rosette{color:#a47120;opacity:1}
-.night .earned .rosette,.night .bookMedal .rosette{color:#edca80}
+.courseSeal{display:block;width:44px;aspect-ratio:1;flex:none;background:currentColor;mask:url(/favicon.svg) center/contain no-repeat;color:var(--muted);opacity:.55}
+.earned .courseSeal,.bookMedal .courseSeal{color:#a47120;opacity:1}
+.night .earned .courseSeal,.night .bookMedal .courseSeal{color:#edca80}
 .mapHeading h3{font:500 clamp(24px,3vw,36px)/1.1 var(--ui-heading);margin:7px 0 0}
 .mapCount{margin-left:auto;font-size:16px;white-space:nowrap}
 #syllabus .mapLabel{border-top:1px solid #ffffff38;padding:22px 8px 10px;margin-top:18px;font:500 21px/1.25 var(--ui-heading);color:#eee5cd}
-.sealGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);margin:22px 0}
-.sealGrid>div{background:#faf7ef;text-align:center;padding:24px 10px;display:grid;justify-items:center;align-content:start;gap:6px;font-size:16px}
+.sealGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);margin:22px 0}
+.sealGrid>div{background:#faf7ef;text-align:center;padding:24px 10px;display:grid;justify-items:center;grid-template-rows:auto auto 1fr auto;gap:6px;font-size:16px;overflow-wrap:anywhere}
 .night .sealGrid>div{background:#162c28}
 .sealGrid>div:last-child{grid-column:span 2}
-.sealGrid .rosette{width:78px;margin-bottom:10px}
-.sealGrid .waiting .rosette{opacity:.36}
+.achievementStamp{width:56px;height:56px;margin:4px auto 14px;background:#929c92;mask:url('/favicon.svg') center/contain no-repeat}
+.night .achievementStamp{background:#637972}
+.sealGrid>div:nth-child(1){--metal:#874724;--glint:#c5804c;--night-metal:#cc8654;--night-glint:#ffcd98}
+.sealGrid>div:nth-child(2){--metal:#194381;--glint:#518ed0;--night-metal:#639cea;--night-glint:#bbdcff}
+.sealGrid>div:nth-child(3){--metal:#66358b;--glint:#a574ca;--night-metal:#b087df;--night-glint:#e8caff}
+.sealGrid>div:nth-child(4){--metal:#075b41;--glint:#2e9870;--night-metal:#43ba88;--night-glint:#a4f2c7}
+.sealGrid>div:nth-child(5){--metal:#8a203d;--glint:#cf5b70;--night-metal:#ec7189;--night-glint:#ffc0c8}
+.sealGrid>div:nth-child(6){--metal:#00626b;--glint:#28a5aa;--night-metal:#48c6d0;--night-glint:#a5f5ef}
+.sealGrid>div:last-child{--metal:#97600d;--glint:#e6b13a;--night-metal:#deb043;--night-glint:#ffe69c}
+.sealGrid .earned{--tone:var(--metal);--shine:var(--glint)}
+.night .sealGrid .earned{--tone:var(--night-metal);--shine:var(--night-glint)}
+.sealGrid .earned .achievementStamp{background:linear-gradient(125deg,var(--tone) 8%,var(--shine) 44%,var(--tone) 88%)}
+.sealGrid .earned:last-child .achievementStamp{transform:scale(1.14)}
+@media(prefers-reduced-motion:no-preference){
+ .sealGrid .earned:last-child .achievementStamp::after{content:"";display:block;height:100%;background:linear-gradient(110deg,transparent 40%,#fff8d690,transparent 60%);background-size:300% 100%;animation:sealGlint 1.8s ease-in-out .4s both}
+}
+@keyframes sealGlint{from{background-position:100% 0}to{background-position:0 0}}
+.sealGrid>div>small{margin-top:8px;display:flex;align-items:center;gap:8px}
+.sealGrid .earned small::before,.sealGrid .earned small::after{content:"";width:5px;height:5px;background:var(--tone);transform:rotate(45deg)}
+.sealGrid .waiting small{color:inherit;opacity:.8}
 #studio .bookHonours{text-align:center;border-block:3px double var(--rule);padding:32px 0}
-.bookMedal .rosette{width:clamp(115px,17vw,180px);margin:0 auto 18px}
+.bookMedal .courseSeal{width:clamp(115px,17vw,180px);margin:0 auto 18px}
 #studio .bookHonours h1{margin:14px auto}
 #studio .bookRecord{margin:36px auto;max-width:700px}
 #studio .bookRecord h3{margin:30px 0 10px}
@@ -22,11 +40,11 @@
 @media(max-width:720px){
  .sealGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .mapHeading{display:grid;grid-template-columns:auto 1fr;gap:6px 12px}
- .mapHeading .rosette{grid-row:span 2;width:44px}
+ .mapHeading .courseSeal{grid-row:span 2;width:36px}
  .mapCount{margin:0;grid-column:2}
 }
 @media(prefers-reduced-motion:no-preference){
- .celebrateBook .rosette{animation:bookSeal 1.65s cubic-bezier(.2,.75,.22,1) both}
+ .celebrateBook .courseSeal{animation:bookSeal 1.65s cubic-bezier(.2,.75,.22,1) both}
  .celebrateBook>:not(.bookMedal){animation:bookReveal .75s .65s both}
  @keyframes bookSeal{0%{transform:rotate(-135deg) scale(.15);opacity:0}65%{transform:rotate(8deg) scale(1.12);filter:drop-shadow(0 0 12px #deb252)}100%{transform:none}}
  @keyframes bookReveal{from{opacity:0;transform:translateY(12px)}}

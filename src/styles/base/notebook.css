@@ -86,9 +86,20 @@ body .go,#front nav .go{border-radius:32px;padding-inline:26px}
 #chapter #syllabus .previewMenu option{background:#11332e;color:#fff}
 #chapter #syllabus .module button:is(.current,:hover){background:transparent!important;color:#ffda91!important;border-color:transparent!important}
 #chapter #syllabus .module button.current{box-shadow:inset 2px 0 #efc879;border-radius:0}
-:is(#chapter #syllabus,#front #topics) .module .seal.finished{
- border:0;border-radius:0;background:#f7d386;mask:url('/favicon.svg') center/contain no-repeat
+.module .seal.lessonStamp{
+ --ink-stamp:#f7d386;width:19px;height:19px;border:none;border-radius:0;
+ background:linear-gradient(to bottom,var(--ink-stamp) var(--filled),transparent var(--filled)),#f7d38640;
+ mask:url('/favicon.svg') center/contain no-repeat
 }
+#topics .module .seal.lessonStamp{--ink-stamp:#946719;background-color:#94671940}
+.night #topics .module .seal.lessonStamp{--ink-stamp:#f7d386;background-color:#f7d38640}
+@media(prefers-reduced-motion:no-preference){
+ .lessonStamp.justEarned::after{
+  content:"";width:100%;height:100%;background:linear-gradient(120deg,transparent 36%,#fff 50%,transparent 64%) 100% 0/300% 100%;
+  animation:lessonShine 1s ease-in-out .25s both
+ }
+}
+@keyframes lessonShine{from{background-position:100% 0}to{background-position:0 0}}
 .setComplete{display:block;flex:none;width:7px;height:7px;transform:rotate(45deg);margin-inline: auto 4px;background:#f7d386}
-#front #topics .module .seal.finished,#topics .setComplete{background:#946719}
-.night #front #topics .module .seal.finished,.night #topics .setComplete{background:#f7d386}
+#topics .setComplete{background:#946719}
+.night #topics .setComplete{background:#f7d386}
