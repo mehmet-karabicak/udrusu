@@ -25,7 +25,56 @@ function lessonRule(i,text){
  case 17:return words([['عَلَى','on'],['فِي','in'],['مَكْتَبٌ','a desk'],['حَقِيبَةٌ','a bag']])+prose('The khabar can describe the book or tell us where it is. Compare these sentences.')+rows([['الْكِتَابُ جَدِيدٌ','The book is new.'],['الْكِتَابُ عَلَى الْمَكْتَبِ','The book is on the desk.'],['الْكِتَابُ فِي الْحَقِيبَةِ','The book is in the bag.']])+prose('In the next set, you’ll see why الْمَكْتَبِ ends in a kasrah after عَلَى.')
  case 18:return prose(text.split(' So ')[0])+rows([['فِي بَيْتٍ','in a house'],['فِي الْبَيْتِ','in the house'],['عَلَى مَكْتَبٍ','on a desk'],['عَلَى الْمَكْتَبِ','on the desk']])+prose('The preposition changes the ending, but the noun keeps its definiteness.')
  case 19:return prose(text.split(' أَيْنَ الْكِتَابُ')[0])+rows([['أَيْنَ الْكِتَابُ؟','Where is the book?'],['أَيْنَ الْحَقِيبَةُ؟','Where is the bag?']])+prose('Notice that الْقَلَمُ keeps its ḍammah after أَيْنَ. Unlike فِي and عَلَى, أَيْنَ is not a preposition. You can answer with a complete sentence or simply give the location.')+rows([['عَلَى الْمَكْتَبِ','On the desk.']])
- case 20:return words([['غُرْفَةٌ','a room'],['قَدِيمٌ','old'],['صَغِيرٌ','small']])+lineOfArabic(lessonLines[i][2])+prose('An adjective agrees with its noun in gender, definiteness and grammatical case. Both الْكِتَابُ and الْجَدِيدُ end in ḍammah. After عَلَى, both الْمَكْتَبِ and الْكَبِيرِ end in kasrah. When the noun becomes majrūr, its adjective follows it.')+prose('Can you answer these questions without looking at the translation?')+['أَيْنَ الْكِتَابُ الْقَدِيمُ؟','أَيْنَ الْحَقِيبَةُ؟','أَيْنَ الْقَلَمُ؟'].map(lineOfArabic).join('')
+ case 20:return words([['غُرْفَةٌ','a room'],['قَدِيمٌ','old'],['صَغِيرٌ','small']])+lineOfArabic(lessonLines[i][2])+prose('An adjective agrees with its noun in gender, definiteness and grammatical case. Both الْكِتَابُ and الْجَدِيدُ end in ḍammah. In عَلَى الْمَكْتَبِ الْكَبِيرِ, both the noun and its adjective end in kasrah. When the noun becomes majrūr, its adjective follows it.')+prose('Can you answer these questions without looking at the translation?')+['أَيْنَ الْكِتَابُ الْقَدِيمُ؟','أَيْنَ الْحَقِيبَةُ؟','أَيْنَ الْقَلَمُ؟'].map(lineOfArabic).join('')
+ case 21:return prose(text.split(' This construction')[0])+
+  rows([['إِضَافَةٌ','iḍāfah · a link between nouns'],['مُضَافٌ','muḍāf · the first noun, here the object'],['مُضَافٌ إِلَيْهِ','muḍāf ilayh · the second noun, here the owner']])+
+  prose('In كِتَابُ الطَّالِبِ, كِتَابُ is the muḍāf and الطَّالِبِ is the muḍāf ilayh.')+
+  rows([['قَلَمُ الطَّالِبِ','the student’s pen'],['حَقِيبَةُ الطَّالِبِ','the student’s bag']])+
+  prose('An iḍāfah can also express a relationship between two things. بَابُ الْبَيْتِ means “the door of the house”.')
+ case 22:return prose(text.split(' Compare')[0])+
+  rows([['كِتَابُ طَالِبٍ','a student’s book · kitābu ṭālibin'],['كِتَابُ الطَّالِبِ','the student’s book · kitābu ṭ-ṭālibi']])+
+  prose(text.slice(text.indexOf('With ال')))
+ case 23:{
+  const contrast=text.indexOf('In الْبَابُ الْجَدِيدُ')
+  return prose(text.slice(0,contrast).trim())+
+   rows([['الْبَابُ الْجَدِيدُ','the new door'],['بَابُ الْبَيْتِ','the door of the house']])+
+   prose(text.slice(contrast))
+ }
+ case 24:return prose(text.split(' Look closely')[0])+rows([['فِي حَقِيبَةِ الطَّالِبِ','in the student’s bag']])+prose('The first noun ends in kasrah because it follows فِي. The second ends in kasrah because it is the muḍāf ilayh. A muḍāf can take different endings depending on its position in the sentence.')
+ case 25:return prose(text.split(' الطَّالِبَةُ')[0])+
+  rows([['الطَّالِبَةُ مُجْتَهِدَةٌ','The female student is hardworking.'],['هِيَ مُجْتَهِدَةٌ','She is hardworking.']])+
+  prose('For objects, English uses “it” in both examples below. Arabic uses هُوَ for الْبَابُ and هِيَ for النَّافِذَةُ.')+
+  rows([['هُوَ مَفْتُوحٌ','It is open · the door'],['هِيَ مَفْتُوحَةٌ','It is open · the window']])+prose(text.slice(text.indexOf('We call هُوَ')))
+ case 26:return prose(text.split(' Look closely')[0])+
+  prose('When a pronoun is attached to حَقِيبَةٌ, the tāʾ marbūṭah becomes a regular ت.')+
+  rows([['حَقِيبَتُهُ','his bag'],['حَقِيبَتُهَا','her bag']])
+ case 27:return prose(text.split(' Compare')[0])+
+  rows([['مَكْتَبُهُ','his desk'],['عَلَى مَكْتَبِهِ','on his desk']])+
+  prose(text.slice(text.indexOf('The preposition'),text.lastIndexOf(' Compare')))+
+  rows([['عَلَى مَكْتَبِهِ','on his desk'],['عَلَى مَكْتَبِهَا','on her desk']])
+ case 28:return prose(text.split(' Now compare')[0])+
+  rows([['كِتَابُهَا','her book'],['حَقِيبَتُهَا','her bag']])+prose(text.slice(text.indexOf('Although')))
+ case 29:return prose(text.split(' Bilal says')[0])+
+  rows([['أَنَا مُجْتَهِدٌ','Bilal · I am hardworking.'],['أَنَا مُجْتَهِدَةٌ','Maryam · I am hardworking.']])+
+  prose(text.slice(text.indexOf('To say that'),text.indexOf(' Compare')))+
+  words([['كِتَابُهُ','his book'],['كِتَابُهَا','her book'],['كِتَابِي','my book']])+
+  prose(text.slice(text.indexOf('The same rules'),text.indexOf(' You can now')))+
+  rows([['كِتَابِي عَلَى الْمَكْتَبِ','My book is on the desk.']])
+ case 30:return prose(text.split(' The same distinction')[0])+
+  rows([['أَيْنَ كِتَابُكَ؟','To Bilal · Where is your book?'],['أَيْنَ كِتَابُكِ؟','To Maryam · Where is your book?']])+
+  prose(text.slice(text.indexOf('The attached'),text.indexOf(' When Bilal')))+
+  rows([['أَيْنَ قَلَمُكَ؟','Where is your pen?'],['قَلَمِي فِي حَقِيبَتِي.','My pen is in my bag.']])+
+  prose(text.slice(text.indexOf('The same pen')))
+ case 31:return prose(text.split(' For a nearby')[0])+
+  '<table class="pointingTable"><thead><tr><th>Gender</th><th>Near · this</th><th>Far · that</th></tr></thead><tbody>'+
+  [['Masculine','هَذَا','ذَلِكَ'],['Feminine','هَذِهِ','تِلْكَ']].map(([label,...pair])=>'<tr><th scope="row">'+label+'</th>'+pair.map(w=>'<td>'+lineOfArabic(w)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'+
+  prose('You can also point out who owns something.')+
+  rows([['هَذَا كِتَابِي','This is my book.'],['تِلْكَ حَقِيبَتُكَ','That is your bag.']])+
+  prose('How does adding ال to كِتَابٌ change the meaning?')+
+  rows([['هَذَا كِتَابٌ','This is a book.'],['هَذَا الْكِتَابُ','this book']])+
+  prose(text.slice(text.indexOf('In the first example')))
+ case 32:return rows([['أَيْنَ حَقِيبَتُكَ؟','Maryam · Where is your bag?'],['حَقِيبَتِي عَلَى الْمَكْتَبِ الْكَبِيرِ.','Bilal · My bag is on the large desk.']])+
+  prose('Both are referring to the same bag. '+text.slice(text.indexOf('Maryam calls')))
  default:return prose(text)
  }
 }

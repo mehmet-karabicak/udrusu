@@ -1,3 +1,7 @@
+import {eightWords,eightPhrases} from './lesson-eight-audio.mjs'
+import {sevenWords,sevenPhrases} from './lesson-seven-audio.mjs'
+import {examples} from './examples.mjs'
+import {sixWords,sixPhrases} from './lesson-six-audio.mjs'
 import foundations from './course.mjs'
 import {curriculum} from './engine.mjs'
 const {sets,lessons}=curriculum(foundations,{results:{}})
@@ -20,11 +24,36 @@ const pitfalls=[
  'In النَّافِذَةُ الْمَفْتُوحَةُ وَاسِعَةٌ, الْمَفْتُوحَةُ is the naʿt. The khabar is وَاسِعَةٌ.'
 ]
 pitfalls.push('فِي means “in”. عَلَى means “on”.','A preposition changes case without changing definiteness.','أَيْنَ does not make the noun majrūr.','After عَلَى, the adjective in الْمَكْتَبِ الْكَبِيرِ shares the final kasrah of the noun.')
-const clips={'بَيْتٌ':'02/word-16','فِي':'04/word-37','عَلَى':'04/word-38','مَكْتَبٌ':'04/word-39','حَقِيبَةٌ':'04/word-40','أَيْنَ':'04/word-41','يَدٌ':'06/word-71','حَمْزَةُ':'10/word-135','جَدِيدَةٌ':'09/word-101','كَبِيرٌ':'03/word-30','وَاسِعٌ':'21/word-288','قَلَمٌ':'01/word-03','جَدِيدٌ':'03/word-29','بَابٌ':'01/word-06','مَفْتُوحٌ':'03/word-27','مُغْلَقٌ':'03/word-28','كِتَابٌ':'01/word-02','الْكِتَابُ':'03/word-25','نَجْمٌ':'03/word-34','وَالشَّمْسُ':'03/word-36'}
+pitfalls.push(
+ "English puts the student first in “the student’s book”. Arabic puts كِتَابُ first.",
+ "The muḍāf loses tanwīn, but it still has a case ending.",
+ "In بَابُ الْبَيْتِ the article on الْبَيْتِ makes the whole phrase definite. Adding ال to بَابُ would break the iḍāfah.",
+ "In مِفْتَاحُ بَابِ الْبَيْتِ the middle noun بَابِ is majrūr because it follows مِفْتَاحُ. It has no tanwīn because it also begins بَابِ الْبَيْتِ."
+)
+pitfalls.push(
+ 'English “it” can be هُوَ or هِيَ. The gender of the Arabic noun determines which one fits.',
+ 'The owner determines the ending. In حَقِيبَتُهُ the bag is feminine and its owner is male.',
+ 'In عَلَى مَكْتَبِهِ the kasrah changes the sound of the pronoun. It still refers to the same owner.',
+ 'In حَقِيبَتُهُ كَبِيرَةٌ the pronoun refers to Bilal, while the adjective describes the bag.'
+)
+pitfalls.push(
+ 'أَنَا stays the same for Bilal and Maryam. The description changes to agree with the speaker.',
+ 'The vowel on ـكَ or ـكِ depends on whom you address, even when the object is identical.',
+ 'هَذَا كِتَابٌ is a sentence. In هَذَا الْكِتَابُ جَدِيدٌ the first two words together form the topic.',
+ 'In تِلْكَ حَقِيبَتُهُ the demonstrative points to the bag. The ending identifies Khalid as its owner.'
+)
+const clips={'كِتَابُ مَنْ':'05/word-61','أَنَا':'04/word-46','أَنْتَ':'04/word-47','هَذَا':'01/word-01','ذَلِكَ':'02/word-15','هَذِهِ':'06/word-66','تِلْكَ':'07/word-76','كِتَابِي':'10/word-113','كِتَابُكَ':'10/word-114','أَخٌ':'10/word-118','أَنْتِ':'12/word-152','كِتَابُكِ':'12/word-155','مَنْ':'01/word-11','هُوَ':'04/word-42','هِيَ':'04/word-43','طَالِبَةٌ':'04/word-44','طَالِبٌ':'01/word-12','مِفْتَاحٌ':'01/word-04','بَيْتٌ':'02/word-16','فِي':'04/word-37','عَلَى':'04/word-38','مَكْتَبٌ':'04/word-39','حَقِيبَةٌ':'04/word-40','أَيْنَ':'04/word-41','يَدٌ':'06/word-71','حَمْزَةُ':'10/word-135','جَدِيدَةٌ':'09/word-101','كَبِيرٌ':'03/word-30','وَاسِعٌ':'21/word-288','قَلَمٌ':'01/word-03','جَدِيدٌ':'03/word-29','بَابٌ':'01/word-06','مَفْتُوحٌ':'03/word-27','مُغْلَقٌ':'03/word-28','كِتَابٌ':'01/word-02','الْكِتَابُ':'03/word-25','نَجْمٌ':'03/word-34','وَالشَّمْسُ':'03/word-36'}
 const words=[]
 for(const [set,s] of sets.entries())for(const [ar,en] of s.words){
  if(words.some(w=>w.ar===ar))continue
- const group=ar==='أَيْنَ'?'Questions':['فِي','عَلَى'].includes(ar)?'Prepositions':/genitive|preposition/.test(en)?'Grammar':/desk|bag|vessel|house|room|escape/.test(en)?'Nouns':/^وَ(?!اس)/.test(ar)?'Connectors':/^(masculine|feminine)$|topic|news|noun being described|adjective/.test(en)?'Grammar':/hand|Hamzah|lamp|\bpen\b|garden|book|moon|door|star|sun|window|courtyard/.test(en)?'Nouns':'Descriptions'
+ const group=set>=28?(
+  /^(I$|you )/.test(en)?'Pronouns':/^(this|that) /.test(en)?'Pointing':
+  /speaker|demonstrative/.test(en)?'Grammar':en==='Khalid'?'Names':en==='a brother'?'People':/^(who|whose book)$/.test(en)?'Questions':'Phrases'
+ ):set>=24?(
+  en.includes('pronoun')?'Grammar':/^(Bilal|Maryam)$/.test(en)?'Names':
+  en.includes('student')?'People':en.startsWith('hardworking')?'Descriptions':
+  /^(he or|she or)/.test(en)?'Pronouns':'Phrases'
+ ):set>=20?(/link between|iḍāfah/.test(en)?'Grammar':ar==='طَالِبٌ'?'People':ar.includes(' ')?'Phrases':'Nouns'):ar==='أَيْنَ'?'Questions':['فِي','عَلَى'].includes(ar)?'Prepositions':/genitive|preposition/.test(en)?'Grammar':/desk|bag|vessel|house|room|escape/.test(en)?'Nouns':/^وَ(?!اس)/.test(ar)?'Connectors':/^(masculine|feminine)$|topic|news|noun being described|adjective/.test(en)?'Grammar':/hand|Hamzah|lamp|\bpen\b|garden|book|moon|door|star|sun|window|courtyard/.test(en)?'Nouns':'Descriptions'
  words.push({ar,en,group,set,unit:s.lesson-1,clip:clips[ar]?'/audio/lesson-'+clips[ar]+'.mp3':null})
 }
 function exercise(q,n){
@@ -42,19 +71,30 @@ const added=['الْكِتَابُ','الْمِصْبَاحُ','قَلَمٌ','�
 const order=c=>['وَاسِعٌ','وَاسِعَةٌ','مَفْتُوحَةٌ','مُغْلَقَةٌ','ظَاهِرَةٌ'].indexOf(c.ar)
 words.sort((a,b)=>Number(a.set>=16)-Number(b.set>=16)||(a.set===13&&b.set===13&&order(a)>=0&&order(b)>=0?order(a)-order(b):added.indexOf(a.ar)-added.indexOf(b.ar)))
 const firstClips={...{"ظَاهِرٌ":"vocab-1","الْبَابُ":"vocab-2","الشَّمْسُ":"vocab-3","وَ":"vocab-4","وَالْقَمَرُ":"vocab-5","وَالنَّجْمُ":"vocab-6","الْمُنِيرُ":"vocab-7","الْمَفْتُوحُ":"vocab-8","الْمُغْلَقُ":"vocab-9","الْفِنَاءُ":"vocab-10","النَّافِذَةُ":"vocab-11","وَاسِعَةٌ":"vocab-12","مَفْتُوحَةٌ":"vocab-13","مُغْلَقَةٌ":"vocab-14","ظَاهِرَةٌ":"vocab-15","وَمَفْتُوحٌ":"vocab-16","وَمَفْتُوحَةٌ":"vocab-17","وَمُغْلَقَةٌ":"vocab-18","الْوَاسِعُ":"vocab-19","الْوَاسِعَةُ":"vocab-20","الْقَلَمُ":"vocab-21","الْجَدِيدُ":"vocab-22","الْحَدِيقَةُ":"vocab-23","مَنْعُوتٌ":"vocab-24","نَعْتٌ":"vocab-25","مُذَكَّرٌ":"vocab-26","مُؤَنَّثٌ":"vocab-27","نَافِذَةٌ":"vocab-28","كَبِيرَةٌ":"vocab-29","الْمَفْتُوحَةُ":"vocab-30","الْمُغْلَقَةُ":"vocab-31","زُجَاجَةٌ":"vocab-32","الْبَيْتُ":"vocab-33","الْمَفَرُّ":"vocab-34","غُرْفَةٌ":"vocab-35","قَدِيمٌ":"vocab-36","صَغِيرٌ":"vocab-37","جَنَّةٌ":"vocab-38","عَالِيَةٌ":"vocab-40"},'أَحَدٌ':'ahad','مُبْتَدَأٌ':'mubtada','خَبَرٌ':'khabar','الْقَمَرُ':'moon','النَّجْمُ':'star','مُنِيرٌ':'bright','مَحْجُوبٌ':'hidden','اللَّهُ':'allah'}
-words.push({ar:'اللَّهُ',en:'Allah',set:0,unit:0,group:'Names'})
-words.push({ar:'أَحَدٌ',en:'One',set:0,unit:0,group:'Descriptions'})
+// Preserve saved review indexes for the two original supplementary cards.
+words.splice(words.filter(w=>w.set<20).length,0,
+ {ar:'اللَّهُ',en:'Allah',set:0,unit:0,group:'Names'},
+ {ar:'أَحَدٌ',en:'One',set:0,unit:0,group:'Descriptions'}
+)
 for(const word of words){
  if(word.ar==='حَرْفُ الْجَرِّ')word.clip='/audio/sentences/set-18-03.mp3'
  if(word.ar==='اِسْمٌ مَجْرُورٌ')word.clip='/audio/sentences/set-18-04.mp3'
 }
 for(const word of words)if(firstClips[word.ar])word.clip='/audio/foundations/'+firstClips[word.ar]+'.mp3'
+for(const word of words){
+ const key=word.ar.normalize()
+ word.clip=eightWords[key]||eightPhrases[key]||sixWords[key]||sevenWords[key]||sixPhrases[key]||sevenPhrases[key]||word.clip
+}
 const guides=sets.map((s,i)=>[lessons[s.lesson-1].title,s.title,null,null,pitfalls[i]])
 const course=sets.map((s,i)=>[s.title,s.intro,s.intro,s.example,s.translation,s.rule,s.questions.map((q,k)=>exercise(q,i*6+k))])
 const outlines=lessons.map(l=>[l.title,l.sets[0].intro,l.sets[0].example,l.sets[0].translation])
 const topics=lessons.map(l=>[l.title,...l.sets.map(s=>s.number)])
 // Only flag an unexplained form in the excerpt itself. Omit general previews.
 const later={
+ listener:"إِنَّ adds emphasis. The ending in إِنِّي is another use of the speaker’s yāʾ. We will study this construction in a later lesson.",
+ pointing:"In the question to Mūsā, the preposition بِـ in بِيَمِينِكَ means “in”. The speaker uses يَا مُوسَىٰ to address Mūsā directly.",
+ independent:'The ending ـايَ in عَصَايَ includes the pronoun ي meaning “my”. Lesson 8 introduces this use of ي.',
+ belongings:"The location فِي جِيدِهَا appears before حَبْلٌ (“a rope”). Arabic sometimes places the khabar before the mubtadaʾ. You will learn more about this word order in a later lesson.",
  switch:'هُوَ means “it” here. English supplies “is” after it. Lesson 7 explores how this pronoun refers back to something already mentioned.',
  label:'In Set 7, وَ meant “and”. Here it introduces an oath and means “by”. It gives الْكِتَابِ a final kasrah, the short “i” vowel, and الْمُبِينِ takes the same ending. We’ll study this use of وَ when we cover oaths.',
  news:'You might recognise the letters ال in الصَّلَاةُ but hear a doubled ṣ instead of an l. Set 6 explains that sound. In Set 7, you’ll see how وَ joins this part of the hadith to what came before it.',
@@ -69,9 +109,13 @@ const extracts=sets.map(({source,id})=>{
 const meanings=sets.map(s=>s.source?.[3].split('|')||[])
 const links=Object.fromEntries(sets.flatMap((s,i)=>s.source?[[extracts[i][0],s.source.slice(0,2)]]:[]))
 const assessment=foundations.parts[0].assessment
-const checkpoints=[{end:foundations.parts[0].lessons.flatMap(l=>l.sets).length,title:assessment.title,pass:assessment.pass,size:assessment.questions.length}]
+let end=0
+const checkpoints=foundations.parts.flatMap(({lessons,assessment:a})=>{
+ end+=lessons.flatMap(l=>l.sets).length
+ return a?[{end,title:a.title,pass:a.pass,size:a.questions.length}]:[]
+})
 const divisions=foundations.parts.map(p=>p.title)
-export const data={course,words,outlines,guides,topics,extracts,meanings,links,assessment,checkpoints,divisions}
+export const data={tutorExamples:sets.map(s=>examples[s.id]),course,words,outlines,guides,topics,extracts,meanings,links,assessment,checkpoints,divisions}
 export const id=foundations.id
 
 

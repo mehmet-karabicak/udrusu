@@ -11,7 +11,6 @@
  body:has(#phoneDock) :is(#practicePage,#studio.libraryScreen,#desk){scroll-padding-bottom:calc(var(--dock) + 24px)}
  #front:not(.visitor).phoneOutline #hub{display:none}
  #front:not(.visitor).phoneOutline #course{scroll-margin-top:100px}
- #front:not(.visitor) #brand .signature{display:none}
  #front#front:not(.visitor) nav,#studyBar#studyBar,#practicePage nav,#studio.libraryScreen>.cap,#memberPage nav{padding-block:7px;min-height:56px}
  #front:not(.visitor) nav #dashToggle,#studyBar #menuToggle,#studyBar #lessonToggle{min-height:42px;font-size:15px;padding:7px 11px;width:auto}
  #hub .afwelcome{gap:10px;padding:18px 0 0;margin:0 0 18px}

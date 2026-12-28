@@ -2,7 +2,7 @@
 .night body,.night #front,.night #desk,.night #studyBar,.night #panel,.night main{background:var(--page);color:var(--text)}
 .night :is(#front,#studyBar,#desk,#studio,#account,#panel,#syllabus) :is(h1,h2,h3,p,b,strong,span,small,label,summary,a,button,output,.question,.instruction,.context,.explanation,.studytext,.ar,.arab,.opt,.lessonname,.caption,.row,.relatedNote,.previewEn,.previewQ,.unit,.afrow,.hint,em){color:inherit!important;border-color:var(--line)}
 .night :is(#front,#studyBar,#desk,#studio,#account,#panel) :is(p,.instruction,.context,.caption,em,.hint){color:var(--quiet)!important}
-.night :is(#front,#studyBar,#desk,#studio,#account,#panel,#syllabus) :is(small,a,output,.star),.night #front #brand:after{color:var(--gold)!important}
+.night :is(#front,#studyBar,#desk,#studio,#account,#panel,#syllabus) :is(small,a,output,.star){color:var(--gold)!important}
 .night :is(#account,#studio,#syllabus),.night #account .top,.night #studio .cap,.night #hub .afstats,.night #topics .module[open],.night #front .checkpoint,.night #desk details[open],.night #studio .afrow,.night #studio .feedback,.night #studio .pill,.night #studio .afreading,.night #front #extra,.night #studyBar #menuToggle,.night #studyBar #lessonToggle,.night #front #dashToggle,.night #front #dashLinks>*{background:var(--panel);color:var(--text);border-color:var(--line)}
 .night #front #dashLinks>*{background:transparent}
 .night #hub .afnext{background:#183e35}

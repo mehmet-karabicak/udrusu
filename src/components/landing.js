@@ -2,7 +2,6 @@ function guest(){
 $('front').classList.add('visitor')
 $('front').querySelector('nav>div').innerHTML='<a href="#curriculum">Curriculum</a><a href="#pricing">Pricing</a><a href="#questions">FAQ</a>'+btn('Sign in',"auth('login')")+ '<a class="go beginLink" href="#plan">Get started</a>'
 $('welcome').hidden=true;$('hub').hidden=true
-if(!$('brand').querySelector('.signature'))$('brand').insertAdjacentHTML('beforeend','<span class=signature lang=ar dir=rtl>اُدْرُسُوا</span>')
 const chapters=[
 ['This is…','هَذَا قَلَمٌ','Name nearby objects, introduce people and ask simple questions.','This is a pen.'],
 ['Near and far','ذَلِكَ بَيْتٌ','Point to things farther away and join ideas with وَ.','That is a house.'],
@@ -47,7 +46,7 @@ ${btn(finished?'Save my progress →':'Begin learning →',finished?'auth()':'tr
 <path d="M230 51V95M230 163V175M100 377H212M248 377H360M230 367 240 377 230 387 220 377Z"/>
 <path d="M230 372 235 377 230 382 225 377Z" fill="currentColor"/>
 </svg>
-<span lang=ar dir=rtl>اُدْرُسُوا</span></div>
+<img src="/favicon.svg" alt=""></div>
 </section>
 <section class=opening id=sample>
 <div><h2>Two letters change the meaning.</h2><p>Arabic can express a whole sentence in two words. See how adding the word for “the” changes what you’re saying.</p></div>

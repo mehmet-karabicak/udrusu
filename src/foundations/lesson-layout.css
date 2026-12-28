@@ -1,5 +1,14 @@
 .lessonCopy .inlineAr,.readingLine .ar{word-spacing:.22em;letter-spacing:normal}
 #desk .lessonCopy .inlineAr,#studio .lessonCopy .inlineAr{display:inline;font-size:1.23em;line-height:1.35;padding-inline:.18em;vertical-align:baseline}
+.pointingTable{width:100%;border-collapse:collapse;margin-block:1rem;text-align:center}
+.pointingTable th,.pointingTable td{padding:.45rem .15rem;border-block:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+.pointingTable th{font-size:clamp(.82rem,2vw,1rem)}
+.dialogueTurn{direction:ltr;text-align:center}
+.dialogueTurn+.pointingTable{width:100%;border-collapse:collapse;margin-block:1rem;text-align:center}
+.pointingTable th,.pointingTable td{padding:.45rem .15rem;border-block:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+.pointingTable th{font-size:clamp(.82rem,2vw,1rem)}
+.dialogueTurn{margin-top:.8rem;padding-top:.8rem;border-top:1px solid color-mix(in srgb,currentColor 16%,transparent)}
+.dialogueTurn small{font:600 .95rem 'Source Sans 3',sans-serif}
 .lessonParagraph+.lessonParagraph{margin-top:.85em}
 .lessonSample .readingLine:not(:first-child){margin-top:1rem}
 .readingLine{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.6rem}
@@ -12,3 +21,17 @@
 .sentencePairs .readingLine .ar{font-size:1.65rem;line-height:1.65}
 
 @media(max-width:650px){.sentencePairs>div{flex-direction:column;text-align:center}}
+#chapter #desk button.tutorBubble{border:none!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:0!important;overflow:visible}
+#chapter #desk .tutorBubble img{width:100%;height:100%;display:block;opacity:1;filter:none}
+#chapter #desk .tutorBubble svg{display:none}
+dialog.tutorPanel header img{width:34px;height:34px;opacity:1;filter:none;flex:none}
+.askExercise{font-size:1.1rem;line-height:1.7;padding:1rem;text-align:center}
+.roomGrid{display:grid;grid-template-columns:1.25fr 1fr;gap:12px}
+.roomZone{border:1px solid #b69a60;border-radius:12px;overflow:visible;cursor:pointer}
+.roomZone:last-child{grid-column:1/-1}
+#task .roomLabel{display:block;border-radius:11px 11px 0 0!important;background:#123932;color:#ffdfa0;width:100%;font:1.45rem/1.8 var(--ui-arabic);border:0;border-radius:0;padding:.4rem}
+.roomShelf{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-content:center;min-height:5rem;padding:.55rem;background:#b69a6012}
+#task>.roomShelf{margin-bottom:12px;border:1px dashed #b69a60;border-radius:12px}
+#task .roomChip{font:1.32rem/1.8 var(--ui-arabic);padding:.32rem .72rem;color:var(--text);background:var(--panel,#fffdf6);border:1px solid #b69a60;border-radius:9px;cursor:grab;box-shadow:0 2px #b69a6066}
+#task .roomChip[aria-pressed=true]{background:#ebcc84;color:#102f28;outline:2px solid #ba903e}
+@media(max-width:540px){.roomGrid{grid-template-columns:repeat(2,minmax(0,1fr))}#task .roomChip{padding:.3rem;font-size:1.1rem}}

@@ -1,4 +1,10 @@
 const grammarGlosses={
+ 'fatḥah':'The short a vowel above a letter',
+ 'sukūn':'A mark indicating that a consonant has no following vowel',
+ 'yāʾ':'The Arabic letter ي',
+ 'muḍāf ilayh':'The second noun in an iḍāfah, always in the genitive case',
+ 'muḍāf':'The first noun in an iḍāfah',
+ 'iḍāfah':'A link between nouns expressing possession or another relationship',
  'majrūr':'In the genitive case',
  'ḍammah':'The short u vowel above a letter',
  'ḍammatayn':'The double vowel mark pronounced un',

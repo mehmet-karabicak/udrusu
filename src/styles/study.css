@@ -20,7 +20,6 @@ body{--ink:var(--ui-pine);--vellum:var(--ui-paper);--rule:var(--ui-rule);--brass
 #account :is(input:not([type=radio],[type=range]),select),#studio :is(input,select){border-radius:var(--control-radius);border-color:#b9bfaf}
 #account button.go,#front:not(.visitor) button.go,#desk button.go,#studio button.go,#studyBar button,#front:not(.visitor) nav button{border-radius:var(--control-radius)}
 #front:not(.visitor) nav,#studyBar{border-bottom:1px solid var(--rule)}
-#front:not(.visitor) #brand:after{content:"اُدْرُسُوا";font:27px/1.6 Amiri;color:#896626;border-left:1px solid var(--rule);padding-left:13px;direction:rtl}
 #hub .afwelcome{padding:clamp(26px,4vw,54px) 0 14px}
 #hub .afwelcome h1{font-size:clamp(34px,4.3vw,60px);line-height:1.13}
 #hub .dayBox{background:transparent;border:0;border-radius:0;text-align:left}

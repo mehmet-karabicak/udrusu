@@ -29,12 +29,10 @@
 #studio .citation button.meaning,#desk .usage button.meaning,#hub .afreading button.meaning{font-family:inherit;line-height:1.9}
 #desk .explanation,#studio .explanation,#desk .question,#desk .studytext,#studio .feedback{font-family:'Source Sans 3',Amiri,'Segoe UI',sans-serif}
 @media(max-width:790px){
- #front:not(.visitor) #brand:after{font-size:23px;padding-left:8px}
  #hub .afwelcome{padding-top:18px}
  #hub .focusGrid{padding:18px 0}
  #account .top small,#studio .cap small{gap:6px;font-size:12px}
 
 }
-@media(max-width:380px){#front:not(.visitor) #brand:after{display:none}}
 #hub .afreading .relatedNote{display:block;text-align:left;width:100%;padding:13px 0;border-top:1px solid #947e524d;border-radius:0;color:inherit;line-height:1.5;font-size:16px}
 #hub .afreading button.relatedNote{text-decoration:underline;text-underline-offset:4px}

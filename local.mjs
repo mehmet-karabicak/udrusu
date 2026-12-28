@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs'
 import {createServer} from 'node:http'
-import {resources} from './src/foundations/adapter.mjs'
-import {page,api,health,hosted,lessonAudio,sendWeeklyReports} from './server.mjs'
+import {resources,passageOnly} from './src/foundations/adapter.mjs'
+import {page,api,canListen,health,hosted,lessonAudio,sendWeeklyReports} from './server.mjs'
 import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('.',import.meta.url)))
 const port=Number(process.env.PORT||3417)
@@ -13,7 +13,7 @@ if(hosted){
 }
 const icons=new Map([['/favicon.ico','image/x-icon'],['/favicon.svg','image/svg+xml'],['/apple-touch-icon.png','image/png']])
 for(const name of ['correct','wrong','complete'])icons.set('/audio/effects/'+name+'.wav','audio/wav')
-for(const path of resources)if(path.endsWith('.mp3'))icons.set(path,'audio/mpeg')
+for(const path of resources)if(path.endsWith('.wav'))icons.set(path,'audio/wav');else if(path.endsWith('.mp3'))icons.set(path,'audio/mpeg')
 for(const path of lessonAudio)icons.set(path,'audio/mpeg')
 const server=createServer(async(req,res)=>{
  try{
@@ -22,8 +22,10 @@ const server=createServer(async(req,res)=>{
  const path=req.url.split('?')[0]
  let out
  if(icons.has(path)&&['GET','HEAD'].includes(req.method)){
+  const restricted=passageOnly.has(path)
+  if(restricted&&!await canListen(req.headers.cookie)){res.writeHead(403,{'Cache-Control':'no-store'});res.end();return}
   const icon=readFileSync('public'+path)
-  res.writeHead(200,{'Content-Type':icons.get(path),'Cache-Control':'public, max-age=86400'})
+  res.writeHead(200,{'Content-Type':icons.get(path),'Cache-Control':restricted?'private, no-store':'public, max-age=86400'})
   res.end(icon);return
  }
  if(path==='/healthz'){

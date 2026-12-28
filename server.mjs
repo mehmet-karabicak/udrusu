@@ -243,6 +243,13 @@ function saveStudy(input,user,foundation){
  const checked=JSON.parse(progress(input,user&&{...user,progress:JSON.stringify(studyData(user,foundation))},foundation?6:20))
  return JSON.stringify(foundation?{...previous,foundationsV1:checked}:{...checked,foundationsV1:previous.foundationsV1})
 }
+export async function canListen(cookie=''){
+ const session=cookie.match(/(?:^|; *)hala_session=([^;]+)/)?.[1]
+ if(!session)return false
+ await (ready??=connect())
+ const user=await sql('SELECT u.plan FROM users u JOIN sessions s ON s.uid=u.id WHERE s.token=? AND s.expires>?').get(digest(session),Date.now())
+ return benefits(user?.plan).audio
+}
 export async function api(req){
  let headers={'Cache-Control':'no-store'},cookie=''
  function send(x,status=200){if(cookie)headers['Set-Cookie']='hala_session='+cookie+'; Path=/; HttpOnly; SameSite=Strict; Max-Age='+(cookie==='-'?0:2592000)+(hosted||new URL(req.url).protocol==='https:'?'; Secure':'');return Response.json(x,{status,headers})}

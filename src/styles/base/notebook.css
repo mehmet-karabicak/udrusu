@@ -72,3 +72,13 @@ body .go,#front nav .go{border-radius:32px;padding-inline:26px}
 #syllabus .current span{color:#ffda91}
 @media(min-width:801px){#syllabus{border-radius:0 26px 26px 0}}
 @media(max-width:500px){#front .sample{padding:20px 10px}#example b{font-size:31px}#front nav .go{padding-inline:16px}}
+
+#desk .sidebarToggle{display:none}
+@media(min-width:801px){
+ body.studying #chapter.railClosed{grid-template-columns:minmax(0,1fr)}
+ body.studying #chapter.railClosed aside#syllabus{display:none}
+ #desk nav>span:has(.sidebarToggle){display:flex;align-items:center;gap:10px}
+ #desk nav .sidebarToggle{display:inline-grid;place-items:center;width:38px;height:38px;padding:0;border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:var(--control-radius);color:inherit;background:transparent}
+ #desk nav .sidebarToggle:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
+ .sidebarToggle[aria-expanded=false] .railArrow{transform:translateX(31px) scaleX(-1)}
+}

@@ -43,3 +43,74 @@ test('matching titles and prompts distinguish pronunciation from translation',()
   assert.match(prompt,phonetic?/pronounced/:/translation/)
  }
 })
+
+test('Lesson 6 has four indexed rules, vocabulary and linked verses',()=>{
+ assert.deepEqual(data.extracts.slice(20,24).map(x=>x[0]),['110:1','56:89','26:85','1:4'])
+ for(let i=20;i<24;i++){
+  const ref=data.extracts[i][0]
+  assert.equal(data.links[ref][1],'https://quran.com/'+ref.replace(':','/'))
+  assert.ok(data.guides[i][4])
+  assert.ok(data.words.some(w=>w.set===i&&w.unit===5))
+  for(const [kind,,,options] of data.course[i][6]){
+   if(kind==='choice')assert.equal(new Set(options.map(o=>o.replace(/\p{M}/gu,''))).size,options.length)
+  }
+ }
+})
+
+test('Foundations uses its own course name and counts with or without a demo account',async()=>{
+ const {adapt}=await import('./adapter.mjs')
+ const {assemble}=await import('../page.mjs')
+ for(const demo of [false,true]){
+  const html=assemble(process.cwd(),(path,s)=>adapt(path,s,demo))
+  assert.ok(html.includes('Udrusu Arabic <em>Foundations</em>'))
+  assert.ok(!/\bMadina\b/i.test(html))
+  assert.ok(html.includes(data.course.length+' practice sets'))
+ }
+ assert.ok(assemble().includes('Madina Arabic <em>Book 1</em>'))
+})
+
+test('Lesson 7 indexes pronouns, verses and a complete reading passage',()=>{
+ assert.deepEqual(data.extracts.slice(24,28).map(x=>x[0]),['20:18','111:4','2:2','111:5'])
+ for(let i=24;i<28;i++){
+  assert.ok(data.words.some(w=>w.unit===6&&w.set===i))
+  assert.ok(data.guides[i][4])
+  assert.doesNotMatch(data.course[i][5],/###|^>/)
+  assert.equal(data.extracts[i][3].length,[24,27].includes(i)?2:1)
+  assert.equal(data.course[i][3].split(/(?<=[.])\s+| · /).length,data.course[i][4].split(/(?<=[.])\s+| · /).length)
+ }
+})
+
+test('Lesson 8 has four complete sets and eight labelled dialogue turns',async()=>{
+ const {lines}=await import('./sentences.mjs')
+ assert.deepEqual(data.extracts.slice(28,32).map(e=>e[0]),['20:18','20:12','20:17','12:90'])
+ for(let i=28;i<32;i++){
+  assert.ok(data.words.some(w=>w.unit===7&&w.set===i))
+  assert.ok(data.tutorExamples[i].length>=2&&data.guides[i][4])
+  assert.doesNotMatch(data.course[i][5],/###|^>|\|/)
+  assert.equal(data.extracts[i][3].length,[29,30].includes(i)?2:1)
+  for(const [kind,,,opts] of data.course[i][6])if(kind==='choice'||kind==='match'){
+   const labels=kind==='match'?opts.split('|'):opts
+   assert.equal(new Set(labels.map(s=>s.replace(/\p{M}/gu,''))).size,labels.length)
+  }
+ }
+ assert.equal(lines[31].length,8)
+ assert.equal(data.course[31][4].match(/Bilal:|Maryam:/g).length,8)
+})
+
+test('both checkpoints use their own scene, source sets and six-question report',async()=>{
+ const {adapt}=await import('./adapter.mjs')
+ const {runInNewContext}=await import('node:vm')
+ const ctx={course:[],shuffle:a=>a}
+ runInNewContext(adapt('curriculum/book-1/practice.js',''),ctx)
+ assert.deepEqual(data.checkpoints.map(c=>[c.end,c.pass,c.size]),[[16,5,6],[32,5,6]])
+ for(const n of [1,2]){
+  const tasks=ctx.exam(n)
+  assert.equal(tasks.length,6)
+  for(const t of tasks){
+   assert.equal(Math.floor(t.set/16),n-1)
+   assert.ok(ctx.sceneCard(t.set).includes(foundations.parts[n-1].assessment.example.split('\n')[0]))
+  }
+ }
+ const {dialogueClips}=await import('./sentences.mjs')
+ assert.equal(Object.keys(dialogueClips).length,13)
+})

@@ -4,30 +4,38 @@ const tutorKey=w=>clean(w||'').replace(/[،؛ۖۚۗۙۛۘ]/g,'')
 const tutorSources=(i,source)=>source?extracts[i].slice(1,3):course[i].slice(3,5)
 function openTutor(b){
  const d=b.nextElementSibling
- if(!d.querySelector('form'))askView(d,false)
+ if(!d.querySelector('form'))askView(d,d.dataset.exercise?'exercise':false)
  d.showModal()
  d.querySelector('header strong').focus({preventScroll:true})
 }
-function askBox(i,floating=false){
+function askBox(i,floating=false,exercise=null){
  if(!acct.active)return ''
- if(floating)return '<button type=button class=tutorBubble title="Ask Udrusu" aria-label="Ask Udrusu" aria-haspopup="dialog" onclick="H.openTutor(this)"><img alt="" src="/favicon.svg?v=kufic02m"><svg aria-hidden="true" viewBox="0 0 22 22"><path fill-rule="evenodd" d="M11 0a11 11 0 1 0 0 22a11 11 0 1 0 0-22 M7 6.6Q8.5 4.6 11 4.6C16 4.6 16 9 13 11Q11.8 12 11.8 13.4H9.5Q9.4 11 11.4 9.5C14 7.4 11 5.3 8.5 8.1Z M10.7 14.7a1.4 1.4 0 1 0 0 2.8a1.4 1.4 0 1 0 0-2.8"/></svg></button><dialog class="askBox tutorPanel" aria-label="Ask Udrusu" data-set="'+i+'"></dialog>'
+ if(floating)return '<button type=button class=tutorBubble title="Ask Udrusu" aria-label="Ask Udrusu" aria-haspopup="dialog" onclick="H.openTutor(this)"><img alt="" src="/favicon.svg?v=kufic02n"><svg aria-hidden="true" viewBox="0 0 22 22"><path fill-rule="evenodd" d="M11 0a11 11 0 1 0 0 22a11 11 0 1 0 0-22 M7 6.6Q8.5 4.6 11 4.6C16 4.6 16 9 13 11Q11.8 12 11.8 13.4H9.5Q9.4 11 11.4 9.5C14 7.4 11 5.3 8.5 8.1Z M10.7 14.7a1.4 1.4 0 1 0 0 2.8a1.4 1.4 0 1 0 0-2.8"/></svg></button><dialog data-exercise="'+(exercise??'')+'" class="askBox tutorPanel" aria-label="Ask Udrusu" data-set="'+i+'"></dialog>'
  return '<details class=askBox data-set="'+i+'" ontoggle="if(this.open&&!this.querySelector(\'form\'))H.askView(this,false)"><summary>Ask Udrusu</summary></details>'
 }
 function askView(box,source){
- const i=Number(box.dataset.set),[text]=tutorSources(i,source)
+ const i=Number(box.dataset.set),exercise=box.dataset.exercise
+ const current=source==='exercise'
+ source=source===true||source==='excerpt'
+ const [text]=tutorSources(i,source)
+ const question=current?course[i][6][Number(exercise)]:null
+ box.dataset.current=current?'1':'0'
  const ref=extracts[i]&&citationFor(extracts[i][0])[0]
  box.dataset.source=source?'1':'0'
  const floating=box.tagName==='DIALOG'
- const head=floating?'<header><img src="/favicon.svg?v=kufic02m" width="34" height="34" alt=""><strong tabindex=-1 style="outline:none">Ask Udrusu</strong><button type=button aria-label="Close tutor" onclick="this.closest(\'dialog\').close()">×</button></header>':'<summary>Ask Udrusu</summary>'
- const tabs=!ref?'<small>Set '+num(i)+' · Lesson example</small>':'<select aria-label="Choose a text" onchange="H.askView(this.closest(\'.askBox\'),this.selectedIndex===1)"><option>Set '+num(i)+' · Lesson example</option><option '+(source?'selected':'')+'>'+esc(ref)+'</option></select>'
+ const head=floating?'<header><img src="/favicon.svg?v=kufic02n" width="34" height="34" alt=""><strong tabindex=-1 style="outline:none">Ask Udrusu</strong><button type=button aria-label="Close tutor" onclick="this.closest(\'dialog\').close()">×</button></header>':'<summary>Ask Udrusu</summary>'
+ const options=[...(exercise?[['exercise','Current question · '+(Number(exercise)+1)]]:[]),['lesson','Lesson example'],...(ref?[['excerpt',ref]]:[])]
+ const tabs=options.length===1?'<small>Set '+num(i)+' · Lesson example</small>':'<select aria-label="Choose a text" onchange="H.askView(this.closest(&quot;.askBox&quot;),this.value)">'+options.map(([v,label])=>'<option value="'+v+'" '+(v===(current?'exercise':source?'excerpt':'lesson')?'selected':'')+'>'+esc(label)+'</option>').join('')+'</select>'
  const actions=[source?'Language notes':'Grammar','Meaning','Seen before?']
  box.innerHTML=head+'<form onsubmit="event.preventDefault();H.askAnswer(this)">'+
  '<div class=askScroll>'+tabs+
+ (current?'<div class=askExercise>'+isolateArabic(esc(question[2]))+'</div>':
  '<div class=askSentence lang=ar dir=rtl>'+text.trim().split(/\s+/).map(w=>/[ء-ي]/.test(w)?'<button type=button aria-pressed=false onclick="H.askWord(this)">'+esc(w)+'</button>':esc(w)).join(' ')+'</div>'+
  '<div class=askHint>Tap a word to explore it</div>'+
  '<div class=askSuggestions>'+actions.map((s,k)=>'<button type=button onclick="H.askAnswer(this.form,'+k+')">'+s+'</button>').join('')+'</div>'+
+ '')+
  '<div class=askReply role=log aria-live=polite></div></div>'+
- '<div class=askBottom><div class=askCompose><input name=question aria-label="Ask about this text" autocomplete=off dir=auto maxlength=400 required placeholder="Ask about this '+(source?'excerpt':'sentence')+'…"><button type=submit aria-label="Send question"><svg viewBox="0 0 24 24" width=22 height=22 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden=true><path d="M12 20V4M5 11l7-7 7 7"/></svg></button></div>'+
+ '<div class=askBottom><div class=askCompose><input name=question aria-label="Ask about this text" autocomplete=off dir=auto maxlength=400 required placeholder="Ask about this '+(current?'question':source?'excerpt':'sentence')+'…"><button type=submit aria-label="Send question"><svg viewBox="0 0 24 24" width=22 height=22 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden=true><path d="M12 20V4M5 11l7-7 7 7"/></svg></button></div>'+
  (source?'<small>Book 1 notes · Language only</small>':'<small class=askQuota>'+acct.quota()+'</small><details class=askInfo><summary>How answers work</summary><small>Word taps and shortcuts use Book 1. AI requires verified email. Typed questions, this lesson, completed set numbers and up to two recent exchanges may go to OpenAI. AI can make mistakes.</small></details>')+'</div></form>'
  box.querySelector('form').turns=[]
 }
@@ -49,6 +57,24 @@ async function askAnswer(form,mode){
  }
  const index=buttons.findIndex(b=>b.getAttribute('aria-pressed')==='true')
  const result=tutorReply(i,source,index,question,mode)
+ const request=question.toLowerCase().replace(/[?.,!]/g,'').replace(/\bplease\b/g,'').trim().replace(/\s+/g,' ')
+ const wantsExamples=/^((can|could|would) you )?((give|show|provide|share)( me| us)? )?((some|a few|a|an|another|more|other|different|sentence) )*examples?( (of|for|from) (this|the)( rule| set| lesson| grammar)?)?$/.test(request)
+ const examples=!source&&wantsExamples&&typeof tutorExamples!=='undefined'&&tutorExamples[i]
+ if(examples?.length){
+  form.elements.question.value=''
+  const output=form.querySelector('.askReply')
+  const line=document.createElement('div')
+  line.innerHTML='<p class=askMine>'+esc(question)+'</p><strong>Examples · Set '+num(i)+'</strong>'+examples.map(text=>'<p>'+isolateArabic(esc(text))+'</p>').join('')
+  output.append(line)
+  const scroll=form.querySelector('.askScroll')
+  scroll.scrollTop=scroll.scrollHeight
+  return
+ }
+ if(box.dataset.current==='1'&&result.title!=='Language questions only'){
+  result.title='Related rule'
+  result.text=course[i][5]
+  result.refs=[]
+ }
  const ref=citationFor(extracts[i][0])
  const output=form.querySelector('.askReply')
  const line=document.createElement('div')
@@ -65,7 +91,7 @@ async function askAnswer(form,mode){
   line.innerHTML=prompt+'<p>Thinking…</p>'
   show()
   try{
-   const r=await acct.ask({set:i,word:index,question,history:form.turns.slice(-2)})
+   const r=await acct.ask({set:i,...(box.dataset.current==='1'?{exercise:Number(box.dataset.exercise)}:{}),word:index,question,history:form.turns.slice(-2)})
    if(r.answer){
     form.turns.push([question,r.answer.slice(0,700)])
     line.innerHTML=prompt+'<strong>Ask Udrusu · AI</strong><p>'+isolateArabic(esc(r.answer))+'</p>'

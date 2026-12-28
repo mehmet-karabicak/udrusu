@@ -27,6 +27,7 @@ function exerciseTools(){
  }
  toggle.onclick=()=>{
   muted=!muted
+  if(muted)stopExample()
   if(muted)Object.values(effects).forEach(a=>a.pause())
   try{localStorage.setItem('udrusu.muteEffects',muted?'yes':'no')}catch{}
   icon()
@@ -36,6 +37,27 @@ function exerciseTools(){
  el('desk').querySelector('nav>span:last-child').replaceWith(tools)
 }
 
+function sidebarToggle(){
+ const chapter=el('chapter'),button=document.createElement('button')
+ button.className='sidebarToggle'
+ button.type='button'
+ button.setAttribute('aria-controls','syllabus')
+ button.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="M9 3v18"/><path class="railArrow" d="m17 9-3 3 3 3"/></svg>'
+ function sync(){
+  const open=!chapter.classList.contains('railClosed')
+  button.setAttribute('aria-expanded',String(open))
+  button.title=open?'Hide lesson sidebar':'Show lesson sidebar'
+  button.setAttribute('aria-label',button.title)
+ }
+ button.onclick=()=>{
+  chapter.classList.toggle('railClosed')
+  sync()
+  const rail=el('syllabus'),active=rail.querySelector('.current')
+  if(active&&rail.clientHeight)rail.scrollTop+=active.getBoundingClientRect().top-rail.getBoundingClientRect().top-rail.clientHeight/2
+ }
+ sync()
+ el('desk').querySelector('nav>span').prepend(button)
+}
 function shell(content,exercise=false){
  document.querySelector('.stampFlight')?.remove()
 stopExample()
@@ -44,7 +66,8 @@ document.body.className=exercise?'studying exercising':'studying'
 el('studyBar').classList.toggle('trialMode',!acct.active);el('lessonToggle').setAttribute('aria-expanded','false')
 el('menuToggle').setAttribute('aria-expanded','false')
 el('syllabus').innerHTML=acct.active?H.courseMap(true):''
-el('desk').innerHTML='<nav class=row><span>Lesson '+(1+Math.floor(lesson/4))+'　 /　 Set '+num(lesson)+'</span><span>'+Object.keys(saved).length+' of '+course.length+' complete</span></nav>'+(previewing?'<div class=previewNotice>Admin preview · Practice won’t be saved. <button onclick="grammar.home()">Exit preview ↗</button></div>':'')+'<section>'+content+'</section>'+H.askBox(lesson,true)
+el('desk').innerHTML='<nav class=row><span>Lesson '+(1+Math.floor(lesson/4))+'　 /　 Set '+num(lesson)+'</span><span>'+Object.keys(saved).length+' of '+course.length+' complete</span></nav>'+(previewing?'<div class=previewNotice>Admin preview · Practice won’t be saved. <button onclick="grammar.home()">Exit preview ↗</button></div>':'')+'<section>'+content+'</section>'+H.askBox(lesson,true,exercise?queue[0]:null)
+if(acct.active)sidebarToggle()
 if(exercise)exerciseTools()
 el('desk').scrollTo({top:0,behavior:'instant'})
 if(matchMedia('(min-width:801px)').matches){
@@ -119,7 +142,10 @@ function select(i,k){
 if(checked)return
 const origin=q[0]==='build'&&typeof matchMedia==='function'&&!matchMedia('(prefers-reduced-motion: reduce)').matches?el('task').querySelector('button[onclick="grammar.select('+i+')"]:not([hidden])')?.getBoundingClientRect():null
 if(q[0]==='match'){
- if(!k){picks.active=i;picks[i]=-1}
+ if(!k){
+ const path=typeof sentenceFiles==='undefined'?null:sentenceFiles[items[i].normalize()]||pronunciations.get(items[i].normalize())
+ if(!muted&&path)pronounce(el('task'),path)
+ picks.active=i;picks[i]=-1}
  else if(picks.active!=null){const old=picks.indexOf(i);if(old>=0)picks[old]=-1;picks[picks.active]=i;delete picks.active}
 }else if(q[0]==='tag')picks[i]=k
 else if(q[0]==='choice'||q[0]==='pick')picks=[i]

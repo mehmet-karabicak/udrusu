@@ -30,7 +30,10 @@ function celebrateSet(){
 }
 
 function finish(){
-if(previewing)return shell('<small>Preview complete</small><h1>'+course[lesson][0]+'</h1><footer>'+btn('Back to dashboard','home()')+(course[lesson+1]?btn('Preview next set →','begin('+(lesson+1)+',true)','go'):'')+'</footer>')
+if(previewing){
+ shell('<small>Preview complete</small><h1>'+course[lesson][0]+'</h1><footer>'+btn('Back to dashboard','home()')+(course[lesson+1]?btn('Preview next set →','begin('+(lesson+1)+',true)','go'):'')+'</footer>')
+ return celebrateSet()
+}
 acct.remember(-1,[],0,0)
 H.logCompletion(lesson)
 saved[lesson]={best:Math.max(score,saved[lesson]?.best||0)}

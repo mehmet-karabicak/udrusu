@@ -2,11 +2,12 @@ function roomSpecimen(d){
  return '<div class=specimen><div class=ar lang=ar dir=rtl>'+d[3].split('. ').map(s=>spokenWords(s,true)).join('.<br>')+'</div><details><summary>Show translation</summary><p>'+d[4]+'</p></details></div>'
 }
 function roomPractice(){
- if(lesson!==19)return
+ if(![19,23,27,31].includes(lesson))return
  const task=el('task')
  const passage=document.createElement('details')
- passage.innerHTML='<summary>Read the Arabic passage</summary><div class=ar lang=ar dir=rtl>'+course[19][3]+'</div>'
+ passage.innerHTML='<summary>Read the Arabic passage</summary><div class=ar lang=ar dir=rtl>'+(lesson===31?dialogueLines(lessonLines[lesson]):lessonLines[lesson].map(a=>lineOfArabic(a,lesson)).join(''))+'</div>'
  task.before(passage)
+ if(lesson!==19){passage.open=true;return}
  if(queue[0]!==5)return
  passage.open=true
  const names=['الْكِتَابُ الْجَدِيدُ','الْكِتَابُ الْقَدِيمُ','الْحَقِيبَةُ','الْقَلَمُ']
@@ -15,19 +16,41 @@ function roomPractice(){
  let active=0
  el('desk').querySelector('section h1').textContent='Reconstruct the room'
  el('desk').querySelector('.question').textContent='Where does each item belong?'
- el('desk').querySelector('.instruction').textContent='Select an item, then a desk or the inside of the bag. Select it again to move it.'
- function paint(){
-  task.innerHTML='<div class=roomItems>'+names.map((n,i)=>'<button lang=ar class=ar aria-pressed="'+(active===i)+'">'+n+'</button>').join('')+'</div><div class=roomDesks>'+destinations.map((d,i)=>'<button '+(active<0||active===2&&i===2?'disabled':'')+'><span class=ar lang=ar>'+d+'</span><div aria-live=polite>'+names.filter((_,j)=>places[j]===i).map(n=>'<div lang=ar class=ar>'+n+'</div>').join('')+'</div></button>').join('')+'</div>'
-  task.querySelectorAll('.roomItems button').forEach((b,i)=>b.onclick=()=>{active=i;paint();task.querySelectorAll('.roomItems button')[i].focus({preventScroll:true})})
-  task.querySelectorAll('.roomDesks button').forEach((b,i)=>b.onclick=()=>{
-   places[active]=i
-   active=places.indexOf(-1)
-   paint()
-   if(active>=0)task.querySelectorAll('.roomItems button')[active].focus({preventScroll:true})
-   else el('submitAnswer').focus({preventScroll:true})
-  })
-  picks=places.includes(-1)?[]:[places.join()==='0,1,0,2'?q[4]:(q[4]+1)%3]
-  el('submitAnswer').disabled=!picks.length
+ el('desk').querySelector('.instruction').textContent='Drag an item or select it and tap a destination. You can move it again.'
+ task.innerHTML='<div class="roomShelf" data-place="-1"></div><div class="roomGrid">'+destinations.map((d,i)=>'<div class="roomZone" data-place="'+i+'"><button class="roomLabel" lang="ar" dir="rtl">'+(i===2?'فِي الْحَقِيبَةِ':d)+'</button><div class="roomShelf"></div></div>').join('')+'</div>'
+ const zones=[...task.querySelectorAll('[data-place]')]
+ const tiles=names.map((name,i)=>{
+  const b=document.createElement('button')
+  b.lang='ar';b.dir='rtl';b.className='roomChip';b.textContent=name;b.draggable=true
+  b.onclick=e=>{e.stopPropagation();active=i;refresh()
+   const clip=sentenceFiles[name.normalize()]||pronunciations.get(name.normalize())
+   if(clip&&!muted)pronounce(b,clip)}
+  b.ondragstart=e=>{if(checked)return e.preventDefault();active=i;e.dataTransfer.setData('text/plain',String(i));refresh()}
+  zones[0].append(b)
+  return b
+ })
+ function refresh(){
+  tiles.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===active)))
+  zones[3].querySelector('button').disabled=active===2
+  el('submitAnswer').disabled=places.includes(-1)
  }
- paint()
+ function move(j){
+  if(checked||active<0||active===2&&j===2)return
+  const b=tiles[active],before=b.getBoundingClientRect()
+  places[active]=j
+  const dest=zones[j+1]
+  ;(j<0?dest:dest.querySelector('.roomShelf')).append(b)
+  const after=b.getBoundingClientRect()
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)b.animate([{transform:'translate('+(before.x-after.x)+'px,'+(before.y-after.y)+'px)'},{transform:'none'}],{duration:220,easing:'ease-out'})
+  active=places.indexOf(-1)
+  picks=active>=0?[]:[places.join()==='0,1,0,2'?q[4]:(q[4]+1)%3]
+  refresh()
+  ;(tiles[active]||b).focus({preventScroll:true})
+ }
+ zones.forEach((z,k)=>{
+  z.onclick=()=>move(k-1)
+  z.ondragover=e=>e.preventDefault()
+  z.ondrop=e=>{e.preventDefault();move(k-1)}
+ })
+ refresh()
 }

@@ -15,7 +15,7 @@ export function renderPage({hosted, lessonAudio, adapt}){
  if(hosted&&!templates.has(adapt))templates.set(adapt,assemble(process.cwd(),adapt))
  let html=hosted?templates.get(adapt):assemble(process.cwd(),adapt)
  if(adapt===undefined||hosted){
-  const notice=adapt?'Foundations is incomplete. Lessons 1–5 are available. Progress is saved separately. <a href="/">Return to Book 1</a>':'<a href="/foundations">Try Udrusu Foundations →</a> · Incomplete preview · Lessons 1–5'
+  const notice=adapt?'Foundations is incomplete. Lessons 1–8 are available. Progress is saved separately. <a href="/">Return to Book 1</a>':'<a href="/foundations">Try Udrusu Foundations →</a> · Incomplete preview · Lessons 1–8'
   html=html.replace('<dialog id="studio"', '<div id="courseNotice" style="text-align:center;background:#f6ebce;color:#11332e;padding:10px;font-size:16px">'+notice.replace('<a ','<a style="color:inherit;font-weight:600" ')+'</div><dialog id="studio"')
  }
  html=html.replace('/*lessonAudio*/[]',JSON.stringify([...lessonAudio]))

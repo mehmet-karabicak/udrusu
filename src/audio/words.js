@@ -57,10 +57,10 @@ function spokenWords(text,specimen=false){
  })
  return found?html:text
 }
-function pronounce(target){
+function pronounce(target,path=target.dataset.clip){
  if(target.closest('.usage, .afreading, .citation'))return
  stopExample()
- const clip=new Audio(target.dataset.clip)
+ const clip=new Audio(path)
  playingExample=clip
  spokenTarget=target
  clip.onended=()=>{if(playingExample===clip)stopExample()}
