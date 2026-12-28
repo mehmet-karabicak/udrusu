@@ -1,6 +1,16 @@
 function checkpoint(n){
-const c=state.tests[n],ok=complete(n)
-return '<button class="afrow checkpoint" '+(!ok?'disabled':'onclick="H.take('+n+')"')+'><div><strong>Checkpoint '+(roman[n]+' · '+checkpoints[n-1].title)+'</strong><br><span>'+(ok?(state.attempts[n]?'In progress · '+state.attempts[n].marks.length+'/20':passed(n)?'Passed · Best '+c.best+'/20':c?'Try again · Best '+c.best+'/20':'20 questions · Pass with 16'):'Finish Lessons '+((1+(checkpoints[n-2]?.end||0)/4)+'–'+checkpoints[n-1].end/4)+' to unlock')+'</span></div>'+(ok?'→':'○')+'</button>'
+ const c=state.tests[n],ok=complete(n),draft=state.attempts[n]
+ const cp=checkpoints[n-1],size=cp.size??20,pass=cp.pass??16
+ const start=1+(checkpoints[n-2]?.end||0)/4
+ const status=!ok?'Finish Lessons '+start+'–'+cp.end/4+' to unlock':
+  draft?'In progress · '+draft.marks.length+'/'+size+' answered':
+  passed(n)?'Passed · Best '+c.best+'/'+size:
+  c?'Try again · Best '+c.best+'/'+size:size+' questions · '+pass+' correct to pass'
+ const action=ok?'<span class="cpArrow" aria-hidden="true">→</span>':
+  '<svg width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="9" width="14" height="11" rx="2"/><path d="M6 9V6a4 4 0 0 1 8 0v3M10 13v3"/></svg>'
+ return '<button class="afrow checkpoint courseCheckpoint" '+(ok?'onclick="H.take('+n+')"':'disabled')+'>'+
+  '<span class="cpStamp'+(passed(n)?' earned':'')+'" aria-hidden="true"></span><span class="cpCopy"><small>Checkpoint '+roman[n]+'</small>'+
+  '<strong>'+cp.title+'</strong><span>'+status+'</span></span>'+action+'</button>'
 }
 state.attempts??={}
 let syncTicket=0

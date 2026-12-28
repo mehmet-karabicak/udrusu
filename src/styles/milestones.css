@@ -49,3 +49,24 @@
  @keyframes bookSeal{0%{transform:rotate(-135deg) scale(.15);opacity:0}65%{transform:rotate(8deg) scale(1.12);filter:drop-shadow(0 0 12px #deb252)}100%{transform:none}}
  @keyframes bookReveal{from{opacity:0;transform:translateY(12px)}}
 }
+:is(#front #topics,#studio) button.courseCheckpoint.checkpoint{
+ --cp-gold:#f4cf81;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
+ gap:22px;width:100%;margin:12px 0 24px;padding:24px 26px;text-align:left;border:0;
+ border-block:1px solid #b99350;border-radius:0;opacity:1;
+ background:linear-gradient(105deg,#102f29,#1e483d)!important;color:#fff8e7!important
+}
+:is(#front #topics,#studio) button.courseCheckpoint.checkpoint:disabled{color:#fff8e7!important;cursor:default}
+.courseCheckpoint .cpStamp{width:42px;aspect-ratio:1;background:#aaa;mask:url('/favicon.svg') center/contain no-repeat}
+.courseCheckpoint .cpStamp.earned{background:var(--cp-gold)}
+.courseCheckpoint .cpCopy{display:grid;gap:6px}
+.courseCheckpoint .cpCopy small{color:var(--cp-gold)!important;font:600 12px/1.4 'Source Sans 3',sans-serif;letter-spacing:.15em;text-transform:uppercase}
+.courseCheckpoint .cpCopy strong{font:500 27px/1.14 var(--ui-heading);color:#fff8e7}
+.courseCheckpoint .cpCopy>span{font-size:16px;line-height:1.35;color:#d2dfd9}
+.courseCheckpoint :is(svg,.cpArrow){color:var(--cp-gold);font-size:25px}
+.courseCheckpoint:enabled:hover .cpArrow{transform:translateX(3px)}
+@media(max-width:600px){
+ :is(#front #topics,#studio) button.courseCheckpoint.checkpoint{padding:18px 12px;gap:12px}
+ .courseCheckpoint .cpStamp{width:28px}
+ .courseCheckpoint .cpCopy strong{font-size:22px}
+ .courseCheckpoint .cpCopy>span{font-size:14px}
+}
