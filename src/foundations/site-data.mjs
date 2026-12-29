@@ -1,3 +1,7 @@
+import {twelveWords,twelvePhrases} from './lesson-twelve-audio.mjs'
+import {elevenWords,elevenPhrases} from './lesson-eleven-audio.mjs'
+import {tenWords,tenPhrases} from './lesson-ten-audio.mjs'
+import {nineWords,ninePhrases} from './lesson-nine-audio.mjs'
 import {eightWords,eightPhrases} from './lesson-eight-audio.mjs'
 import {sevenWords,sevenPhrases} from './lesson-seven-audio.mjs'
 import {examples} from './examples.mjs'
@@ -42,11 +46,25 @@ pitfalls.push(
  'هَذَا كِتَابٌ is a sentence. In هَذَا الْكِتَابُ جَدِيدٌ the first two words together form the topic.',
  'In تِلْكَ حَقِيبَتُهُ the demonstrative points to the bag. The ending identifies Khalid as its owner.'
 )
-const clips={'كِتَابُ مَنْ':'05/word-61','أَنَا':'04/word-46','أَنْتَ':'04/word-47','هَذَا':'01/word-01','ذَلِكَ':'02/word-15','هَذِهِ':'06/word-66','تِلْكَ':'07/word-76','كِتَابِي':'10/word-113','كِتَابُكَ':'10/word-114','أَخٌ':'10/word-118','أَنْتِ':'12/word-152','كِتَابُكِ':'12/word-155','مَنْ':'01/word-11','هُوَ':'04/word-42','هِيَ':'04/word-43','طَالِبَةٌ':'04/word-44','طَالِبٌ':'01/word-12','مِفْتَاحٌ':'01/word-04','بَيْتٌ':'02/word-16','فِي':'04/word-37','عَلَى':'04/word-38','مَكْتَبٌ':'04/word-39','حَقِيبَةٌ':'04/word-40','أَيْنَ':'04/word-41','يَدٌ':'06/word-71','حَمْزَةُ':'10/word-135','جَدِيدَةٌ':'09/word-101','كَبِيرٌ':'03/word-30','وَاسِعٌ':'21/word-288','قَلَمٌ':'01/word-03','جَدِيدٌ':'03/word-29','بَابٌ':'01/word-06','مَفْتُوحٌ':'03/word-27','مُغْلَقٌ':'03/word-28','كِتَابٌ':'01/word-02','الْكِتَابُ':'03/word-25','نَجْمٌ':'03/word-34','وَالشَّمْسُ':'03/word-36'}
+pitfalls.push(
+ 'جَلَسَ means “he sat down”. To say where he is, use a nominal sentence such as هُوَ فِي الْغُرْفَةِ.',
+ 'In جَلَسَ الْمُعَلِّمُ the teacher is the fāʿil. In عَلَى الْمَكْتَبِ the noun follows a preposition and is majrūr.',
+ 'The kasrah in جَلَسَتِ الطَّالِبَةُ helps join the words. Before مَرْيَمُ the same verb is جَلَسَتْ.',
+ 'The تْ in دَخَلَتْ identifies a female subject. The هَا in كِتَابُهَا identifies the owner.'
+)
+pitfalls.push(
+ 'A mutaʿaddī verb can appear without its object. قَرَأَ خَالِدٌ means “Khalid read”. We can still ask what he read. A lāzim verb like جَلَسَ cannot take a direct object.',
+ 'Compare كِتَابًا with نَافِذَةً. Both are indefinite direct objects, but ة needs no supporting alif.',
+ 'In سَاعَدَ الْمُعَلِّمَ الطَّالِبُ, the student helped the teacher. The fāʿil comes last.',
+ 'In فَتَحَتْ مَرْيَمُ بَابَ الْفَصْلِ, بَابَ is manṣūb. The owner or identifying noun الْفَصْلِ stays majrūr.'
+)
+pitfalls.push('Both men and women use ـتُ for “I” and ـنَا for “we”.','Compare جَلَسَتْ with جَلَسْتَ. The sukūn moves from the ت to the س.','In فَتَحَتِ الْبَابَ the connecting kasrah does not change “she” to “you”.','Inside a quotation, ـتُ refers to whoever is speaking. The kasrah before the speaker’s yāʾ in حَقِيبَتِي does not tell you the noun’s case.')
+pitfalls.push('وَ alone does not establish which action happened first.','The fatḥah on مِنَ links it to the article. The following noun is still majrūr.','The first name mentioned need not be the first to arrive.','Bilal narrates the journey. In قَبْلِي the speaker’s yāʾ means “me”.')
+const clips={'ذَهَبَ':'04/word-54','جَلَسَ':'08/word-99','مُعَلِّمٌ':'01/word-13','ذَهَبَتْ':'12/word-159','جَلَسَتْ':'12/word-164','فَصْلٌ':'21/word-286','كُرْسِيٌّ':'03/word-26','كِتَابُ مَنْ':'05/word-61','أَنَا':'04/word-46','أَنْتَ':'04/word-47','هَذَا':'01/word-01','ذَلِكَ':'02/word-15','هَذِهِ':'06/word-66','تِلْكَ':'07/word-76','كِتَابِي':'10/word-113','كِتَابُكَ':'10/word-114','أَخٌ':'10/word-118','أَنْتِ':'12/word-152','كِتَابُكِ':'12/word-155','مَنْ':'01/word-11','هُوَ':'04/word-42','هِيَ':'04/word-43','طَالِبَةٌ':'04/word-44','طَالِبٌ':'01/word-12','مِفْتَاحٌ':'01/word-04','بَيْتٌ':'02/word-16','فِي':'04/word-37','عَلَى':'04/word-38','مَكْتَبٌ':'04/word-39','حَقِيبَةٌ':'04/word-40','أَيْنَ':'04/word-41','يَدٌ':'06/word-71','حَمْزَةُ':'10/word-135','جَدِيدَةٌ':'09/word-101','كَبِيرٌ':'03/word-30','وَاسِعٌ':'21/word-288','قَلَمٌ':'01/word-03','جَدِيدٌ':'03/word-29','بَابٌ':'01/word-06','مَفْتُوحٌ':'03/word-27','مُغْلَقٌ':'03/word-28','كِتَابٌ':'01/word-02','الْكِتَابُ':'03/word-25','نَجْمٌ':'03/word-34','وَالشَّمْسُ':'03/word-36'}
 const words=[]
 for(const [set,s] of sets.entries())for(const [ar,en] of s.words){
  if(words.some(w=>w.ar===ar))continue
- const group=set>=28?(
+ const group=set>=44?(/^(he |I |we )/.test(en)?'Verbs':/^(then|from|to or|before|after|a conjunction)/.test(en)?'Grammar':'Nouns'):set>=40?(/^(I |we |you |she |he )/.test(en)?'Verbs':/notebook|page|his bag/.test(en)?'Nouns':en==='we'?'Pronouns':/yes|together/.test(en)?'Phrases':'Grammar'):set>=36?(/^he /.test(en)?'Verbs':/heavy|difficult/.test(en)?'Descriptions':en==='a lesson'?'Nouns':/as object/.test(en)?'People':'Grammar'):set>=32?(/^(he|she) /.test(en)?'Verbs':en==='a teacher'?'People':/chair|classroom/.test(en)?'Nouns':'Grammar'):set>=28?(
   /^(I$|you )/.test(en)?'Pronouns':/^(this|that) /.test(en)?'Pointing':
   /speaker|demonstrative/.test(en)?'Grammar':en==='Khalid'?'Names':en==='a brother'?'People':/^(who|whose book)$/.test(en)?'Questions':'Phrases'
  ):set>=24?(
@@ -83,7 +101,7 @@ for(const word of words){
 for(const word of words)if(firstClips[word.ar])word.clip='/audio/foundations/'+firstClips[word.ar]+'.mp3'
 for(const word of words){
  const key=word.ar.normalize()
- word.clip=eightWords[key]||eightPhrases[key]||sixWords[key]||sevenWords[key]||sixPhrases[key]||sevenPhrases[key]||word.clip
+ word.clip=twelveWords[key]||twelvePhrases[key]||elevenWords[key]||elevenPhrases[key]||tenWords[key]||tenPhrases[key]||nineWords[key]||ninePhrases[key]||eightWords[key]||eightPhrases[key]||sixWords[key]||sevenWords[key]||sixPhrases[key]||sevenPhrases[key]||word.clip
 }
 const guides=sets.map((s,i)=>[lessons[s.lesson-1].title,s.title,null,null,pitfalls[i]])
 const course=sets.map((s,i)=>[s.title,s.intro,s.intro,s.example,s.translation,s.rule,s.questions.map((q,k)=>exercise(q,i*6+k))])
@@ -91,6 +109,8 @@ const outlines=lessons.map(l=>[l.title,l.sets[0].intro,l.sets[0].example,l.sets[
 const topics=lessons.map(l=>[l.title,...l.sets.map(s=>s.number)])
 // Only flag an unexplained form in the excerpt itself. Omit general previews.
 const later={
+"route":"الْأَقْصَىٰ is also majrūr here. Its final long ā prevents the kasrah from appearing visibly. You will encounter other nouns and adjectives with this feature later.","villageJourney":"مَنْ here means “whoever”. In this use, Arabic can employ a past-tense verb to describe something that applies generally. This is why تَطَهَّرَ is translated as “purifies himself” in the passage.",
+
  listener:"إِنَّ adds emphasis. The ending in إِنِّي is another use of the speaker’s yāʾ. We will study this construction in a later lesson.",
  pointing:"In the question to Mūsā, the preposition بِـ in بِيَمِينِكَ means “in”. The speaker uses يَا مُوسَىٰ to address Mūsā directly.",
  independent:'The ending ـايَ in عَصَايَ includes the pronoun ي meaning “my”. Lesson 8 introduces this use of ي.',
@@ -104,7 +124,7 @@ const later={
 const extracts=sets.map(({source,id})=>{
  if(!source)return null
  const [name,,ar,,en,note]=source
- return [name.startsWith('Qur')?name.split(' ')[1]:'muslim:223',ar,en,[note,later[id]].filter(Boolean)]
+ return [name.startsWith('Qur')?name.split(' ')[1]:source[1].split('/').at(-1),ar,en,[note,later[id]].filter(Boolean)]
 })
 const meanings=sets.map(s=>s.source?.[3].split('|')||[])
 const links=Object.fromEntries(sets.flatMap((s,i)=>s.source?[[extracts[i][0],s.source.slice(0,2)]]:[]))

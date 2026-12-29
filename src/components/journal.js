@@ -80,8 +80,9 @@ function journal(unit=-1,focus=''){
  const content=rows.map(k=>{
   const {title,set,ar,body,label,url,question,note,kind}=journalData(k)
   const source=url?'<a target="_blank" rel="noopener" href="'+esc(url)+'">'+esc(label)+' ↗</a>':esc(label)
-  return '<article id="entry-'+k+'" class=journalEntry><small>'+esc(title)+'</small><h3>'+source+'</h3>'+
-  (ar?arabic(esc(ar)):'')+'<p>'+(kind==='rule'&&state.journal[k].highlight?'<mark>'+esc(body)+'</mark>':isolateArabic(esc(body)))+'</p>'+
+  const fullRule=kind==='rule'&&!state.journal[k].highlight&&typeof savedLessonRule==='function'
+  return '<article id="entry-'+k+'" class="journalEntry'+(fullRule?' savedRule':'')+'"><small>'+esc(title)+'</small><h3>'+source+'</h3>'+
+  (ar?arabic(esc(ar)):'')+(fullRule?savedLessonRule(set):'<p>'+(kind==='rule'&&state.journal[k].highlight?'<mark>'+esc(body)+'</mark>':isolateArabic(esc(body)))+'</p>')+
   '<details '+(note||focus===k?'open':'')+'><summary>'+(note?'Personal note':'Add a note')+'</summary><textarea data-note="'+k+'" maxlength=1200 dir=auto aria-label="Personal note" placeholder="Add a personal note…">'+esc(note)+'</textarea></details><div class=journalActions>'+
   (question===null?button('Open set ↗','lesson('+set+')'):button('Try again →','redo('+set+','+question+')'))+
   '<button type=button data-remove="'+k+'">Remove</button></div></article>'

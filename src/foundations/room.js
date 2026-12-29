@@ -2,10 +2,10 @@ function roomSpecimen(d){
  return '<div class=specimen><div class=ar lang=ar dir=rtl>'+d[3].split('. ').map(s=>spokenWords(s,true)).join('.<br>')+'</div><details><summary>Show translation</summary><p>'+d[4]+'</p></details></div>'
 }
 function roomPractice(){
- if(![19,23,27,31].includes(lesson))return
+ if(![19,23,27,31,35,39,43,47].includes(lesson))return
  const task=el('task')
  const passage=document.createElement('details')
- passage.innerHTML='<summary>Read the Arabic passage</summary><div class=ar lang=ar dir=rtl>'+(lesson===31?dialogueLines(lessonLines[lesson]):lessonLines[lesson].map(a=>lineOfArabic(a,lesson)).join(''))+'</div>'
+ passage.innerHTML='<summary>Read the Arabic passage</summary>'+passageControls(lesson)+'<div class=ar lang=ar dir=rtl>'+(lesson===31?dialogueLines(lessonLines[lesson]):lessonLines[lesson].map(a=>lineOfArabic(a,lesson)).join(''))+'</div>'
  task.before(passage)
  if(lesson!==19){passage.open=true;return}
  if(queue[0]!==5)return

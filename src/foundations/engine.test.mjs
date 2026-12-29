@@ -5,7 +5,7 @@ import {curriculum,correct,finish} from './engine.mjs'
 test('every exercise is solvable and each prerequisite unlocks in order',()=>{
  const state={results:{}}
  const c=curriculum(course,state)
- assert.equal(c.sets.length,32)
+ assert.equal(c.sets.length,48)
  assert.equal(new Set(c.steps.map(s=>s.id)).size,c.steps.length)
  for(const s of c.steps){
   assert.equal(c.next(),s)

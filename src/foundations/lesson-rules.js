@@ -1,11 +1,16 @@
-function wordStrip(pairs){
- return '<dl class="locationWords">'+pairs.map(([a,b])=>'<div><dt lang="ar" dir="rtl">'+spokenWords(a)+'</dt><dd>'+b+'</dd></div>').join('')+'</dl>'
+function wordStrip(pairs,format=spokenWords){
+ return '<dl class="locationWords">'+pairs.map(([a,b])=>'<div><dt lang="ar" dir="rtl">'+format(a)+'</dt><dd>'+b+'</dd></div>').join('')+'</dl>'
 }
-function comparisons(rows){
- return '<div class="sentencePairs">'+rows.map(([a,b])=>'<div>'+lineOfArabic(a)+'<div>'+b+'</div></div>').join('')+'</div>'
+function comparisons(rows,render=lineOfArabic){
+ return '<div class="sentencePairs">'+rows.map(([a,b])=>'<div>'+render(a)+'<div>'+b+'</div></div>').join('')+'</div>'
 }
-function lessonRule(i,text){
- const prose=lessonProse,words=wordStrip,rows=comparisons
+function savedLessonRule(i){
+ const plain=a=>a
+ const line=a=>'<div class="readingLine"><div class="ar" lang="ar" dir="rtl">'+a+'</div></div>'
+ return '<div class="lessonCopy">'+lessonProse(course[i][2],plain)+lessonRule(i,course[i][5],line,plain)+'</div>'
+}
+function lessonRule(i,text,render=lineOfArabic,format=lessonAudioText){
+ const prose=t=>lessonProse(t,format),words=p=>wordStrip(p,format===lessonAudioText?spokenWords:format),rows=p=>comparisons(p,render)
  switch(i+1){
  case 1:return words([['الْقَمَرُ','the moon'],['مُنِيرٌ','bright']])+prose('In this kind of present-tense sentence, Arabic needs no separate word for “is”. You can change the second word to describe the moon differently, or the first to describe a different object.')+rows([['الْقَمَرُ مُنِيرٌ','The moon is bright.'],['الْقَمَرُ مَحْجُوبٌ','The moon is hidden.'],['النَّجْمُ مُنِيرٌ','The star is bright.']])
  case 2:return prose(text.split(' Here ')[0])+rows([['النَّجْمُ','The topic · the star'],['مَحْجُوبٌ','The news · hidden']])
@@ -25,7 +30,7 @@ function lessonRule(i,text){
  case 17:return words([['عَلَى','on'],['فِي','in'],['مَكْتَبٌ','a desk'],['حَقِيبَةٌ','a bag']])+prose('The khabar can describe the book or tell us where it is. Compare these sentences.')+rows([['الْكِتَابُ جَدِيدٌ','The book is new.'],['الْكِتَابُ عَلَى الْمَكْتَبِ','The book is on the desk.'],['الْكِتَابُ فِي الْحَقِيبَةِ','The book is in the bag.']])+prose('In the next set, you’ll see why الْمَكْتَبِ ends in a kasrah after عَلَى.')
  case 18:return prose(text.split(' So ')[0])+rows([['فِي بَيْتٍ','in a house'],['فِي الْبَيْتِ','in the house'],['عَلَى مَكْتَبٍ','on a desk'],['عَلَى الْمَكْتَبِ','on the desk']])+prose('The preposition changes the ending, but the noun keeps its definiteness.')
  case 19:return prose(text.split(' أَيْنَ الْكِتَابُ')[0])+rows([['أَيْنَ الْكِتَابُ؟','Where is the book?'],['أَيْنَ الْحَقِيبَةُ؟','Where is the bag?']])+prose('Notice that الْقَلَمُ keeps its ḍammah after أَيْنَ. Unlike فِي and عَلَى, أَيْنَ is not a preposition. You can answer with a complete sentence or simply give the location.')+rows([['عَلَى الْمَكْتَبِ','On the desk.']])
- case 20:return words([['غُرْفَةٌ','a room'],['قَدِيمٌ','old'],['صَغِيرٌ','small']])+lineOfArabic(lessonLines[i][2])+prose('An adjective agrees with its noun in gender, definiteness and grammatical case. Both الْكِتَابُ and الْجَدِيدُ end in ḍammah. In عَلَى الْمَكْتَبِ الْكَبِيرِ, both the noun and its adjective end in kasrah. When the noun becomes majrūr, its adjective follows it.')+prose('Can you answer these questions without looking at the translation?')+['أَيْنَ الْكِتَابُ الْقَدِيمُ؟','أَيْنَ الْحَقِيبَةُ؟','أَيْنَ الْقَلَمُ؟'].map(lineOfArabic).join('')
+ case 20:return words([['غُرْفَةٌ','a room'],['قَدِيمٌ','old'],['صَغِيرٌ','small']])+render(lessonLines[i][2])+prose('An adjective agrees with its noun in gender, definiteness and grammatical case. Both الْكِتَابُ and الْجَدِيدُ end in ḍammah. In عَلَى الْمَكْتَبِ الْكَبِيرِ, both the noun and its adjective end in kasrah. When the noun becomes majrūr, its adjective follows it.')+prose('Can you answer these questions without looking at the translation?')+['أَيْنَ الْكِتَابُ الْقَدِيمُ؟','أَيْنَ الْحَقِيبَةُ؟','أَيْنَ الْقَلَمُ؟'].map(a=>render(a,i)).join('')
  case 21:return prose(text.split(' This construction')[0])+
   rows([['إِضَافَةٌ','iḍāfah · a link between nouns'],['مُضَافٌ','muḍāf · the first noun, here the object'],['مُضَافٌ إِلَيْهِ','muḍāf ilayh · the second noun, here the owner']])+
   prose('In كِتَابُ الطَّالِبِ, كِتَابُ is the muḍāf and الطَّالِبِ is the muḍāf ilayh.')+
@@ -67,7 +72,7 @@ function lessonRule(i,text){
   prose(text.slice(text.indexOf('The same pen')))
  case 31:return prose(text.split(' For a nearby')[0])+
   '<table class="pointingTable"><thead><tr><th>Gender</th><th>Near · this</th><th>Far · that</th></tr></thead><tbody>'+
-  [['Masculine','هَذَا','ذَلِكَ'],['Feminine','هَذِهِ','تِلْكَ']].map(([label,...pair])=>'<tr><th scope="row">'+label+'</th>'+pair.map(w=>'<td>'+lineOfArabic(w)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'+
+  [['Masculine','هَذَا','ذَلِكَ'],['Feminine','هَذِهِ','تِلْكَ']].map(([label,...pair])=>'<tr><th scope="row">'+label+'</th>'+pair.map(w=>'<td>'+render(w)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'+
   prose('You can also point out who owns something.')+
   rows([['هَذَا كِتَابِي','This is my book.'],['تِلْكَ حَقِيبَتُكَ','That is your bag.']])+
   prose('How does adding ال to كِتَابٌ change the meaning?')+
@@ -75,6 +80,34 @@ function lessonRule(i,text){
   prose(text.slice(text.indexOf('In the first example')))
  case 32:return rows([['أَيْنَ حَقِيبَتُكَ؟','Maryam · Where is your bag?'],['حَقِيبَتِي عَلَى الْمَكْتَبِ الْكَبِيرِ.','Bilal · My bag is on the large desk.']])+
   prose('Both are referring to the same bag. '+text.slice(text.indexOf('Maryam calls')))
+ case 33:return prose(text.split('Compare ')[0])+rows([['خَالِدٌ فِي الْغُرْفَةِ','Khalid is in the room.'],['جَلَسَ خَالِدٌ','Khalid sat down.']])
+ case 35:return prose(text.split('جَلَسَ الطَّالِبُ.')[0])+rows([['جَلَسَ الطَّالِبُ','The male student sat down.'],['جَلَسَتِ الطَّالِبَةُ','The female student sat down.']])+prose(text.slice(text.indexOf('Why does')))
+ case 36:return words([['فَصْلٌ','a classroom'],['كُرْسِيٌّ','a chair']])+prose(text.slice(text.indexOf('After ')))
+ case 37:{
+  const [sit,open,examples,objects]=text.split('\n\n')
+  return prose(sit)+prose(open)+rows(examples.split('\n').map(line=>line.split(/(?<=\.) /,2)))+prose(objects)
+ }
+ case 38:return text.split('\n\n').map((p,j)=>j===1||j===3?rows(p.split('\n').map(line=>line.split(/(?<=\.) /,2))):prose(p)).join('')
+ case 39:{
+  const [first,second,comparison]=text.split('\n\n')
+  return prose(first)+prose(second)+prose(comparison.split('\n')[0])+rows([['سَاعَدَ الْمُعَلِّمَ الطَّالِبُ','Object first'],['سَاعَدَ الطَّالِبُ الْمُعَلِّمَ','Subject first']])
+ }
+ case 40:{
+  const parts=text.split('\n\n')
+  const breakdown=parts.pop().split('\n').map(line=>line.split(' — '))
+  const sentence=parts.pop()
+  return words([['ثَقِيلٌ','heavy'],['صَعْبٌ','difficult'],['نَادَى','he called'],['حَمَلَ','he carried'],['وَضَعَ','he placed'],['دَرْسٌ','a lesson']])+parts.slice(1).map(prose).join('')+render(sentence,i)+
+   '<div class="sentencePairs">'+breakdown.map(([ar,en])=>'<div><div class="ar" lang="ar" dir="rtl">'+ar+'</div><div>'+en+'</div></div>').join('')+'</div>'
+ }
+ case 41:case 42:case 43:case 44:case 45:case 46:case 47:case 48:
+  return text.split('\n\n').map(part=>{
+   if(part==='A note on pronunciation')return '<h3>A note on pronunciation</h3>'
+   if(!part.includes(' — '))return prose(part)
+   const pairs=part.split('\n').map(line=>line.split(' — '))
+   if(pairs[0].length===3)return '<table class="pointingTable"><thead><tr><th>Verb</th><th>Meaning</th><th>Subject</th></tr></thead><tbody>'+
+    pairs.map(([verb,en,subject])=>'<tr><td>'+render(verb,i)+'</td><td>'+en+'</td><td>'+isolateArabic(subject)+'</td></tr>').join('')+'</tbody></table>'
+   return '<div class="sentencePairs">'+pairs.map(([ar,en])=>'<div>'+((i===43||i===47)&&!sentenceFiles[ar.normalize().replace(/[.؟]$/,'')]?'<div class="ar" lang="ar" dir="rtl">'+ar+'</div>':render(ar,i))+'<div>'+en+'</div></div>').join('')+'</div>'
+  }).join('')
  default:return prose(text)
  }
 }

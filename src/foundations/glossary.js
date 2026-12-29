@@ -1,4 +1,13 @@
 const grammarGlosses={
+ 'waqf':'Pausing at the end of a word or sentence',
+ 'tāʾ of the subject':'The attached ت that means I or you on a past verb',
+ 'lāzim':'Intransitive — does not take a direct object',
+ 'mutaʿaddī':'Transitive — can take a direct object',
+ 'mafʿūl bihi':'The direct object of a verb',
+ 'manṣūb':'In the accusative case',
+ 'fatḥatayn':'The double vowel mark pronounced an in connected speech',
+ 'fāʿil':'The subject of a verb',
+ 'marfūʿ':'In the nominative case',
  'fatḥah':'The short a vowel above a letter',
  'sukūn':'A mark indicating that a consonant has no following vowel',
  'yāʾ':'The Arabic letter ي',

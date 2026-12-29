@@ -20,7 +20,28 @@ function recordingHTML(path,label,example,target){
  return '<div class=recording dir=ltr>'+(example?'<bdi lang=ar dir=rtl>'+example+'</bdi>':'')+'<audio preload=none src="'+path+'"></audio><button type=button data-rate="1" aria-label="'+label+' · '+target+'">▷ '+label+'</button><button type=button data-rate="0.75" aria-label="'+label+' · '+target+' · 0.75×">0.75×</button><span role=status></span></div>'
 }
 let playingExample,spokenTarget
-function stopExample(){playingExample?.pause();playingExample=null;spokenTarget=null}
+function stopExample(){
+ playingExample?.pause()
+ if(spokenTarget?.classList.contains('passageControls')){
+  spokenTarget.querySelector('[data-play-passage]').disabled=false
+  spokenTarget.querySelector('[data-stop-passage]').disabled=true
+ }
+ playingExample=null
+ spokenTarget=null
+}
+document.addEventListener('click',event=>{
+ const control=event.target.closest('.passageControls button')
+ if(!control)return
+ stopExample()
+ if(!control.dataset.playPassage)return
+ if(!acct.limits.audio&&(typeof freeReading==="undefined"||control.dataset.playPassage!==freeReading))return
+ const group=control.closest('.passageControls')
+ const status=group.querySelector('[role=status]')
+ status.textContent=''
+ control.disabled=true
+ group.querySelector('[data-stop-passage]').disabled=false
+ pronounce(group,control.dataset.playPassage)
+})
 new MutationObserver(()=>{if(playingExample&&!(spokenTarget||playingExample).isConnected)stopExample()}).observe(document.body,{childList:true,subtree:true})
 window.addEventListener('hashchange',stopExample)
 document.addEventListener('click',async e=>{
@@ -67,7 +88,11 @@ function pronounce(target,path=target.dataset.clip){
  clip.play().catch(err=>{
   if(playingExample===clip){
    stopExample()
-   if(err.name!=='AbortError')target.title='Audio unavailable'
+   if(err.name!=='AbortError'){
+    const status=target.querySelector('[role=status]')
+    if(status)status.textContent='Audio unavailable'
+    else target.title='Audio unavailable'
+   }
   }
  })
 }

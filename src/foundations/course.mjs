@@ -104,7 +104,7 @@ const classify=(line,isLabel)=>pick('In the patterns we studied, how would you u
 const third=lesson('A phrase or a sentence?',
 set('label','The new book','You have two books. How would you specify “the new book”?',
 'الْكِتَابُ الْجَدِيدُ','the new book',
-'In Arabic, an adjective follows the noun it describes. جَدِيدٌ means “new”. To identify which book you mean, the adjective takes ال just as the noun does. The same pattern gives الْبَابُ الْمَفْتُوحُ, “the open door”, and الْبَابُ الْمُغْلَقُ, “the closed door”.',labels+'|جَدِيدٌ=new|الْجَدِيدُ=the new one',[
+'In Arabic, an adjective follows the noun it describes. To identify which book you mean, the adjective takes ال just as the noun does. The same pattern gives الْبَابُ الْمَفْتُوحُ, “the open door”, and الْبَابُ الْمُغْلَقُ, “the closed door”.',labels+'|جَدِيدٌ=new|الْجَدِيدُ=the new one',[
 meaning('الْكِتَابُ الْجَدِيدُ','the new book','The book is new.|the bright star','Both words carry the article.'),
 word('Which word describes the door?',caption,'الْمَفْتُوحُ','The adjective follows the name.'),
 tiles('the open door',caption,'مَفْتُوحٌ الْمُغْلَقُ','Both words carry ال in this label.'),
@@ -254,7 +254,7 @@ set("noun-chain",
 "There is a book on the desk. You know how to describe its appearance and location. But how would you tell someone that it belongs to the student?",
 "كِتَابُ الطَّالِبِ",
 "The student's book.",
-"طَالِبٌ means “a student”. In Arabic, we can express possession simply by placing two nouns next to each other. The thing that belongs to someone comes first, followed by its owner. This construction is called إِضَافَةٌ, or iḍāfah, a link between nouns. The first noun is the muḍāf, مُضَافٌ, the thing being linked. The second is the muḍāf ilayh, مُضَافٌ إِلَيْهِ, the owner or the noun it is linked to. In كِتَابُ الطَّالِبِ, كِتَابُ is the muḍāf and الطَّالِبِ is the muḍāf ilayh. The same pattern gives us قَلَمُ الطَّالِبِ (“the student's pen”) and حَقِيبَةُ الطَّالِبِ (“the student's bag”). An iḍāfah can also express a relationship between two things. بَابُ الْبَيْتِ means “the door of the house”.",
+"In Arabic, we can express possession simply by placing two nouns next to each other. The thing that belongs to someone comes first, followed by its owner. This construction is called إِضَافَةٌ, or iḍāfah, a link between nouns. The first noun is the muḍāf, مُضَافٌ, the thing being linked. The second is the muḍāf ilayh, مُضَافٌ إِلَيْهِ, the owner or the noun it is linked to. In كِتَابُ الطَّالِبِ, كِتَابُ is the muḍāf and الطَّالِبِ is the muḍāf ilayh. The same pattern gives us قَلَمُ الطَّالِبِ (“the student's pen”) and حَقِيبَةُ الطَّالِبِ (“the student's bag”). An iḍāfah can also express a relationship between two things. بَابُ الْبَيْتِ means “the door of the house”.",
 "طَالِبٌ=a student|إِضَافَةٌ=link between nouns|مُضَافٌ=first noun in an iḍāfah|مُضَافٌ إِلَيْهِ=second noun in an iḍāfah|نَصْرٌ=help or victory",[
 match('كِتَابُ الطَّالِبِ=the student’s book|قَلَمُ الطَّالِبِ=the student’s pen|حَقِيبَةُ الطَّالِبِ=the student’s bag','The owner is the same in all three phrases. The first noun names the object.'),
  word('Which word is the muḍāf in “the door of the house”?','بَابُ الْبَيْتِ','بَابُ','بَابُ names the part of the house we are talking about.'),
@@ -293,10 +293,10 @@ set("article-position",
 ],["Qur’an 26:85", "https://quran.com/26/85", "جَنَّةِ النَّعِيمِ", "the Garden|of Bliss", "The Garden of Bliss.", "In the previous set, you saw جَنَّةُ نَعِيمٍ (“a garden of bliss”). Here, the second noun takes الـ, making the entire phrase definite.\n\nNotice that جَنَّةِ itself has no article in either example. Its final vowel differs because of its position in the larger sentence, but it remains the muḍāf in both."]),
 set("two-keys",
 "The key to the house",
-"You know that بَابُ الْبَيْتِ means “the door of the house”. What if you wanted to speak about the key to that door? مِفْتَاحٌ means “a key”.",
+"You know that بَابُ الْبَيْتِ means “the door of the house”. What if you wanted to speak about the key to that door?",
 "بَيْتُ الطَّالِبِ كَبِيرٌ. بَابُ الْبَيْتِ مُغْلَقٌ. بَابُ الْغُرْفَةِ مَفْتُوحٌ. مِفْتَاحُ بَابِ الْبَيْتِ عَلَى الْمَكْتَبِ. مِفْتَاحُ بَابِ الْغُرْفَةِ فِي حَقِيبَةِ الطَّالِبِ.",
 "The student's house is large. The door of the house is closed. The door of the room is open. The key to the door of the house is on the desk. The key to the door of the room is in the student's bag.",
-"An iḍāfah can contain more than two nouns. Start with بَابُ الْبَيْتِ (“the door of the house”) and place مِفْتَاحُ before it. You now have مِفْتَاحُ بَابِ الْبَيْتِ. The middle noun بَابِ has two roles. It is the muḍāf ilayh of مِفْتَاحُ, so it becomes majrūr. It is also the muḍāf of الْبَيْتِ, so it takes neither الـ nor tanwīn. Look closely at فِي حَقِيبَةِ الطَّالِبِ. The first noun ends in kasrah because it follows فِي. The second ends in kasrah because it is the muḍāf ilayh. A muḍāf can take different endings depending on its position in the sentence.",
+"An iḍāfah can contain more than two nouns. Start with بَابُ الْبَيْتِ and place مِفْتَاحُ before it. You now have مِفْتَاحُ بَابِ الْبَيْتِ. The middle noun بَابِ has two roles. It is the muḍāf ilayh of مِفْتَاحُ, so it becomes majrūr. It is also the muḍāf of الْبَيْتِ, so it takes neither الـ nor tanwīn. Look closely at فِي حَقِيبَةِ الطَّالِبِ. The first noun ends in kasrah because it follows فِي. The second ends in kasrah because it is the muḍāf ilayh. A muḍāf can take different endings depending on its position in the sentence.",
 "مِفْتَاحٌ=a key|يَوْمٌ=a day|مَالِكٌ=master or owner",[
  pick('Which door is open in the passage?','The room door','The house door|Both doors','بَابُ الْغُرْفَةِ مَفْتُوحٌ tells us the room door is open.'),
  pick('Where is the key to the house door?','On the desk','In the student’s bag|On the bag','The sentence beginning مِفْتَاحُ بَابِ الْبَيْتِ ends with عَلَى الْمَكْتَبِ.'),
@@ -419,6 +419,234 @@ set("dialogue",
  pick('Who says وَهَذَا مِفْتَاحِي, and whose key is it?','Maryam is pointing to her own key.','Bilal is pointing to his own key.|Maryam is pointing to Khalid’s key.','Maryam is speaking. The ي in مِفْتَاحِي means “my”.'),
  pick('Where should Bilal look for Khalid’s key?','Inside the bag on the small desk','Inside the bag on the large desk|Directly on the small desk','Maryam says the key is inside Khalid’s bag and his bag is on the small desk.')
 ],["Qur’an 12:90", "https://quran.com/12/90", "أَنَا يُوسُفُ وَهَذَا أَخِي", "I|Yūsuf|and this|my brother", "I am Yūsuf, and this is my brother.", "Yūsuf (عَلَيْهِ السَّلَامُ) identifies himself and then points out his brother. أَنَا refers to the speaker, هَذَا points to another person, and the attached pronoun in أَخِي (“my brother”) tells us how that person is related to the speaker.\n\nCompare هَذَا أَخِي (“This is my brother”) with هَذَا كِتَابِي (“This is my book”). Both sentences follow the same pattern."]))
+const ninth=lesson('What happened?',
+set("pastAction",
+ "A completed action",
+ "الطَّالِبُ فِي الْغُرْفَةِ tells us that the student is in the room. But how would we describe what he did?",
+ "ذَهَبَ · جَلَسَ · دَخَلَ · وَصَلَ",
+ "He went · He sat down · He entered · He arrived",
+ "A فِعْلٌ, or verb, expresses an action or occurrence in time. Each of the four verbs above describes an action that has already taken place. This form is called الْفِعْلُ الْمَاضِي (the past-tense verb).\n\nجَلَسَ means “he sat down”. The verb is in the third-person masculine singular form. It already expresses “he”, so there is no need to add هُوَ.\n\nUntil now, most of the sentences you have encountered have begun with a noun or pronoun. A sentence beginning with a noun or pronoun is called a جُمْلَةٌ اِسْمِيَّةٌ (nominal sentence). A sentence beginning with a verb is called a جُمْلَةٌ فِعْلِيَّةٌ (verbal sentence).\n\nCompare خَالِدٌ فِي الْغُرْفَةِ (“Khalid is in the room”) with جَلَسَ خَالِدٌ (“Khalid sat down”).",
+ "ذَهَبَ=he went|جَلَسَ=he sat down|دَخَلَ=he entered|وَصَلَ=he arrived|فِعْلٌ=a verb|الْفِعْلُ الْمَاضِي=the past-tense verb|جُمْلَةٌ اِسْمِيَّةٌ=a nominal sentence|جُمْلَةٌ فِعْلِيَّةٌ=a verbal sentence", [
+ match('ذَهَبَ=he went|جَلَسَ=he sat down|دَخَلَ=he entered|وَصَلَ=he arrived','وَصَلَ describes reaching a place. دَخَلَ describes going inside.'),
+ pick('Khalid reached the school gate but stayed outside. Which verb says he arrived?','وَصَلَ','دَخَلَ|جَلَسَ','وَصَلَ tells us he arrived without saying he went inside.'),
+ word('Select the verb in this sentence.','جَلَسَ خَالِدٌ','جَلَسَ','جَلَسَ describes the action. خَالِدٌ names the person.'),
+ pick('Which is a nominal sentence?','الطَّالِبُ فِي الْغُرْفَةِ','دَخَلَ الطَّالِبُ|جَلَسَ خَالِدٌ','الطَّالِبُ is a noun. The other two sentences begin with verbs.'),
+ pick('You are still talking about Khalid. Which single word means “He went”?','ذَهَبَ','جَلَسَ|وَصَلَ','ذَهَبَ already includes the meaning “he”.'),
+ pick('Which sentence begins with an action?','جَلَسَ خَالِدٌ','خَالِدٌ فِي الْغُرْفَةِ|الْبَابُ مَفْتُوحٌ','جَلَسَ is a past-tense verb, so this is a verbal sentence.')
+ ],["Qur’an 80:1", "https://quran.com/80/1", "عَبَسَ وَتَوَلَّىٰ", "he frowned|and turned away", "He frowned and turned away.", "عَبَسَ means “he frowned” and تَوَلَّىٰ means “he turned away”. Both are past-tense verbs, joined by وَ (“and”). Neither needs a separate word for “he”.\n\nNotice also that the two verbs differ in length. A past-tense verb does not always consist of three letters."]),
+set("verbSubject",
+ "Who did it?",
+ "وَصَلَ means “he arrived”. Suppose you want to tell someone exactly who arrived. Where would you place the person's name?",
+ "وَصَلَ الطَّالِبُ. جَلَسَ الْمُعَلِّمُ. دَخَلَ خَالِدٌ.",
+ "The student arrived. The teacher sat down. Khalid entered.",
+ "In each sentence, the verb comes first, followed by the noun that tells us who performed the action. This noun is the فَاعِلٌ (fāʿil), the subject of the verb.\n\nIn وَصَلَ الطَّالِبُ, the verb وَصَلَ tells us what happened, and the subject الطَّالِبُ tells us who arrived. We can change the person without changing the action. وَصَلَ الْمُعَلِّمُ means “The teacher arrived.”\n\nThe fāʿil is مَرْفُوعٌ (marfūʿ), in the nominative case. In these examples, you can recognise this by the ḍammah in الطَّالِبُ and the ḍammatayn in خَالِدٌ.",
+ "مُعَلِّمٌ=a teacher|فَاعِلٌ=subject of a verb|مَرْفُوعٌ=in the nominative case", [
+ word('Select the fāʿil in this sentence.','وَصَلَ الطَّالِبُ','الطَّالِبُ','الطَّالِبُ names the person who arrived.'),
+ tiles('The teacher entered.','دَخَلَ الْمُعَلِّمُ','وَصَلَ الطَّالِبُ','Begin with دَخَلَ and follow it with the person who entered.'),
+ pick('Which ending does خَالِد take as the fāʿil in “Khalid arrived”?','Ḍammatayn (ـٌ)','Kasratayn (ـٍ)|A single kasrah (ـِ)','The fāʿil is marfūʿ. Here خَالِدٌ ends in ḍammatayn.'),
+ match('جَلَسَ الطَّالِبُ=The student sat down.|جَلَسَ الْمُعَلِّمُ=The teacher sat down.|وَصَلَ الْمُعَلِّمُ=The teacher arrived.','The first word gives the action and the second names the person.'),
+ pick('Replace the student with the teacher in وَصَلَ الطَّالِبُ. Which sentence keeps the same action?','وَصَلَ الْمُعَلِّمُ','جَلَسَ الْمُعَلِّمُ|دَخَلَ الْمُعَلِّمُ','Keep وَصَلَ and change the fāʿil.'),
+ tiles('Khalid sat down.','جَلَسَ خَالِدٌ','الطَّالِبُ ذَهَبَ','خَالِدٌ is the subject of جَلَسَ.')
+ ],["Qur’an 17:81", "https://quran.com/17/81", "جَاءَ الْحَقُّ وَزَهَقَ الْبَاطِلُ", "came|the truth|and vanished|falsehood", "The truth has come and falsehood has vanished.", "جَاءَ means “came” and زَهَقَ means “vanished”. What came? الْحَقُّ (“the truth”). What vanished? الْبَاطِلُ (“falsehood”).\n\nEach verb is followed by its own fāʿil, and both subjects end in ḍammah. The subject of a verb can be something other than a person."]),
+set("femininePast",
+ "When Maryam arrives",
+ "Khalid and Maryam both arrive. What changes in the verb when we replace Khalid's name with Maryam's?",
+ "وَصَلَ خَالِدٌ. وَصَلَتْ مَرْيَمُ.",
+ "Khalid arrived. Maryam arrived.",
+ "When the subject is a female person, we add تْ to the end of the past-tense verbs we have learned. This ending is called تَاءُ التَّأْنِيثِ السَّاكِنَةُ (the feminine tāʾ carrying sukūn).\n\nوَصَلَ becomes وَصَلَتْ, دَخَلَ becomes دَخَلَتْ, and جَلَسَ becomes جَلَسَتْ.\n\nجَلَسَ الطَّالِبُ.\nجَلَسَتِ الطَّالِبَةُ.\nThe male student sat down.\nThe female student sat down.\n\nWhy does the ت in جَلَسَتِ carry a kasrah here? The initial alif of the definite article is a هَمْزَةُ الْوَصْلِ (connecting hamzah). It is pronounced when we begin with the word but drops out of pronunciation when we join it to the preceding word.\n\nTo avoid two consecutive consonants carrying sukūn, the تْ temporarily takes a kasrah. Compare جَلَسَتْ مَرْيَمُ with جَلَسَتِ الطَّالِبَةُ. The feminine ending is the same in both sentences.",
+ "وَصَلَتْ=she arrived|دَخَلَتْ=she entered|جَلَسَتْ=she sat down|ذَهَبَتْ=she went|تَاءُ التَّأْنِيثِ السَّاكِنَةُ=feminine tāʾ with sukūn|هَمْزَةُ الْوَصْلِ=connecting hamzah", [
+ match('وَصَلَتْ=she arrived|دَخَلَتْ=she entered|جَلَسَتْ=she sat down','The final تْ marks a feminine subject in all three verbs.'),
+ tiles('Maryam entered.','دَخَلَتْ مَرْيَمُ','دَخَلَ خَالِدٌ','The feminine ending keeps its sukūn before مَرْيَمُ.'),
+ pick('Which vowel do you hear on the final ت of جَلَسَتْ when you join it to الطَّالِبَةُ?','Kasrah','Fatḥah|Ḍammah','The connecting kasrah on ت lets you join the verb to the article.'),
+ pick('Why does وَصَلَتْ keep its sukūn in وَصَلَتْ مَرْيَمُ?','The م in مَرْيَمُ has a vowel.','Maryam is a proper name.|The verb means “arrived”.','The following مَ already has a fatḥah. No connecting vowel is needed.'),
+ tiles('The female student arrived.','وَصَلَتِ الطَّالِبَةُ','وَصَلَ الطَّالِبُ','Read وَصَلَتِ with a connecting kasrah before الطَّالِبَةُ.'),
+ pick('Change the subject of جَلَسَتْ مَرْيَمُ to Khalid. Which sentence results?','جَلَسَ خَالِدٌ','جَلَسَتْ خَالِدٌ|وَصَلَ خَالِدٌ','The action stays the same. With Khalid the verb is جَلَسَ.')
+ ],["Qur’an 12:19", "https://quran.com/12/19", "وَجَاءَتْ سَيَّارَةٌ", "and arrived|a caravan", "And a caravan arrived.", "You encountered جَاءَ (“he came”) in the previous set. Here it becomes جَاءَتْ because سَيَّارَةٌ (“a caravan”) is grammatically feminine.\n\nThe feminine ending retains its sukūn because سَيَّارَةٌ begins with a pronounced consonant carrying a vowel. Notice also that the fāʿil ends in ḍammatayn."]),
+set("arrival",
+ "An arrival",
+ "Read the passage and follow who enters, where each person sits and where their belongings are.",
+ "بَابُ الْفَصْلِ مَفْتُوحٌ. وَصَلَ خَالِدٌ. دَخَلَ وَجَلَسَ عَلَى الْكُرْسِيِّ الْكَبِيرِ. حَقِيبَتُهُ عَلَى الْمَكْتَبِ. وَصَلَتْ مَرْيَمُ. دَخَلَتْ وَجَلَسَتْ عَلَى الْكُرْسِيِّ الصَّغِيرِ. كِتَابُهَا فِي حَقِيبَتِهَا. دَخَلَ الْمُعَلِّمُ. جَلَسَ عَلَى كُرْسِيِّهِ. كِتَابُهُ مَفْتُوحٌ.",
+ "The classroom door is open. Khalid arrived. He entered and sat down on the large chair. His bag is on the desk. Maryam arrived. She entered and sat down on the small chair. Her book is in her bag. The teacher entered. He sat down on his chair. His book is open.",
+ "فَصْلٌ means “a classroom” and كُرْسِيٌّ means “a chair”.\n\nAfter وَصَلَ خَالِدٌ, the verbs دَخَلَ and جَلَسَ continue to describe Khalid's actions without repeating his name. When Maryam arrives, the same verbs become دَخَلَتْ and جَلَسَتْ.\n\nLook closely at كِتَابُهَا فِي حَقِيبَتِهَا. Both attached pronouns refer to Maryam, even though كِتَابٌ is masculine and حَقِيبَةٌ is feminine. The feminine ending on a verb tells us who performed the action, while the attached pronoun on a noun can tell us who owns something.\n\nThe passage moves between verbal sentences that describe actions and nominal sentences that describe the classroom and its contents.",
+ "فَصْلٌ=a classroom|كُرْسِيٌّ=a chair", [
+ pick('Who arrived before Maryam?','Khalid','The teacher|The passage does not say.','وَصَلَ خَالِدٌ comes before وَصَلَتْ مَرْيَمُ in the account.'),
+ pick('Who sat on the small chair?','Maryam','Khalid|The teacher','وَجَلَسَتْ عَلَى الْكُرْسِيِّ الصَّغِيرِ continues the account of Maryam’s arrival.'),
+ pick('Whose bag is on the desk?','Khalid’s','Maryam’s|The teacher’s','حَقِيبَتُهُ refers back to Khalid, the person just mentioned.'),
+ tiles('Her book is in her bag.','كِتَابُهَا فِي حَقِيبَتِهَا','كِتَابُهُ عَلَى','Both endings refer to Maryam.'),
+ pick('In دَخَلَتْ وَجَلَسَتْ, who performs the second action?','Maryam','Khalid|The teacher','Both verbs carry the feminine ending and continue the account of Maryam.'),
+ pick('Which two things are described as open?','The classroom door and the teacher’s book','The classroom door and Maryam’s bag|Khalid’s bag and the teacher’s book','The opening sentence describes the door. The last sentence describes the teacher’s book.')
+ ],["Qur’an 54:1", "https://quran.com/54/1", "اِقْتَرَبَتِ السَّاعَةُ وَانْشَقَّ الْقَمَرُ", "has drawn near|the Hour|and has split|the moon", "The Hour has drawn near and the moon has split.", "اِقْتَرَبَ means “drew near” and اِنْشَقَّ means “split”.\n\nالسَّاعَةُ (“the Hour”) is feminine, so اِقْتَرَبَ becomes اِقْتَرَبَتْ. When joined to السَّاعَةُ, the final ت takes a connecting kasrah, giving us اِقْتَرَبَتِ السَّاعَةُ.\n\nYou already know that الْقَمَرُ (“the moon”) is masculine. Its verb اِنْشَقَّ therefore has no feminine ending.\n\nBoth subjects are marfūʿ, and both follow their respective verbs."]))
+const tenth=lesson('Who did what to whom?',
+set("moreThanOneNoun",
+"Does the verb need an object?",
+"“The student sat down” is a complete thought. If someone tells you “The student opened…”, you expect to hear what he opened.",
+"جَلَسَ الطَّالِبُ. فَتَحَ الطَّالِبُ الْبَابَ.",
+"The student sat down. The student opened the door.",
+"In both sentences, الطَّالِبُ is the fāʿil. The verb جَلَسَ, “he sat down”, is lāzim, or intransitive. It does not take a direct object.\n\nThe verb فَتَحَ, “he opened”, is mutaʿaddī, or transitive. It can take a direct object. Here, الْبَابَ tells us what the student opened.\n\nقَرَأَ خَالِدٌ الْكِتَابَ. Khalid read the book.\nسَاعَدَ الْمُعَلِّمُ الطَّالِبَ. The teacher helped the student.\n\nBoth قَرَأَ and سَاعَدَ are mutaʿaddī. The object can be a thing, like الْكِتَابَ, or a person, like الطَّالِبَ. In Set 38, you’ll learn why these direct objects end in a fatḥah.",
+"فَتَحَ=he opened|قَرَأَ=he read|سَاعَدَ=he helped|الْفِعْلُ اللَّازِمُ=intransitive verb|الْفِعْلُ الْمُتَعَدِّي=transitive verb",[
+match('فَتَحَ=he opened|قَرَأَ=he read|سَاعَدَ=he helped','Each verb describes a different action.'),
+word('Select the fāʿil.','فَتَحَ الطَّالِبُ الْبَابَ','الطَّالِبُ','The student opened the door.'),
+pick('Who received help in سَاعَدَ الْمُعَلِّمُ الطَّالِبَ?','The student','The teacher|Khalid','الْمُعَلِّمُ is the person giving help.'),
+tiles('Khalid read the book.','قَرَأَ خَالِدٌ الْكِتَابَ','فَتَحَ الْبَابَ','قَرَأَ means “he read”.'),
+pick('Which ending marks the fāʿil in فَتَحَ خَالِدٌ الْبَابَ?','Ḍammatayn','Fatḥah|Kasrah','خَالِدٌ ends in the double mark ـٌ.'),
+pick('Which sentence uses a lāzim verb?','جَلَسَ الطَّالِبُ','فَتَحَ الطَّالِبُ الْبَابَ|سَاعَدَ الْمُعَلِّمُ الطَّالِبَ','جَلَسَ is lāzim. فَتَحَ and سَاعَدَ are mutaʿaddī, with الْبَابَ and الطَّالِبَ as their direct objects here.')
+],["Qur’an 2:251","https://quran.com/2/251","وَقَتَلَ دَاوُودُ جَالُوتَ","and killed|Dāwūd|Jālūt","And Dāwūd killed Jālūt.","قَتَلَ means “he killed”. Who performed the action? دَاوُودُ is the fāʿil. Whom did he kill? جَالُوتَ is the direct object. Notice the ḍammah on دَاوُودُ and the fatḥah on جَالُوتَ."]),
+set("directObject",
+"The direct object",
+"When Khalid opens a door, Khalid performs the action and the door is the thing being opened. How does Arabic distinguish between the two?",
+"فَتَحَ خَالِدٌ الْبَابَ.",
+"Khalid opened the door.",
+"خَالِدٌ is the fāʿil. The door is what Khalid opened. The Arabic term for the direct object is مَفْعُولٌ بِهِ, pronounced mafʿūl bihi. It is manṣūb, in the accusative case.\n\nقَرَأَ الطَّالِبُ الْكِتَابَ. The student read the book.\nقَرَأَ الطَّالِبُ كِتَابًا. The student read a book.\n\nThe definite form الْكِتَابَ ends in a fatḥah. The indefinite form كِتَابًا ends in fatḥatayn, the double mark pronounced “an” in connected speech. We write a supporting alif in كِتَابًا and قَلَمًا. A word ending in ة needs no extra alif.\n\nفَتَحَ خَالِدٌ بَابًا. Khalid opened a door.\nفَتَحَ خَالِدٌ نَافِذَةً. Khalid opened a window.\n\nIn سَاعَدَ خَالِدٌ مَرْيَمَ, “Khalid helped Maryam”, مَرْيَمَ is the direct object. This name takes a single fatḥah because it does not take tanwīn.",
+"مَفْعُولٌ بِهِ=direct object|مَنْصُوبٌ=in the accusative case|فَتْحَتَانِ=double fatḥah",[
+word('Select the direct object.','قَرَأَ خَالِدٌ الْكِتَابَ','الْكِتَابَ','الْكِتَابَ is what Khalid read.'),
+pick('Which form completes قَرَأَ الطَّالِبُ to mean “The student read a book”?','كِتَابًا','الْكِتَابَ|كِتَابٌ','The indefinite direct object takes fatḥatayn here.'),
+tiles('Khalid opened the door.','فَتَحَ خَالِدٌ الْبَابَ','بَابًا قَرَأَ','The definite object الْبَابَ ends in a single fatḥah.'),
+pick('Which word needs no supporting alif when you add fatḥatayn?','نَافِذَةٌ','بَابٌ|قَلَمٌ','Write نَافِذَةً with fatḥatayn on ة.'),
+word('Select the mafʿūl bihi.','سَاعَدَ خَالِدٌ مَرْيَمَ','مَرْيَمَ','Maryam received the help.'),
+pick('Why does مَرْيَمَ end in a single fatḥah in سَاعَدَ خَالِدٌ مَرْيَمَ?','It is a direct object and this name takes no tanwīn.','All names take fatḥah in every position.|It is the subject of the verb.','Compare مَرْيَمُ as the subject with مَرْيَمَ as the object.')
+],["Qur’an 5:31","https://quran.com/5/31","فَبَعَثَ اللَّهُ غُرَابًا","so sent|Allah|a crow","So Allah sent a crow.","بَعَثَ means “sent” and غُرَابٌ means “a crow”. The name اللَّهُ is the fāʿil and ends in ḍammah.\n\nWhat was sent? A crow. غُرَابٌ becomes غُرَابًا because it is the direct object. Notice the fatḥatayn and the supporting alif, just as in كِتَابًا."]),
+set("caseOrder",
+"When the endings change the meaning",
+"The words appear in the same order. Who helped whom in each sentence?",
+"سَاعَدَ الْمُعَلِّمُ الطَّالِبَ. سَاعَدَ الْمُعَلِّمَ الطَّالِبُ.",
+"The teacher helped the student. The student helped the teacher.",
+"In the first sentence, the ḍammah on الْمُعَلِّمُ marks the teacher as the fāʿil. The fatḥah on الطَّالِبَ marks the student as the direct object.\n\nIn the second sentence the endings switch. الطَّالِبُ is now the fāʿil, even though it comes last. The direct object can come before the subject when the meaning is clear.\n\nBoth orders below mean “The student helped the teacher.”\nسَاعَدَ الْمُعَلِّمَ الطَّالِبُ.\nسَاعَدَ الطَّالِبُ الْمُعَلِّمَ.",
+"الْمُعَلِّمَ=the teacher as object|الطَّالِبَ=the student as object",[
+meaning('سَاعَدَ الْمُعَلِّمَ الطَّالِبُ','The student helped the teacher.','The teacher helped the student.|The student called the teacher.','The ḍammah on الطَّالِبُ identifies the student as the doer.'),
+word('Select the fāʿil.','سَاعَدَ خَالِدًا الْمُعَلِّمُ','الْمُعَلِّمُ','خَالِدًا is the object, even though it comes first.'),
+pick('Which sentence has the same meaning as سَاعَدَ الطَّالِبُ خَالِدًا?','سَاعَدَ خَالِدًا الطَّالِبُ','سَاعَدَ خَالِدٌ الطَّالِبَ|قَرَأَ الطَّالِبُ الْكِتَابَ','Changing the order while keeping the endings preserves the roles.'),
+word('Select the direct object.','سَاعَدَ الطَّالِبَ خَالِدٌ','الطَّالِبَ','The fatḥah on الطَّالِبَ identifies the person receiving help.'),
+pick('Keep the word order in سَاعَدَ الْمُعَلِّمُ الطَّالِبَ. How do you reverse who helped whom?','Give الْمُعَلِّم a fatḥah and الطَّالِب a ḍammah.','Give both nouns a fatḥah.|Change only the vowel on the verb.','The two nouns exchange roles and case endings.'),
+pick('In سَاعَدَ مَرْيَمَ الطَّالِبُ, why is the verb masculine?','The student is the subject.','Maryam is the subject.|The first noun determines the verb ending.','مَرْيَمَ is the object. The masculine subject الطَّالِبُ follows it.')
+],["Qur’an 2:124","https://quran.com/2/124","ابْتَلَىٰ إِبْرَاهِيمَ رَبُّهُ","tested|Ibrāhīm|his Lord","His Lord tested Ibrāhīm.","ابْتَلَىٰ means “tested”. The first noun after the verb is إِبْرَاهِيمَ. Its fatḥah tells us that Ibrāhīm was the one being tested.\n\nرَبُّهُ means “his Lord”. The ḍammah on the بّ tells us that رَبُّهُ is the fāʿil. The attached pronoun ـهُ refers to Ibrāhīm.\n\nHere, the direct object comes before the subject, just as in سَاعَدَ الْمُعَلِّمَ الطَّالِبُ."]),
+set("helpingHand",
+"A helping hand",
+"The teacher arrives with a heavy bag. Who helps him, and whom does he help in turn?",
+"وَصَلَ الْمُعَلِّمُ. حَقِيبَتُهُ كَبِيرَةٌ وَثَقِيلَةٌ. نَادَى الْمُعَلِّمُ خَالِدًا. سَاعَدَ خَالِدٌ الْمُعَلِّمَ وَحَمَلَ حَقِيبَتَهُ. فَتَحَتْ مَرْيَمُ بَابَ الْفَصْلِ. دَخَلَ الْمُعَلِّمُ وَجَلَسَ عَلَى كُرْسِيِّهِ. وَضَعَ خَالِدٌ حَقِيبَةَ الْمُعَلِّمِ عَلَى الْمَكْتَبِ. فَتَحَتْ مَرْيَمُ كِتَابَهَا. الدَّرْسُ صَعْبٌ. سَاعَدَ الْمُعَلِّمُ مَرْيَمَ. قَرَأَتْ مَرْيَمُ الدَّرْسَ.",
+"The teacher arrived. His bag was large and heavy. The teacher called Khalid. Khalid helped the teacher and carried his bag. Maryam opened the classroom door. The teacher entered and sat down on his chair. Khalid placed the teacher's bag on the desk. Maryam opened her book. The lesson was difficult. The teacher helped Maryam. Maryam read the lesson.",
+"ثَقِيلٌ means “heavy” and صَعْبٌ means “difficult”. نَادَى means “he called”, حَمَلَ means “he carried” and وَضَعَ means “he placed”. دَرْسٌ means “a lesson”.\n\nIn نَادَى الْمُعَلِّمُ خَالِدًا, the teacher performs the action. In سَاعَدَ خَالِدٌ الْمُعَلِّمَ, he receives the help.\n\nIn فَتَحَتْ مَرْيَمُ بَابَ الْفَصْلِ, what did Maryam open? The two words بَابَ الْفَصْلِ together mean “the classroom door”. This iḍāfah is the direct object.\n\nThe first noun, بَابَ, is the muḍāf. It changes from بَابُ to بَابَ because the phrase is manṣūb. The second noun, الْفَصْلِ, is the muḍāf ilayh and stays majrūr.\n\nوَضَعَ خَالِدٌ حَقِيبَةَ الْمُعَلِّمِ عَلَى الْمَكْتَبِ.\n\nحَقِيبَةَ الْمُعَلِّمِ — The teacher’s bag is the direct object.\nالْمُعَلِّمِ — The muḍāf ilayh identifies the owner.\nعَلَى الْمَكْتَبِ — “On the desk” tells us where Khalid put the bag.",
+"ثَقِيلٌ=heavy|صَعْبٌ=difficult|نَادَى=he called|حَمَلَ=he carried|وَضَعَ=he placed|دَرْسٌ=a lesson",[
+pick('Whom did the teacher call?','Khalid','Maryam|A student whose name is not given','خَالِدًا is the object of نَادَى.'),
+pick('Whose bag did Khalid carry?','The teacher’s','His own|Maryam’s','The passage later names it حَقِيبَةَ الْمُعَلِّمِ.'),
+word('Which word names the thing Maryam opened?','فَتَحَتْ مَرْيَمُ بَابَ الْفَصْلِ','بَابَ','Maryam opened the door. The word بَابَ means “door” and is the muḍāf. It takes a fatḥah because the iḍāfah بَابَ الْفَصْلِ is the direct object.'),
+pick('Where did Khalid put the bag?','On the desk','On the chair|Inside the classroom doorway','عَلَى الْمَكْتَبِ gives the location.'),
+pick('Who first received help and then helped someone else?','The teacher','Khalid|Maryam','Khalid helped the teacher. The teacher later helped Maryam.'),
+tiles('Maryam read the lesson.','قَرَأَتْ مَرْيَمُ الدَّرْسَ','فَتَحَتْ كِتَابَهَا','قَرَأَتْ describes Maryam’s last action.')
+],["Qur’an 11:42","https://quran.com/11/42","وَنَادَىٰ نُوحٌ ابْنَهُ","and called|Nūḥ|his son","And Nūḥ called his son.","You encountered نَادَى in the opening sentences of the passage. Here, نُوحٌ is the fāʿil and ابْنَهُ is the direct object.\n\nابْنٌ means “a son”. Compare ابْنُهُ (“his son”) with ابْنَهُ in the verse. The vowel on the ن changes from ḍammah to fatḥah because the son is the person being called. The attached pronoun ـهُ continues to express possession."]))
+const eleventh=lesson('Who is speaking?',
+set("firstPersonPast",
+"I did and we did",
+"Khalid opened the door. How would he describe the action himself? What would he say if Maryam helped him open it?",
+"فَتَحْتُ الْبَابَ. فَتَحْنَا الْبَابَ.",
+"I opened the door. We opened the door.",
+"In فَتَحْتُ the ending ـتُ means “I”. This ت is called تَاءُ الْفَاعِلِ, the tāʾ of the subject. In فَتَحْنَا the ending ـنَا means “we”. It is called نَا الْفَاعِلِينَ, the nā of the doers.\n\nBefore either ending, the last consonant of فَتَحَ takes a sukūn. Look at the ح in فَتَحْتُ and فَتَحْنَا. The same change occurs on the س in جَلَسْتُ and جَلَسْنَا.\n\nجَلَسْتُ — I sat down.\nجَلَسْنَا — We sat down.\n\nNeither ending changes with the speaker’s gender. Both Khalid and Maryam can say the following sentence.\n\nفَتَحْتُ دَفْتَرِي — I opened my notebook.\n\nA note on pronunciation\n\nWhen speakers pause at the end of a sentence, they usually leave the last short vowel unspoken. This is called waqf, or pausing. In فَتَحْتُ الْبَابَ you still hear the ـتُ on the verb. The final word sounds like الْبَابْ.\n\nAt a pause, fatḥatayn usually becomes a long ā sound. You hear كِتَابَا for كِتَابًا. A word ending in tāʾ marbūṭah ends in a quiet h sound instead. You hear نَافِذَهْ for نَافِذَةً.\n\nFrom now on, sentence recordings use natural pauses. You’ll still see the grammatical endings in writing and hear them when the ending itself is being taught.",
+"فَتَحْتُ=I opened|فَتَحْنَا=we opened|جَلَسْتُ=I sat down|جَلَسْنَا=we sat down|دَفْتَرٌ=a notebook|تَاءُ الْفَاعِلِ=the tāʾ of the subject|نَا الْفَاعِلِينَ=the nā of the doers|الْوَقْفُ=pausing",[
+match('فَتَحْتُ=I opened|فَتَحْنَا=we opened|جَلَسْنَا=we sat down','The ending ـتُ identifies the speaker alone. The ending ـنَا includes others.'),
+tiles('I opened my notebook.','فَتَحْتُ دَفْتَرِي','فَتَحْنَا الْبَابَ','The ـتُ means “I” and the final ي means “my”.'),
+pick('Maryam describes sitting down with Khalid. Which form means “we sat down”?','جَلَسْنَا','جَلَسْتُ|جَلَسَتْ','Maryam includes Khalid by using ـنَا.'),
+pick('Which letter takes a sukūn when you add ـتُ to فَتَحَ?','ح','ف|ت','In فَتَحْتُ the last consonant of the original verb is ح.'),
+tiles('We opened the door.','فَتَحْنَا الْبَابَ','فَتَحْتُ دَفْتَرِي','The ending ـنَا includes the speaker and at least one other person.'),
+pick('Where does waqf affect the pronunciation of فَتَحْتُ الْبَابَ when you pause at the end?','On the final ب of الْبَابَ','On the ت of فَتَحْتُ|On both words','The final fatḥah falls silent. You still hear ـتُ because the sentence continues after the verb.')
+],["Qur’an 72:1","https://quran.com/72/1","سَمِعْنَا قُرْآنًا عَجَبًا","we heard|a recitation|wondrous","We heard a wondrous recitation.","سَمِعَ means “he heard”. When the speakers describe what they themselves heard, سَمِعَ becomes سَمِعْنَا. Notice the sukūn on the ع immediately before نَا.\n\nYou can also recognise the direct object قُرْآنًا and its description عَجَبًا. Both carry fatḥatayn."]),
+set("addressedPast",
+"You did",
+"How would you tell Khalid “You opened the book”? What changes when you say the same thing to Maryam?",
+"أَنْتَ فَتَحْتَ الْكِتَابَ. أَنْتِ فَتَحْتِ الْكِتَابَ.",
+"You opened the book (to Khalid). You opened the book (to Maryam).",
+"The final vowel on the tāʾ of the subject distinguishes “I” from “you”. A fatḥah addresses a male and a kasrah addresses a female. A ḍammah refers to the speaker.\n\nفَتَحْتُ — I opened\nفَتَحْتَ — You opened · to Khalid\nفَتَحْتِ — You opened · to Maryam\n\nThe same endings appear on قَرَأَ.\n\nقَرَأْتُ — I read\nقَرَأْتَ — You read · to Khalid\nقَرَأْتِ — You read · to Maryam\nقَرَأْتِ صَفْحَةً — You read a page · to Maryam\n\nCompare the position of the sukūn in these two verbs.\n\nجَلَسَتْ مَرْيَمُ — Maryam sat down.\nجَلَسْتَ عَلَى الْكُرْسِيِّ — You sat down on the chair · to Khalid.\n\nIn جَلَسَتْ the تْ marks a feminine subject. In جَلَسْتَ the sukūn is on the س and the ending ـتَ means “you”.",
+"فَتَحْتَ=you opened (masculine)|فَتَحْتِ=you opened (feminine)|قَرَأْتُ=I read|قَرَأْتَ=you read (masculine)|قَرَأْتِ=you read (feminine)|صَفْحَةٌ=a page|جَلَسْتَ=you sat down (masculine)|لَبِثَ=he remained",[
+match('قَرَأْتُ=I read|قَرَأْتَ=you read (to Khalid)|قَرَأْتِ=you read (to Maryam)','The vowel on ت changes with the person.'),
+tiles('You opened the book. (To Maryam)','فَتَحْتِ الْكِتَابَ','فَتَحْتَ فَتَحْتُ','Use ـتِ when speaking to Maryam.'),
+pick('Who is being addressed in قَرَأْتَ صَفْحَةً?','A male listener','A female listener|A group','The fatḥah on ت marks a single male listener.'),
+meaning('جَلَسَتْ مَرْيَمُ','Maryam sat down.','I sat down.|You sat down.','The sukūn is on ت. Maryam is the subject.'),
+tiles('You read a page. (To Khalid)','قَرَأْتَ صَفْحَةً','قَرَأْتِ صَفْحَةٌ','Use ـتَ for Khalid and fatḥatayn for the indefinite direct object.'),
+pick('In جَلَسْتَ, which letter carries the sukūn?','س','ت|ل','Compare جَلَسَتْ for “she sat down”. There the sukūn is on ت.')
+],["Qur’an 2:259","https://quran.com/2/259","كَمْ لَبِثْتَ قَالَ لَبِثْتُ يَوْمًا أَوْ بَعْضَ يَوْمٍ","how long|you remained|he said|I remained|a day|or|part of|a day","“How long did you remain?” He said, “I remained a day or part of a day.”","لَبِثَ means “he remained”. In the question, لَبِثْتَ means “you remained”. In the answer, لَبِثْتُ means “I remained”.\n\nThe same person is being discussed throughout the exchange. He is first addressed by someone else and then speaks for himself. A single vowel on the ت marks this change in perspective."]),
+set("verbSubjects",
+"The subject inside the verb",
+"In فَتَحَ خَالِدٌ الْبَابَ the fāʿil is خَالِدٌ. Where is the subject in each of these sentences?",
+"فَتَحَ الْبَابَ. فَتَحَتِ الْبَابَ. فَتَحْتُ الْبَابَ.",
+"He opened the door. She opened the door. I opened the door.",
+"In فَتَحَ الْبَابَ the subject هُوَ is understood. Arabic calls this a ضَمِيرٌ مُسْتَتِرٌ, an implied pronoun.\n\nIn فَتَحَتِ الْبَابَ the implied subject is هِيَ. The تْ in فَتَحَتْ marks the subject as feminine. It takes a connecting kasrah before الْبَابَ, just as in جَلَسَتِ الطَّالِبَةُ.\n\nIn فَتَحْتُ the ending ـتُ is itself the fāʿil. It is an attached pronoun. Compare the subjects in these six forms.\n\nفَتَحَ — He opened — Implied هُوَ\nفَتَحَتْ — She opened — Implied هِيَ\nفَتَحْتُ — I opened — ـتُ\nفَتَحْتَ — You opened · masculine — ـتَ\nفَتَحْتِ — You opened · feminine — ـتِ\nفَتَحْنَا — We opened — ـنَا\n\nAn independent pronoun can emphasise who performed an action or contrast two people.\n\nأَنَا فَتَحْتُ الْبَابَ وَأَنْتَ فَتَحْتَ النَّافِذَةَ — I opened the door, and you opened the window.\n\nIn the next example, نَحْنُ emphasises “we”. You can leave it out because the ending ـنَا already identifies the speakers.\n\nنَحْنُ جَلَسْنَا مَعًا — We sat down together.",
+"فَتَحَتْ=she opened|ضَمِيرٌ مُسْتَتِرٌ=implied pronoun|نَحْنُ=we|مَعًا=together",[
+pick('Which pronoun is implied in فَتَحَ الْبَابَ?','هُوَ','هِيَ|نَحْنُ','The masculine singular verb has no stated subject here.'),
+pick('What does the final تْ do in فَتَحَتْ?','It marks a feminine subject.','It means “I”.|It means “you”.','The implied subject is هِيَ. The تْ marks its gender.'),
+pick('Which part of فَتَحْتُ is the fāʿil?','ـتُ','فَتَحْ|An implied هُوَ','The attached ـتُ is the subject.'),
+tiles('We sat down together.','جَلَسْنَا مَعًا','جَلَسْتُ دَفْتَرِي','The ending ـنَا already means “we”.'),
+pick('Why does فَتَحَتِ الْبَابَ have a kasrah on ت?','It connects the feminine ending to the article.','The speaker is addressing Maryam.|The verb means “I opened”.','The ح still has a fatḥah. Compare فَتَحْتِ, where the ح carries sukūn.'),
+pick('In أَنَا فَتَحْتُ الْبَابَ وَأَنْتَ فَتَحْتَ النَّافِذَةَ, why include both independent pronouns?','To contrast who opened each thing.','To make both verbs plural.|To show that the actions are happening now.','The endings already identify each person. The pronouns emphasise the contrast.')
+],["Qur’an 27:18","https://quran.com/27/18","قَالَتْ نَمْلَةٌ","said|an ant","An ant said.","قَالَ means “he said” and نَمْلَةٌ means “an ant”. The subject is explicitly mentioned here. It is نَمْلَةٌ, which ends in ḍammatayn.\n\nThe تْ in قَالَتْ marks the grammatical gender of the subject. It does not serve as the subject itself. This is why an explicitly mentioned fāʿil can follow it, just as in جَلَسَتْ مَرْيَمُ."]),
+set("forgottenBook",
+"A forgotten book",
+"Maryam tells the story. Follow who is speaking each time the word “I” appears.",
+"وَصَلْتُ وَدَخَلْتُ الْفَصْلَ.\nجَلَسْتُ عَلَى كُرْسِيِّي وَفَتَحْتُ حَقِيبَتِي.\nأَيْنَ كِتَابِي؟ كِتَابِي فِي الْبَيْتِ!\nدَخَلَ خَالِدٌ وَجَلَسَ عَلَى كُرْسِيِّهِ.\nقَالَ خَالِدٌ: «هَلْ نَسِيتِ كِتَابَكِ؟»\nقُلْتُ: «نَعَمْ، نَسِيتُ كِتَابِي. هَلْ قَرَأْتَ الدَّرْسَ؟»\nقَالَ خَالِدٌ: «نَعَمْ، قَرَأْتُ صَفْحَةً.»\nفَتَحَ خَالِدٌ كِتَابَهُ.\nجَلَسْنَا مَعًا وَقَرَأْنَا الدَّرْسَ.\nدَخَلَ الْمُعَلِّمُ وَفَتَحَ دَفْتَرَهُ.",
+"I arrived and entered the classroom. I sat down on my chair and opened my bag. Where was my book? My book was at home! Khalid entered and sat down on his chair. Khalid said, “Did you forget your book?” I said, “Yes, I forgot my book. Did you read the lesson?” Khalid said, “Yes, I read a page.” Khalid opened his book. We sat down together and read the lesson. The teacher entered and opened his notebook.",
+"نَسِيَ means “he forgot”. When Khalid asks Maryam about her book, he says نَسِيتِ. When Maryam replies, she says نَسِيتُ.\n\nهَلْ نَسِيتِ كِتَابَكِ؟ — Did you forget your book?\nنَسِيتُ كِتَابِي — I forgot my book.\n\nBoth endings in Khalid’s question refer to Maryam. The ـتِ on the verb identifies who forgot. The ـكِ on the noun identifies whose book it was.\n\nهَلْ قَرَأْتَ الدَّرْسَ؟ — Did you read the lesson?\nقَرَأْتُ صَفْحَةً — I read a page.\n\nMaryam addresses Khalid with ـتَ. He answers with ـتُ. When Maryam says جَلَسْنَا مَعًا وَقَرَأْنَا الدَّرْسَ the ending ـنَا includes them both.\n\nWhy does حَقِيبَتِي end in ـتِي even when it is the direct object?\n\nفَتَحَ خَالِدٌ حَقِيبَتَهُ. — Khalid opened his bag.\nفَتَحْتُ حَقِيبَتِي. — I opened my bag.\n\nIn both sentences, the bag is the direct object, so the noun is manṣūb. In حَقِيبَتَهُ you can see the fatḥah on the ت.\n\nIn حَقِيبَتِي the speaker’s yāʾ requires a kasrah on the ت. The fatḥah is hidden, but the noun is still manṣūb.\n\nهَلْ introduces a yes-or-no question. نَعَمْ means “yes”. Learn قَالَ, “he said”, and قُلْتُ, “I said”, as a pair for now.",
+"نَسِيَ=he forgot|نَسِيتُ=I forgot|نَسِيتِ=you forgot (feminine)|قَالَ=he said|قُلْتُ=I said|هَلْ=yes-or-no question marker|نَعَمْ=yes|حَقِيبَتَهُ=his bag (direct object)",[
+pick('Where was Maryam’s book?','At home','In her bag|On Khalid’s desk','Maryam says كِتَابِي فِي الْبَيْتِ.'),
+pick('In Khalid’s question هَلْ نَسِيتِ كِتَابَكِ؟ whose book does ـكِ identify?','Maryam’s','Khalid’s|The teacher’s','Khalid is speaking directly to Maryam.'),
+pick('Which words does Maryam use to answer Khalid?','نَسِيتُ كِتَابِي','نَسِيتِ كِتَابَكِ|فَتَحْتُ دَفْتَرِي','Maryam speaks about herself with ـتُ.'),
+pick('Who says قَرَأْتُ صَفْحَةً in the conversation?','Khalid','Maryam|The teacher','The ending means “I”. Khalid is speaking in this reply.'),
+pick('Who is included in قَرَأْنَا الدَّرْسَ?','Maryam and Khalid','Khalid and the teacher|Maryam and the teacher','Maryam and Khalid read together before the teacher enters.'),
+tiles('The teacher opened his notebook.','فَتَحَ الْمُعَلِّمُ دَفْتَرَهُ','كِتَابَهُ فَتَحْتُ','The teacher opens his notebook. Khalid opened his book earlier.')
+],["Qur’an 18:63","https://quran.com/18/63","نَسِيتُ الْحُوتَ","I forgot|the fish","I forgot the fish.","The young companion of Mūsā (عَلَيْهِ السَّلَامُ) is describing something he forgot. الْحُوتُ means “the fish”.\n\nCompare نَسِيتُ الْحُوتَ (“I forgot the fish”) with Maryam's words نَسِيتُ كِتَابِي (“I forgot my book”). Both sentences begin with the same verb and the same attached subject. Only the direct object changes."]))
+const twelfth=lesson('What happened next?',
+set("sequence",
+"And, then, and afterwards",
+"A man opened the door and went outside. He returned some time later. Arabic has several ways of connecting these actions, depending on how much we want to say about their order.",
+"فَتَحَ الْبَابَ وَخَرَجَ. فَتَحَ الْبَابَ فَخَرَجَ. خَرَجَ ثُمَّ رَجَعَ.",
+"He opened the door and went out. He opened the door and immediately went out. He went out and returned some time later.",
+"Words that join actions are called conjunctions. The Arabic term for a conjunction is حَرْفُ الْعَطْفِ.\n\nYou have already encountered وَ (“and”). It joins two actions without necessarily telling us which happened first. Here we do not know which he opened first.\n\nفَتَحَ الْبَابَ وَالنَّافِذَةَ — He opened the door and the window.\n\nفَـ tells us that the second action followed the first without a significant delay. Like وَ, it attaches directly to the following word. ثُمَّ also establishes an order, but allows for an interval between the two actions.\n\nCompare how فَـ and ثُمَّ change the timing of the same two actions.\n\nدَخَلَ السُّوقَ فَدَخَلَ دُكَّانًا — He entered the market and immediately went into a shop.\nدَخَلَ السُّوقَ ثُمَّ دَخَلَ دُكَّانًا — He entered the market and later went into a shop.",
+"خَرَجَ=he went out|رَجَعَ=he returned|سُوقٌ=a market|دُكَّانٌ=a shop|فَـ=then immediately|ثُمَّ=then, after an interval|حَرْفُ الْعَطْفِ=a conjunction",[
+match('وَ=and|فَـ=then immediately|ثُمَّ=then, after a while','Only فَـ explicitly conveys immediate succession.'),
+pick('In فَتَحَ الْبَابَ وَالنَّافِذَةَ which did he open first?','The sentence does not say.','The door.|The window.','وَ joins the two objects without specifying their order.'),
+pick('He went out and came back hours later. Which connector makes the delay explicit?','ثُمَّ','فَـ|وَ','ثُمَّ leaves an interval between the actions.'),
+word('Which word includes the conjunction that signals an immediate next action?','فَتَحَ الْبَابَ فَخَرَجَ','فَخَرَجَ','The first ف in فَتَحَ belongs to the verb. The فَـ in فَخَرَجَ joins the actions.'),
+meaning('دَخَلَ السُّوقَ فَدَخَلَ دُكَّانًا','He entered the market and immediately entered a shop.','He entered a shop before the market.|He left the market and returned later.','فَدَخَلَ places the second action immediately after the first.'),
+tiles('He went out and returned some time later.','خَرَجَ ثُمَّ رَجَعَ','فَرَجَعَ','ثُمَّ shows that time passed before he returned.')
+],["Qur’an 28:24 · Excerpt","https://quran.com/28/24","فَسَقَىٰ لَهُمَا ثُمَّ تَوَلَّىٰ إِلَى الظِّلِّ فَقَالَ","so he watered|for the two women|then|he withdrew|to|the shade|then he said","So he watered their flock for them, then withdrew to the shade and said…","Mūsā عليه السلام watered the animals for the two women. The conjunction ثُمَّ tells us that he withdrew to the shade afterwards, allowing for an interval between the two actions. In فَقَالَ (“then he said”), the conjunction فَـ links his withdrawal to the words he spoke next."]),
+set("route",
+"From and to",
+"A man leaves his house and walks to the mosque. His house is where the journey begins, and the mosque is where it ends.",
+"ذَهَبَ الرَّجُلُ مِنَ الْبَيْتِ إِلَى الْمَسْجِدِ.",
+"The man went from the house to the mosque.",
+"The preposition مِنْ means “from”, while إِلَى means “to” or “towards”.\n\nLike فِي and عَلَى, both are prepositions, so the noun following each becomes majrūr. Notice the kasrah at the end of both الْبَيْتِ and الْمَسْجِدِ.\n\nYou may have noticed that مِنْ becomes مِنَ before الْبَيْتِ. When joining مِنْ to a word beginning with the definite article, we give the ن a fatḥah to avoid two consecutive consonants carrying sukūn. \n\nمِنْ بَيْتٍ — from a house\nمِنَ الْبَيْتِ — from the house\n\nWe can combine the new prepositions with the iḍāfah you learned in Lesson 6.\n\nخَرَجَ الرَّجُلُ مِنَ الْقَرْيَةِ. — The man left the village.\nذَهَبَ إِلَى سُوقِ الْقَرْيَةِ. — He went to the village market.\nطَرِيقُ الْمَسْجِدِ وَاسِعٌ. — The road to the mosque is wide.",
+"رَجُلٌ=a man|مَسْجِدٌ=a mosque|قَرْيَةٌ=a village|طَرِيقٌ=a road|مِنْ=from|إِلَى=to or towards",[
+match('مِنَ الْبَيْتِ=from the house|إِلَى الْمَسْجِدِ=to the mosque|مِنَ الْقَرْيَةِ=from the village','مِنْ introduces the starting point. إِلَى introduces the destination.'),
+pick('Where did the journey begin in ذَهَبَ الرَّجُلُ مِنَ السُّوقِ إِلَى الْبَيْتِ?','At the market','At the house|At the mosque','مِنَ السُّوقِ means “from the market”.'),
+pick('Which phrase means “from a house” in connected speech?','مِنْ بَيْتٍ','مِنَ الْبَيْتِ|إِلَى بَيْتٍ','There is no definite article before بَيْتٍ so the ن keeps its sukūn.'),
+word('Which noun follows the preposition that introduces the destination?','ذَهَبَ الرَّجُلُ مِنَ الْبَيْتِ إِلَى السُّوقِ','السُّوقِ','إِلَى introduces the destination and makes السُّوقِ majrūr.'),
+pick('Which form of “market” completes إِلَى … الْقَرْيَةِ?','سُوقِ','سُوقُ|سُوقٍ','The preposition requires a kasrah. As the muḍāf, سُوقِ takes no tanwīn.'),
+tiles('He went from the village to the mosque.','ذَهَبَ مِنَ الْقَرْيَةِ إِلَى الْمَسْجِدِ','فِي','The village is the starting point and the mosque is the destination.')
+],["Qur’an 17:1 · Excerpt","https://quran.com/17/1","مِنَ الْمَسْجِدِ الْحَرَامِ إِلَى الْمَسْجِدِ الْأَقْصَىٰ","from|the Mosque|Sacred|to|the Mosque|Al-Aqṣā","From the Sacred Mosque to Al-Aqṣā Mosque.","This passage describes the Night Journey of the Prophet\u00a0\u2067ﷺ\u2069. \u2067مِنَ\u2069 introduces the starting point and إِلَى introduces the destination.\n\nThe word الْمَسْجِدِ appears twice, each time following a preposition. Notice also how الْحَرَامِ shares the kasrah of the noun it describes, just as an adjective should."]),
+set("beforeAfter",
+"Which happened first?",
+"Two people arrive at the mosque at different times. The same order of events can be described in two different ways.",
+"وَصَلَ بِلَالٌ قَبْلَ سَعِيدٍ. وَصَلَ سَعِيدٌ بَعْدَ بِلَالٍ.",
+"Bilal arrived before Saʿīd. Saʿīd arrived after Bilal.",
+"Bilal arrived first in both examples. The second sentence mentions Saʿīd first, but بَعْدَ tells us he arrived later.\n\nIn Arabic, قَبْلَ and بَعْدَ are nouns. In these examples, each forms an iḍāfah with the noun that follows. In قَبْلَ سَعِيدٍ the name سَعِيدٍ is the muḍāf ilayh, so it is majrūr.\n\nThe same pattern applies to times of day and events.\n\nخَرَجْتُ قَبْلَ الْفَجْرِ. — I went out before dawn.\nرَجَعْتُ بَعْدَ الصَّلَاةِ. — I returned after the prayer.\nشَرِبْتُ الْمَاءَ بَعْدَ الطَّعَامِ. — I drank water after the meal.\n\nIn the last example, the speaker mentions drinking first. The phrase بَعْدَ الطَّعَامِ tells us the meal came first.",
+"قَبْلَ=before|بَعْدَ=after|فَجْرٌ=dawn|صَلَاةٌ=prayer|طَعَامٌ=food or a meal|مَاءٌ=water|شَرِبَ=he drank",[
+match('قَبْلَ الْفَجْرِ=before dawn|بَعْدَ الصَّلَاةِ=after the prayer|قَبْلَ الطَّعَامِ=before the meal','The noun after قَبْلَ or بَعْدَ is the muḍāf ilayh.'),
+pick('Who arrived first in وَصَلَ سَعِيدٌ بَعْدَ بِلَالٍ?','Bilal','Saʿīd|They arrived together.','Saʿīd arrived after Bilal.'),
+pick('Which sentence means the same as وَصَلَ سَعِيدٌ قَبْلَ بِلَالٍ?','وَصَلَ بِلَالٌ بَعْدَ سَعِيدٍ','وَصَلَ بِلَالٌ قَبْلَ سَعِيدٍ|وَصَلَ سَعِيدٌ بَعْدَ بِلَالٍ','Saʿīd came first, so Bilal arrived after him.'),
+word('Which word is the muḍāf ilayh in the time expression?','شَرِبْتُ الْمَاءَ بَعْدَ الطَّعَامِ','الطَّعَامِ','بَعْدَ is the muḍāf and الطَّعَامِ is majrūr.'),
+pick('Which event happened first in رَجَعْتُ بَعْدَ الصَّلَاةِ?','The prayer','My return|The sentence gives no order.','بَعْدَ places my return after the prayer.'),
+tiles('I went out before dawn.','خَرَجْتُ قَبْلَ الْفَجْرِ','بَعْدَ','قَبْلَ places the action earlier than dawn.')
+],["Qur’an 24:58 · Two excerpts","https://quran.com/24/58","مِنْ قَبْلِ صَلَاةِ الْفَجْرِ وَمِنْ بَعْدِ صَلَاةِ الْعِشَاءِ","from|before|the prayer|of dawn|and from|after|the prayer|of night","Before the dawn prayer … and after the night prayer.","صَلَاةُ الْفَجْرِ means “the dawn prayer” and صَلَاةُ الْعِشَاءِ means “the night prayer”. Each is an iḍāfah.\n\nNotice how قَبْلَ and بَعْدَ become قَبْلِ and بَعْدِ after the preposition مِنْ. The same rule you learned in Set 46 applies here.\n\nIn مِنْ قَبْلِ صَلَاةِ الْفَجْرِ, all three nouns carry a kasrah. قَبْلِ follows a preposition, صَلَاةِ is the muḍāf ilayh of قَبْلِ, and الْفَجْرِ is the muḍāf ilayh of صَلَاةِ."]),
+set("villageJourney",
+"A journey to the mosque",
+"Bilal recalls an afternoon in his village. His friend Saʿīd also went to the mosque that day, but the two friends arrived at different times.",
+"أَنَا بِلَالٌ، وَسَعِيدٌ صَدِيقِي.\nبَيْتِي فِي قَرْيَةٍ صَغِيرَةٍ.\nخَرَجْتُ مِنْ بَيْتِي قَبْلَ صَلَاةِ الْعَصْرِ.\nمَشَيْتُ فِي الطَّرِيقِ وَمَرَرْتُ بِالسُّوقِ.\nدَخَلْتُ دُكَّانًا فَاشْتَرَيْتُ خُبْزًا.\nوَضَعْتُ الْخُبْزَ فِي حَقِيبَتِي ثُمَّ ذَهَبْتُ إِلَى الْمَسْجِدِ.\nوَصَلَ سَعِيدٌ قَبْلِي.\nهُوَ فِي الْمَسْجِدِ وَكِتَابُهُ مَفْتُوحٌ.\nدَخَلْتُ الْمَسْجِدَ فَجَلَسْتُ مَعَ صَدِيقِي.\nصَلَّيْنَا الْعَصْرَ مَعًا.\nبَعْدَ الصَّلَاةِ خَرَجْنَا مِنَ الْمَسْجِدِ.\nرَجَعْتُ إِلَى بَيْتِي وَرَجَعَ سَعِيدٌ إِلَى بَيْتِهِ.",
+"I am Bilal, and Saʿīd is my friend. My house is in a small village. I left my house before the afternoon prayer. I walked along the road and passed through the market. I entered a shop and bought some bread. I put the bread in my bag and later went to the mosque. Saʿīd arrived before me. He was in the mosque, and his book was open. I entered the mosque and sat down with my friend. We prayed the afternoon prayer together. After the prayer, we left the mosque. I returned to my house, and Saʿīd returned to his.",
+"Bilal uses ـتُ for his own actions and ـنَا for actions he and Saʿīd perform together. Learn these three forms as whole words for now.\n\nمَشَى ← مَشَيْتُ — he walked → I walked\nاِشْتَرَى ← اِشْتَرَيْتُ — he bought → I bought\nصَلَّى ← صَلَّيْنَا — he prayed → we prayed\n\nIn وَصَلَ سَعِيدٌ قَبْلِي the speaker’s yāʾ turns قَبْلَ into قَبْلِي (“before me”). Bilal is speaking, so Saʿīd reached the mosque first.\n\nIn the final sentence, Bilal uses وَ to connect his return home with Saʿīd's return. We know that both returned home, but the sentence leaves open who arrived home first.",
+"صَدِيقٌ=a friend|خُبْزٌ=bread|مَشَى=he walked|مَرَّ بِـ=he passed by|اِشْتَرَى=he bought|صَلَّى=he prayed|الْعَصْرُ=the afternoon (ʿAṣr)|مَشَيْتُ=I walked|اِشْتَرَيْتُ=I bought|صَلَّيْنَا=we prayed",[
+pick('When did Bilal leave home?','Before the afternoon prayer','After the afternoon prayer|Before dawn','قَبْلَ صَلَاةِ الْعَصْرِ places his departure before the afternoon prayer.'),
+pick('What did Bilal do immediately after entering the shop?','He bought bread.','He sat down.|He went home.','فَاشْتَرَيْتُ connects the purchase directly to entering the shop.'),
+pick('Who reached the mosque first?','Saʿīd','Bilal|They arrived together.','Bilal says قَبْلِي meaning “before me”.'),
+pick('Which sequence follows Bilal’s journey?','Shop → mosque → home','Mosque → shop → home|Shop → home → mosque','He bought bread before going to the mosque and returned home after prayer.'),
+word('Which verb tells us that both friends left together?','بَعْدَ الصَّلَاةِ خَرَجْنَا مِنَ الْمَسْجِدِ','خَرَجْنَا','The ending ـنَا includes Bilal and Saʿīd.'),
+pick('Who arrived home first?','Bilal does not say.','Bilal|Saʿīd','The final وَ connects their returns without indicating who reached home first.')
+],["Sahih Muslim 666 · Excerpt","https://sunnah.com/muslim:666","مَنْ تَطَهَّرَ فِي بَيْتِهِ ثُمَّ مَشَى إِلَى بَيْتٍ مِنْ بُيُوتِ اللَّهِ","whoever|purifies himself|in|his house|then|walks|to|a house|among|the houses|of Allah","Whoever purifies himself at home and then walks to one of the houses of Allah…","تَطَهَّرَ means “he purified himself” and مَشَى means “he walked”. The word ثُمَّ establishes the order of the two actions.\n\nNotice the familiar expression فِي بَيْتِهِ (“in his house”). The preposition إِلَى introduces the destination, while بَيْتٍ مِنْ بُيُوتِ اللَّهِ means “one of the houses of Allah”, referring to a mosque."]))
 const assessment={
  id:'evening',title:'An evening visit',pass:5,
  example:'الْفِنَاءُ وَاسِعٌ. الْبَابُ مَفْتُوحٌ. النَّافِذَةُ وَاسِعَةٌ وَمُغْلَقَةٌ. النَّجْمُ ظَاهِرٌ.',
@@ -443,8 +671,20 @@ const desks={
  tiles('on the small desk','عَلَى الْمَكْتَبِ الصَّغِيرِ','فِي الْمَكْتَبُ الصَّغِيرُ','After عَلَى, both the noun and its adjective end in kasrah.'),
  pick('Maryam needs her key. Where should she look?','Inside Khalid’s bag on the small desk','Inside Bilal’s bag|On the desk beside Khalid’s bag','Maryam says her key is in Khalid’s bag. The next sentence tells us where his bag is.')]
 }
+const market={
+ id:'market-morning',title:'A morning at the market',pass:5,
+ example:'قَالَ بِلَالٌ: «خَرَجْتُ مِنَ الْبَيْتِ بَعْدَ صَلَاةِ الْفَجْرِ.\nوَصَلَ سَعِيدٌ إِلَى السُّوقِ قَبْلِي. فَتَحَ سَعِيدٌ بَابَ الدُّكَّانِ.\nدَخَلْتُ الدُّكَّانَ فَاشْتَرَيْتُ خُبْزًا. حَمَلَ سَعِيدٌ الْخُبْزَ وَحَمَلْتُ الْمَاءَ.\nثُمَّ رَجَعْنَا إِلَى الْقَرْيَةِ مَعًا.»',
+ words:'الْفَجْرُ=dawn|السُّوقُ=the market|دُكَّانٌ=a shop|خُبْزٌ=bread|مَاءٌ=water|قَرْيَةٌ=a village|حَمَلَ=he carried|اِشْتَرَى=he bought|رَجَعَ=he returned|مَعًا=together'.split('|').map(p=>p.split('=')),
+ questions:[
+ pick('Who reached the market first?','Saʿīd','Bilal|They arrived together.','Bilal is speaking. He says قَبْلِي (“before me”), so Saʿīd arrived first.'),
+ pick('Which word is the fāʿil in فَتَحَ سَعِيدٌ بَابَ الدُّكَّانِ?','سَعِيدٌ','بَابَ|الدُّكَّانِ','Saʿīd performed the action. His name carries ḍammatayn.'),
+ tiles('Saʿīd opened the door of the shop.','فَتَحَ سَعِيدٌ بَابَ الدُّكَّانِ','بَابُ الدُّكَّانَ','The door is what Saʿīd opened. The muḍāf takes a fatḥah and the muḍāf ilayh stays majrūr.'),
+ pick('Which action followed immediately after Bilal entered the shop?','He bought bread.','He opened the shop door.|He returned to the village.','The فَـ in فَاشْتَرَيْتُ links the purchase directly to entering the shop.'),
+ pick('Who carried the water, and how can you tell?','Bilal, because حَمَلْتُ means “I carried”.','Saʿīd, because he is named before the two actions.|Both friends, because they returned together.','The ـتُ identifies the speaker, Bilal. Saʿīd carried the bread.'),
+ tiles('Then we returned to the village.','ثُمَّ رَجَعْنَا إِلَى الْقَرْيَةِ','رَجَعْتُ مِنَ','The ending ـنَا includes both friends. إِلَى introduces the destination.')]
+}
 export default {id:'udrusu-foundations-v1',title:'Udrusu Foundations',parts:[
- {title:'Finding a complete thought',lessons:[first,second,third,fourth],assessment}, {title:'Places and connections',lessons:[fifth,sixth,seventh,eighth],assessment:desks}
+ {title:'Finding a complete thought',lessons:[first,second,third,fourth],assessment}, {title:'Places and connections',lessons:[fifth,sixth,seventh,eighth],assessment:desks}, {title:'Following an action',lessons:[ninth,tenth,eleventh,twelfth],assessment:market}
 ]}
 
 
