@@ -23,6 +23,15 @@ box(del?'Delete your account?':'Change your password',(del?'<p>This permanently 
 await flush();const a=await call(del?'delete':'password',f);if(a.recovery)sessionStorage.setItem('recovery:'+user.id,a.recovery);reload()})
 }
 const ranges=[['english','English lesson text',15,24],['arabic','Arabic passages',24,56],['question','Question text',18,34],['answer','Answer buttons',16,32]]
+function palettePicker(){
+ const paid=user.plan==='Premium'
+ const lock='<svg class="paletteLock" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="8" width="12" height="10" rx="2"/><path d="M6.5 8V6a3.5 3.5 0 0 1 7 0v2M10 12v2"/></svg>'
+ return '<fieldset class="paletteChoices"><legend>Colour palette</legend>'+Object.entries(studyPalettes).map(([key,[name,ink,accent]])=>{
+  const locked=!paid&&key!=='aubergine'
+  return '<label><input type="radio" name="palette" value="'+key+'" '+(key===(pref.palette||'aubergine')?'checked ':'')+
+   (locked?'aria-label="'+name+' · Premium preview"':'')+'><span style="background:linear-gradient(120deg,'+ink+' 50%,'+accent+' 50%)"></span>'+name+(locked?lock:'')+'</label>'
+ }).join('')+'</fieldset>'+(paid?'':'<div id="paletteOffer" hidden><span role="status"></span> · <a class="planLink" href="#membership">Unlock with Premium ↗</a></div>')
+}
 function renderSettings(){
  const form=$('preferences')
  const select=(name,label,items)=>'<label>'+label+'<select name="'+name+'">'+items.map(([v,t])=>'<option value="'+esc(v)+'">'+esc(t)+'</option>').join('')+'</select></label>'
@@ -37,6 +46,7 @@ function renderSettings(){
  ${select('weeklyEmail','Email delivery', [['off','Off'],['on','Mondays · 14:00 UTC']])}
  <p>${!mail?'Email delivery is unavailable on this server.':!user.verified?'Verify your email before turning on weekly reports.':'Receive a summary of active weeks at your verified address. Personal notes are never included.'}</p></fieldset>
  <fieldset><legend>Appearance & reading</legend>
+ ${palettePicker()}
  ${select('theme','Appearance',[['light','Light mode'],['dark','Dark mode']])}
  ${select('vowels','Arabic vowel marks (harakat)',[['full','Show all'],['adaptive','Adaptive · based on practice'],['guided','Keep shaddah only'],['hidden','Hide vowel marks']])}
  <p>Exercises keep the marks you need to answer.</p>
@@ -64,6 +74,7 @@ function renderSettings(){
   e.preventDefault()
   const f=Object.fromEntries(new FormData(form)),name=f.name.trim()
   if(!name){form.elements.name.focus();$('saveStatus').textContent='Please enter your name.';return}
+  if(user.plan!=='Premium')f.palette='aubergine'
   f.weeklyEmail=f.weeklyEmail==='on'
   delete f.name
   for(const k of [...ranges.map(x=>x[0]),'goal'])f[k]=Number(f[k])
@@ -78,9 +89,22 @@ function renderSettings(){
   finally{submit.disabled=false}
  }
 }
-function apply(node,p){if(node===document.documentElement)node.classList.toggle("night",!!user&&p.theme==="dark");for(const [k,v] of Object.entries({english:'ens',arabic:'ars',question:'qs',answer:'bs'}))node.style.setProperty('--'+v,p[k]+'px')}
+function apply(node,p){if(node===document.documentElement){
+ node.classList.toggle("night",!!user&&p.theme==="dark")
+ if(user?.plan==='Premium'&&p.palette&&p.palette!=='aubergine')node.dataset.palette=p.palette
+ else delete node.dataset.palette
+ }for(const [k,v] of Object.entries({english:'ens',arabic:'ars',question:'qs',answer:'bs'}))node.style.setProperty('--'+v,p[k]+'px')}
 function strip(s,mode){return mode==='adaptive'?window.H?.adaptive(s)??s:mode==='full'?s:s.replace(mode==='guided'?/[ً-ِْٰ]/g:/[ً-ْٰ]/g,'')}
-function preview(){const form=$('preferences'),p=Object.fromEntries(new FormData(form));$('saveStatus').textContent='';apply(form,p);$('adaptiveHelp').hidden=p.vowels!=='adaptive';form.querySelector('.readingSample').classList.toggle('dim',p.theme==='dark');for(let [id] of ranges)$(id+'Size').textContent=p[id]+' px';$('arabicSample').textContent=strip('أَيْنَ الْكِتَابُ؟',p.vowels)}
+function preview(){const form=$('preferences'),p=Object.fromEntries(new FormData(form));$('saveStatus').textContent='';apply(form,p);$('adaptiveHelp').hidden=p.vowels!=='adaptive';
+ const sample=form.querySelector('.readingSample')
+ const offer=form.querySelector('#paletteOffer')
+ if(offer){
+  offer.hidden=p.palette==='aubergine'
+  offer.querySelector('span').textContent=offer.hidden?'':studyPalettes[p.palette][0]+' preview'
+ }
+ sample.dataset.previewPalette=p.palette||'aubergine'
+ sample.classList.toggle('dim',p.theme==='dark')
+ for(let [id] of ranges)$(id+'Size').textContent=p[id]+' px';$('arabicSample').textContent=strip('أَيْنَ الْكِتَابُ؟',p.vowels)}
 function resetSizes(){for(let [k] of ranges)$('preferences').elements[k].value=defaults[k];preview()}
 const originals=new WeakMap()
 function refresh(){

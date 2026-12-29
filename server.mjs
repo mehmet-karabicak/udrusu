@@ -1,3 +1,4 @@
+import {studyPalettes} from './src/palettes.mjs'
 import {benefits,prices} from './src/membership.mjs'
 import {askAI,validAsk} from './src/tutor.mjs'
 import { DatabaseSync } from 'node:sqlite'
@@ -120,12 +121,15 @@ function prefs(x){
  if(!['full','guided','hidden','adaptive'].includes(x.vowels))fail('Choose a vowel setting.')
  if(x.theme!==undefined&&!['light','dark'].includes(x.theme))fail('Choose a display theme.')
  o.weeklyEmail=x.weeklyEmail===true
+ if(x.palette!==undefined&&(typeof x.palette!=='string'||!Object.hasOwn(studyPalettes,x.palette)))fail('Choose a colour palette.')
+ o.palette=x.palette??'aubergine'
  o.theme=x.theme??'light'
  o.vowels=x.vowels;o.motivation=String(x.motivation||'').slice(0,50);o.language=String(x.language||'').slice(0,50)
  return o
 }
 function effectiveSettings(u){
  const settings=JSON.parse(u.settings)
+ if(u.plan!=='Premium')settings.palette='aubergine'
  if(!benefits(u.plan).adaptive&&settings.vowels==='adaptive')settings.vowels='full'
  if(!benefits(u.plan).weekly)settings.weeklyEmail=false
  return settings
@@ -379,6 +383,7 @@ export async function api(req){
   return send({allowed:true})
  }
  if(act==='profile'){
+   if(me.plan!=='Premium'&&body.settings?.palette&&body.settings.palette!=='aubergine')fail('Premium membership required.',403)
    if((!limits.weekly&&body.settings?.weeklyEmail)||(!limits.adaptive&&body.settings?.vowels==='adaptive'))fail('Premium membership required.',403)
    if(body.settings?.weeklyEmail===true&&(!mailEnabled()||!await verified(me)))fail('Verify your email before enabling reports.')
  const name=String(body.name||'').trim().slice(0,48)

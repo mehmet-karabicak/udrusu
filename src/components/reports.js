@@ -50,7 +50,7 @@ async function reportPDF(n,index){
  const score=r.marks.filter(Boolean).length
  const canvas=document.createElement('canvas')
  canvas.width=1785;canvas.height=2526
- const ctx=canvas.getContext('2d'),ink='#2b1e2c',gold='#eacb84',muted='#644567'
+ const ctx=canvas.getContext('2d'),ink=exportInk('2b1e2c'),gold='#eacb84',muted=exportInk('644567')
  ctx.scale(3,3)
  function text(value,x,y,size,color=ink,font='Arial',align='left',width=495){
   ctx.fillStyle=color;ctx.textAlign=align;ctx.font=size+'px '+font;ctx.fillText(value,x,y,width)

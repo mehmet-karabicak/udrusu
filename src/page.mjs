@@ -1,3 +1,4 @@
+import {themePage} from './palette-style.mjs'
 import {readFileSync} from 'node:fs'
 import {join} from 'node:path'
 
@@ -6,7 +7,7 @@ export function assemble(root = process.cwd(), adapt = (_, source) => source) {
   const read = path => readFileSync(join(root, path), 'utf8').replaceAll('\r\n', '\n')
   const html = read('Hala.app.html').replace(/<!-- include ([a-z0-9/-]+\.(?:mjs|js|css|html)) -->/g,
     (_, path) => adapt(path, read('src/' + path)).replace(/^export (?=function |const )/gm,'').replace(/\n$/, ''))
-  return html.replaceAll('{{udrusuWordmark}}', read('src/components/wordmark.html').trim())
+  return themePage(html).replaceAll('{{udrusuWordmark}}', read('src/components/wordmark.html').trim())
 }
 
 // Production assets are immutable for the lifetime of a deployment.
@@ -16,7 +17,7 @@ export function renderPage({hosted, lessonAudio, adapt}){
  let html=hosted?templates.get(adapt):assemble(process.cwd(),adapt)
  if(adapt===undefined||hosted){
   const notice=adapt?'Foundations is incomplete. Lessons 1–8 are available. Progress is saved separately. <a href="/">Return to Book 1</a>':'<a href="/foundations">Try Udrusu Foundations →</a> · Incomplete preview · Lessons 1–8'
-  html=html.replace('<dialog id="studio"', '<div id="courseNotice" style="text-align:center;background:#f6ebce;color:#302033;padding:10px;font-size:16px">'+notice.replace('<a ','<a style="color:inherit;font-weight:600" ')+'</div><dialog id="studio"')
+  html=html.replace('<dialog id="studio"', '<div id="courseNotice" style="text-align:center;background:#f6ebce;color:var(--ui-pine);padding:10px;font-size:16px">'+notice.replace('<a ','<a style="color:inherit;font-weight:600" ')+'</div><dialog id="studio"')
  }
  html=html.replace('/*lessonAudio*/[]',JSON.stringify([...lessonAudio]))
  if(hosted)html=html.replace('Local accounts don’t send email','We don’t send recovery emails').replace('Local accounts','Accounts')

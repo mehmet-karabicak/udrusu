@@ -118,6 +118,9 @@ function redo(set,n){
  const t=exerciseTask(set,n)
  start([t],'Notebook practice')
 }
+function exportInk(hex){
+ return getComputedStyle(document.documentElement).getPropertyValue('--study-'+hex).trim()||'#'+hex
+}
 async function exportNotes(unit){
  if(!await acct.authorize('exports'))return
  try{
@@ -129,14 +132,14 @@ async function exportNotes(unit){
   const canvas=document.createElement('canvas')
   canvas.width=1190;canvas.height=1684;ctx=canvas.getContext('2d');ctx.scale(2,2)
   ctx.fillStyle='#fbf7ef';ctx.fillRect(0,0,595,842)
-  ctx.fillStyle='#302033';ctx.fillRect(0,0,595,80)
+  ctx.fillStyle=exportInk('302033');ctx.fillRect(0,0,595,80)
   ctx.drawImage(stamp,36,21,36,36)
   ctx.fillStyle='#e9c784';ctx.font='30px Newsreader,Georgia';ctx.fillText('udrusu',80,51)
   ctx.fillStyle='#fbf7ef';ctx.font='15px Arial';ctx.fillText('MY NOTEBOOK',435,44)
-  ctx.fillStyle='#6c4a70';ctx.font='12px Arial';ctx.fillText(acct.learnerName,40,814,410);ctx.fillText('Page '+(pages.length+1),500,814)
+  ctx.fillStyle=exportInk('6c4a70');ctx.font='12px Arial';ctx.fillText(acct.learnerName,40,814,410);ctx.fillText('Page '+(pages.length+1),500,814)
   pages.push(canvas);y=110
  }
- function line(text,size=15,color='#302033',rtl=false){
+ function line(text,size=15,color=exportInk('302033'),rtl=false){
   const font=size+'px '+(rtl?'Amiri':'"Source Sans 3", Amiri, Arial')
   ctx.font=font
   let current=''
@@ -159,10 +162,10 @@ async function exportNotes(unit){
   const r=journalData(key)
   if(y>650)page()
   line(r.title,13,'#83612f');line(r.label,18)
-  if(r.ar)line(r.ar,24,'#302033',true)
+  if(r.ar)line(r.ar,24,exportInk('302033'),true)
   line(r.body)
-  if(r.url)line(r.url,12,'#6c4a70')
-  if(r.note){line('Personal note',13,'#83612f');for(const p of r.note.split('\n'))line(p,15,'#3e2b40',/^[\s]*[ء-ي]/.test(p))}
+  if(r.url)line(r.url,12,exportInk('6c4a70'))
+  if(r.note){line('Personal note',13,'#83612f');for(const p of r.note.split('\n'))line(p,15,exportInk('3e2b40'),/^[\s]*[ء-ي]/.test(p))}
   y+=12;ctx.fillStyle='#d6c9ac';ctx.fillRect(41,y,513,1);y+=16
  }
  const link=document.createElement('a')

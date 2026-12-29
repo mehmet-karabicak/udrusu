@@ -114,3 +114,11 @@ test('both checkpoints use their own scene, source sets and six-question report'
  const {dialogueClips}=await import('./sentences.mjs')
  assert.equal(Object.keys(dialogueClips).length,13)
 })
+
+test('named account styles follow the study palette with the original default',async()=>{
+ const {assemble}=await import('../page.mjs')
+ const page=assemble()
+ assert.ok(page.includes('linear-gradient(112deg,var(--study-231825,#231825)'))
+ assert.ok(page.includes('--muted:var(--study-6c4a70,#6c4a70)'))
+ assert.ok(page.includes('color:var(--study-261a28,#261a28)'))
+})

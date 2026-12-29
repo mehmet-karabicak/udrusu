@@ -38,7 +38,10 @@
 #preferences button.danger,#memberError{color:#a23924}
 .night #preferences button.danger,.night #memberError{color:#ffb9a7}
 #preferences .saveBar{display:flex;align-items:center;gap:10px;margin:20px 0}
-#preferences .readingSample{background:#f3eddf;color:#2e202f;align-self:center;padding:24px;text-align:center;line-height:1.6}
+#preferences .readingSample{background:var(--ui-canvas);color:#302033;align-self:center;padding:24px;text-align:center;line-height:1.6}
+#preferences .readingSample:not(.dim){border-block:1px solid var(--ui-rule)}
+#preferences .readingSample:not(.dim) .previewBtn{background:#fffefa;color:inherit;border-color:#d6d9cf;border-radius:8px;box-shadow:0 2px 0 #dedfd4;padding:12px 18px;min-height:62px}
+#preferences .readingSample.dim .previewBtn{background:#2b1f2e;color:#f5efdf;border-color:#947698}
 #preferences .readingSample.dim{background:#402e44;color:#f5efdf}
 #preferences #arabicSample{font:var(--ars)/2 Amiri}
 #preferences .previewEn{font-size:var(--ens)}
@@ -85,3 +88,17 @@
 @media(max-width:700px){
  #memberPage .premiumIdentity:before{height:110%;top:16%;opacity:.06}
 }
+
+#preferences .paletteChoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:8px;margin:16px 0}
+#preferences .paletteChoices legend{font:600 17px var(--ui-body);padding:0;margin-bottom:8px}
+#preferences .paletteChoices label{display:flex;align-items:center;gap:9px;position:relative;padding:9px;margin:0;border:1px solid var(--rule);border-radius:6px;cursor:pointer;font-size:16px}
+#preferences .paletteChoices input{position:absolute;inset:0;opacity:0;margin:0;height:100%;cursor:pointer}
+#preferences .paletteChoices span{flex:none;width:27px;height:27px;border-radius:50%;box-shadow:0 0 0 1px #928573}
+#preferences .paletteChoices label:has(:checked){border-color:var(--ui-focus);box-shadow:inset 0 0 0 1px var(--ui-focus)}
+#preferences .paletteChoices label:not(:has(.paletteLock)) input:checked+span{background:var(--ui-gilt)!important;mask:var(--seal) center/contain no-repeat;border-radius:0;box-shadow:none}
+#preferences .paletteChoices label:focus-within{outline:2px solid var(--ui-focus);outline-offset:2px}
+
+#preferences .paletteLock{flex:none;width:17px;height:17px;margin-left:auto;color:var(--accent)}
+#preferences #paletteOffer{margin:8px 0 14px;font-size:16px}
+#preferences #paletteOffer[hidden]{display:none}
+#preferences #paletteOffer a{display:inline-block;padding:4px 0}

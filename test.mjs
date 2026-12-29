@@ -35,6 +35,7 @@ test('origin, registration, sync conflict, profile, logout and login',async()=>{
  await call('profile',{id,name:'Student',settings:{english:18,arabic:32,question:22,answer:18,goal:10,vowels:'full'}})
  const settings=(await call('load')).user.settings
  assert.equal(user.limits.questions,1)
+ await call('profile',{id,name:'Student',settings:{...settings,palette:'blue'}},403)
  await call('profile',{id,name:'Test',settings:{...settings,vowels:'adaptive'}},403)
  await call('access',{id,feature:'exports'},403)
  await call('access',{id,feature:'reading',index:2})
@@ -48,12 +49,14 @@ test('origin, registration, sync conflict, profile, logout and login',async()=>{
  assert.equal((await call('billing',{id,change:'resume'})).billing.history.length,1)
  assert.equal(settings.theme,'light')
  await call('profile',{id,name:'Student',settings:{...settings,theme:'unknown'}},400)
- await call('profile',{id,name:'Student',settings:{...settings,vowels:'adaptive',theme:'dark',language:'Urdu'}})
+ await call('profile',{id,name:'Student',settings:{...settings,palette:'unknown'}},400)
+ await call('profile',{id,name:'Student',settings:{...settings,vowels:'adaptive',theme:'dark',palette:'blue',language:'Urdu'}})
  await call('logout')
  assert.equal((await call('load')).user,null)
  const login=await call('login',credentials)
  assert.equal(login.user.name,'Student')
  assert.equal(login.user.settings.theme,'dark')
+ assert.equal(login.user.settings.palette,'blue')
  assert.equal(login.user.settings.vowels,'adaptive')
  assert.equal(login.user.settings.language,'Urdu')
  assert.deepEqual(login.user.progress,data.progress)
@@ -411,4 +414,23 @@ test('Foundations keeps real account progress separate from Book 1',async()=>{
  const {page}=await import('./server.mjs')
  const html=await page(true).text()
  assert.ok(html.includes("course:'foundations'")&&!html.includes("local-foundations")&&html.includes("A room with two desks"))
+})
+
+test('all signed-in palettes preserve aubergine contrast, transparency and distinct surfaces',async()=>{
+ const {themePage,luminance}=await import('./src/palette-style.mjs')
+ const {studyPalettes}=await import('./src/palettes.mjs')
+ const shades=['1c141f','2b1e2d','302033','49334c','644d67','947698','d8c9d9','f7f4f7','30203324']
+ const page=themePage('<style id="interface">'+shades.map(h=>'body{color:#'+h+'}').join('')+'</style>')
+ const light=h=>luminance(h.slice(0,6).match(/../g).map(x=>parseInt(x,16)))
+ for(const key of Object.keys(studyPalettes).filter(k=>k!=='aubergine')){
+  const rule=page.split('html[data-palette="'+key+'"]{')[1].split('}')[0]
+  let prev=-1
+  for(const shade of shades){
+   const tone=rule.split('--study-'+shade+':#')[1].split(';')[0]
+   assert.notEqual(tone,shade)
+   assert.equal(tone.slice(6),shade.slice(6))
+   assert.ok(Math.abs(light(tone)-light(shade))<.005)
+   if(shade.length===6){assert.ok(light(tone)>prev);prev=light(tone)}
+  }
+ }
 })
