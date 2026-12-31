@@ -1,5 +1,5 @@
 function accountRoute(){
- if(!user)return
+ if(!user||user.setup)return
  const editing=location.hash==='#settings',plans=location.hash==='#membership',visible=editing||plans||location.hash==='#profile'
  let root=$('memberPage')
  if(!visible){root?.remove();document.documentElement.classList.remove('memberView');return}

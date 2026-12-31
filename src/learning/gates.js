@@ -8,8 +8,9 @@ const checkpoints=[
 ]
 const roman=['','I','II','III','IV','V','VI']
 const complete=n=>!!checkpoints[n-1]&&course.slice(0,checkpoints[n-1].end).every((_,i)=>saved[i])
+const eligible=n=>!!checkpoints[n-1]&&course.slice(0,checkpoints[n-1].end).every((_,i)=>i<acct.placed||saved[i])
 const passed=n=>!!state.tests[n]?.passed
-const gate=i=>checkpoints.map((c,j)=>j+1).find(n=>i>=checkpoints[n-1].end&&!passed(n))
+const gate=i=>checkpoints.map((c,j)=>j+1).find(n=>i>=checkpoints[n-1].end&&!(checkpoints[n-1].end<=acct.placed)&&!passed(n))
 const blocked=i=>!saved[i]&&!!gate(i)
 function paidLabel(fn){
  const skill=/^practice\('(audio|transform|vocal)'/.exec(fn)?.[1]

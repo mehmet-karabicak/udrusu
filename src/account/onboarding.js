@@ -18,11 +18,24 @@ Object.assign(draft,fields)
 if(step<2)return onboard(step+1)
 for(const k of ['goal','english','arabic'])draft[k]=Number(draft[k])
 await call('profile',{name:user.name,settings:draft})
-user.settings=pref={...draft};draft=null;apply(document.documentElement,pref);H.dashboard();refresh();decorate()
+user.settings=pref={...draft};draft=null;apply(document.documentElement,pref);if(user.setup)return setupStep();H.dashboard();refresh();decorate()
 const done=Object.keys(JSON.parse(data.halaMadinaB1L1||'{}')).length||!!resume().queue?.length
 box('Your study plan is ready','<div class="plan"><small>'+pref.goal+' minutes a day</small><h3>'+esc(pref.motivation)+'</h3><p>'+(done?'Your saved progress is ready. You can pick up where you left off.':'Your first set explores how two words can make a full Arabic sentence.')+'</p></div><div class=row>'+btn('View dashboard','dismiss()')+btn('Import previous progress','transfer()','switch')+'</div>',done?'Continue learning →':'Begin my first lesson →',()=>{dismiss();H.resume()})
+
 })
 const form=$('accountForm')
+if(user.setup){
+ const skip=document.createElement('button')
+ skip.type='button';skip.className='skipPlan';skip.textContent='Skip preferences'
+ skip.onclick=async()=>{
+  skip.disabled=true
+  try{
+   await call('profile',{name:user.name,settings:pref})
+   user.settings=pref;draft=null;setupStep()
+  }catch(e){$('accError').textContent=e.message;skip.disabled=false}
+ }
+ form.append(skip)
+}
 if(step===2){
 form.elements.vowels.value=draft.vowels
 form.oninput=()=>{Object.assign(draft,Object.fromEntries(new FormData(form)));apply(modal,draft);$('onArabic').textContent=strip('رَبِّ زِدْنِي عِلْمًا',draft.vowels);for(const k of ['english','arabic'])$(k+'Out').textContent=draft[k]+' px'}
@@ -33,3 +46,39 @@ modal.querySelector('h2').tabIndex=-1;modal.querySelector('h2').focus({preventSc
 function previous(step){Object.assign(draft,Object.fromEntries(new FormData($('accountForm'))));onboard(step)}
 
 function trial(){grammar.begin(0)}
+function setupPage(){
+ document.documentElement.classList.add('settingUp')
+ const page=document.createElement('div')
+ page.id='firstRun'
+ page.innerHTML='<header><a class=brandHome href="/foundations" aria-label="Udrusu home">{{udrusuWordmark}}</a><button type="button">Sign out</button></header><main></main>'
+ page.querySelector('button').onclick=logout
+ modal.remove()
+ modal=page.querySelector('main')
+ modal.id='account'
+ document.body.append(page)
+ const code=sessionStorage.getItem('recovery:'+user.id)
+ if(code)codeView(code)
+ else setupStep()
+}
+function setupStep(){
+ if(!user.settings.goal)return onboard()
+ const answers=placementDraft(user.setup.answers)
+ if(answers.length)return placement(answers)
+ modal.innerHTML='<small>Udrusu Foundations</small><h2>Where would you like to begin?</h2><p>Choose your starting point. The placement test is only available during setup.</p><button id="firstLesson" class="startChoice"><strong>Start from Lesson 1 →</strong><span>Learn from the beginning, one set at a time.</span></button><button id="findLevel" class="startChoice"><strong>Take the placement test →</strong><span>Answer 10 questions to find your starting lesson.</span></button><div id="accError" role="alert"></div>'
+ $('firstLesson').onclick=()=>finishSetup(true)
+ $('findLevel').onclick=()=>placement([])
+ window.scrollTo(0,0)
+}
+async function finishSetup(beginner){
+ const controls=modal.querySelectorAll('button:not(:disabled)')
+ controls.forEach(b=>b.disabled=true)
+ try{
+  await call('placement',{beginner})
+  sessionStorage.setItem('begin:'+user.id,'1')
+  history.replaceState(null,'',location.pathname)
+  reload()
+ }catch(e){
+  modal.querySelector('[role=alert]').textContent=e.message
+  controls.forEach(b=>b.disabled=false)
+ }
+}

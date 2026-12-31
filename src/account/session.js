@@ -1,5 +1,5 @@
-const $=id=>document.getElementById(id),modal=$('account'),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-let mail=false,user=null,data={},pending=false,writing=false,failed=false,timer,ready=false
+const $=id=>document.getElementById(id),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let modal=$('account'),mail=false,user=null,data={},pending=false,writing=false,failed=false,timer,ready=false
 const defaults={theme:'light',english:18,arabic:32,question:23,answer:20,vowels:'full',goal:15,language:'',motivation:'Understand the Qur’an'}
 let pref={...defaults}
 const store={getItem:k=>data[k]||null,setItem(k,v){data[k]=v;changed()},get halaMeaning(){return data.halaMeaning},set halaMeaning(v){this.setItem('halaMeaning',v)}}
@@ -30,13 +30,17 @@ function field(id,label,type='text',attrs=''){return '<label>'+label+'<input nam
 function btn(t,a,cls=''){return '<button type=button class="'+cls+'" onclick="acct.'+a+'">'+t+'</button>'}
 function box(title,html,submit,callback){
 modal.setAttribute('aria-labelledby','accountTitle');modal.innerHTML='<div class=top><small><a class=brandHome href="#" aria-label="Udrusu home">{{udrusuWordmark}}</a> · '+(user?esc(user.plan):'Local accounts')+'</small>'+btn('Close ×','dismiss()')+'</div><h2 id=accountTitle>'+title+'</h2><form id=accountForm>'+html+'<div id=accError role=alert></div>'+(submit?'<button class=go>'+submit+'</button>':'')+'</form>'
-if(!modal.open)modal.showModal()
-modal.querySelector('.brandHome').onclick=e=>{e.preventDefault();if(modal.querySelector(".top button")?.hidden)return;dismiss();grammar.home()}
+if(user?.setup){
+ modal.querySelector('.top').remove()
+ window.scrollTo(0,0)
+}else if(!modal.open)modal.showModal()
+const brandLink=modal.querySelector('.brandHome')
+if(brandLink)brandLink.onclick=e=>{e.preventDefault();if(modal.querySelector(".top button")?.hidden)return;dismiss();if(!modal.open)grammar.home()}
 modal.scrollTop=0
 $('accountForm').onsubmit=async e=>{e.preventDefault();let b=e.submitter;if(b)b.disabled=true
 try{await callback?.(Object.fromEntries(new FormData(e.target)))}catch(err){$('accError').textContent=err.message;$('accError').scrollIntoView({block:'nearest'})}finally{if(b)b.disabled=false}}
 }
-function dismiss(){modal.close()}
+function dismiss(){if(!user?.setup)modal.close()}
 modal.addEventListener('close',()=>{if(!modal.open)modal.replaceChildren()})
 const emailField=()=>field('email','Email address','email','autocomplete=username maxlength=254')
 const pinField=()=>field('emailCode','8-digit code','text','inputmode=numeric autocomplete=one-time-code pattern="[0-9]{8}" maxlength=8')
@@ -85,7 +89,7 @@ if(a.pending)return confirmEmail(f.email,f)
 signedIn(a)})
 }
 function codeView(code){modal.oncancel=e=>e.preventDefault();
-box('Keep this recovery code','<p>Save this private code in a password manager. You’ll need it if you forget your password. It won’t be shown again after you continue.</p><code>'+esc(code)+'</code><p>Local accounts don’t send email. Already used udrusu? After setup, select your name and choose Import progress.</p>', 'I’ve saved it · Continue',()=>{modal.oncancel=null;sessionStorage.removeItem('recovery:'+user.id);dismiss();if(!user.settings.goal)onboard();else profile()});modal.querySelector(".top button").hidden=true
+box('Keep this recovery code','<p>Save this private code in a password manager. You’ll need it if you forget your password. It won’t be shown again after you continue.</p><code>'+esc(code)+'</code><p>Local accounts don’t send email. Already used udrusu? After setup, select your name and choose Import progress.</p>', 'I’ve saved it · Continue',()=>{modal.oncancel=null;sessionStorage.removeItem('recovery:'+user.id);if(user.setup)return setupStep();dismiss();profile()});if(!user.setup)modal.querySelector(".top button").hidden=true
 }
 function profile(){openAccount('profile')}
 function settings(){openAccount('settings')}

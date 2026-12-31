@@ -1,6 +1,11 @@
 function path(){
-let i=course.findIndex((_,j)=>!saved[j])
-for(let n=1;n<=checkpoints.length;n++)if(complete(n)&&!passed(n))return -n
+let i=course.findIndex((_,j)=>!(j<acct.placed)&&!saved[j])
+for(let n=1;n<=checkpoints.length;n++)if(eligible(n)&&!passed(n)&&!(checkpoints[n-1].end<=acct.placed))return -n
+if(i<0){
+ const outstanding=checkpoints.findIndex((_,j)=>!passed(j+1))
+ if(outstanding>=0)return -(outstanding+1)
+ i=course.findIndex((_,j)=>!saved[j])
+}
 if(i<0)return -7
 return i
 }

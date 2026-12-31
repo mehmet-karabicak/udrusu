@@ -1,5 +1,5 @@
 function checkpoint(n){
- const c=state.tests[n],ok=complete(n),draft=state.attempts[n]
+ const c=state.tests[n],ok=eligible(n),draft=state.attempts[n]
  const cp=checkpoints[n-1],size=cp.size??20,pass=cp.pass??16
  const start=1+(checkpoints[n-2]?.end||0)/4
  const status=!ok?'Finish Lessons '+start+'–'+cp.end/4+' to unlock':
@@ -23,7 +23,7 @@ async function checkpointSync(){
  return ok
 }
 function take(n){
- if(!complete(n))return
+ if(!eligible(n))return
  const draft=state.attempts[n],c=state.tests[n],failed=c?.failed||[]
  const count=draft?.marks.length||0
  const info=draft?'In progress · '+count+' of 20 answered':'20 questions · 16 correct to pass'
@@ -42,7 +42,7 @@ function restartTest(n){
 }
 function beginTest(n){
  practiceTest=0
- if(!complete(n))return
+ if(!eligible(n))return
  const d=state.attempts[n] ??= {questions:exam(n),marks:[]}
  run=d.questions;mode='Checkpoint '+n;test=n;pos=d.marks.length
  fail=run.filter((_,i)=>d.marks[i]===false)

@@ -28,6 +28,11 @@ try{
 const account=await call('load');mail=account.mail;user=account.user
 data=user?user.progress:JSON.parse(sessionStorage.getItem('guestStudy')||'{}')
 pref={...defaults,...user?.settings};apply(document.documentElement,pref)
+if(user?.setup){
+ setupPage()
+ document.documentElement.style.visibility='visible'
+ return
+}
 for(let script of document.querySelectorAll('script[type="text/hala"]')){const node=document.createElement('script');node.textContent=script.textContent;document.body.append(node)}
 new ResizeObserver(()=>{
  const root=document.documentElement
@@ -36,7 +41,11 @@ new ResizeObserver(()=>{
 ready=true;decorate();refresh();accountRoute()
 new MutationObserver(refresh).observe(document.body,{childList:true,subtree:true})
 document.documentElement.style.visibility='visible'
-if(user){let k='recovery:'+user.id,code=sessionStorage.getItem(k);if(code){codeView(code)}else if(!user.settings.goal)onboard()}
+if(user){let k='recovery:'+user.id,code=sessionStorage.getItem(k);if(code){codeView(code)}else if(sessionStorage.getItem('begin:'+user.id)){
+ sessionStorage.removeItem('begin:'+user.id)
+ if(user.placed===64)$('course').scrollIntoView()
+ else grammar.begin(user.placed||0)
+}}
 }catch(e){document.documentElement.style.visibility='visible';$('syncNote').textContent='Could not load udrusu. Check that the local server is running, then refresh.'}
 }
 window.addEventListener('DOMContentLoaded',boot)

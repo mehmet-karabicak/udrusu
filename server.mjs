@@ -23,7 +23,14 @@ import {weekSummary,topics} from './src/learning/week.mjs'
 import {deliver} from './mail.mjs'
 import {randomInt} from 'node:crypto'
 const mailEnabled=()=>Boolean(process.env.RESEND_API_KEY&&(hosted||process.env.NODE_ENV==='test'))
+import {placementResult,placementDraft} from './src/placement.mjs'
 const mailSchema=`
+ CREATE TABLE IF NOT EXISTS account_setup(
+ uid TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+ answers TEXT NOT NULL DEFAULT '[]');
+ CREATE TABLE IF NOT EXISTS placement(
+ uid TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, placed INTEGER NOT NULL);
+
  CREATE TABLE IF NOT EXISTS tutor_budget(month TEXT PRIMARY KEY,spent INTEGER NOT NULL);
  CREATE TABLE IF NOT EXISTS weekly_sent(uid TEXT REFERENCES users(id) ON DELETE CASCADE, week INTEGER, PRIMARY KEY(uid,week));
  CREATE TABLE IF NOT EXISTS email_codes(
@@ -267,7 +274,7 @@ export async function api(req){
  const me=(await sql('SELECT u.* FROM users u JOIN sessions s ON s.uid=u.id WHERE s.token=? AND s.expires>?').get(token,now))
  const billing=demo(me)
  const remaining=async u=>Math.max(0,benefits(u.plan).questions-((await sql('SELECT n FROM attempts WHERE bucket=?').get(digest('tutor:'+Math.floor(now/86400000)+':learner:'+u.id)))?.n||0))
- const publicData=async u=>({billing:u===me?billing:demo(u),library:benefits(u.plan).readings?{morning,morningVocabulary,voyage,voyageVocabulary,readers:foundationReadings}:null,limits:benefits(u.plan),remaining:await remaining(u),verified:await verified(u),courseAdmin:!!(await sql("SELECT 1 FROM course_admins WHERE uid=?").get(u.id)),id:u.id,name:u.name,email:u.email,plan:u.plan,settings:effectiveSettings(u),progress:studyData(u),rev:u.revision})
+ const publicData=async u=>({setup:await sql('SELECT answers FROM account_setup WHERE uid=? AND NOT EXISTS (SELECT 1 FROM placement WHERE uid=?)').get(u.id,u.id)||null,placed:(await sql('SELECT placed FROM placement WHERE uid=?').get(u.id))?.placed||0,billing:u===me?billing:demo(u),library:benefits(u.plan).readings?{morning,morningVocabulary,voyage,voyageVocabulary,readers:foundationReadings}:null,limits:benefits(u.plan),remaining:await remaining(u),verified:await verified(u),courseAdmin:!!(await sql("SELECT 1 FROM course_admins WHERE uid=?").get(u.id)),id:u.id,name:u.name,email:u.email,plan:u.plan,settings:effectiveSettings(u),progress:studyData(u),rev:u.revision})
  if(act==='ask'){
   if(!me||me.id!==body.id)fail('Please sign in again.',401)
   if(!validAsk(body)||(!foundationData.course[body.set]))fail('Check the lesson and question.',400)
@@ -355,6 +362,7 @@ export async function api(req){
  await sql('DELETE FROM email_codes WHERE address=?').run(digest(email))
  }
  u=(await sql('SELECT * FROM users WHERE email=?').get(email))
+ if(act==='register')await sql('INSERT INTO account_setup(uid) VALUES(?)').run(u.id)
  if(mailEnabled()){
   if(act==='register'||(act==='reset'&&body.emailCode))await markVerified(u)
   if(act==='register')await notify('welcome',email,'',{name:u.name})
@@ -371,6 +379,23 @@ export async function api(req){
  return send({user:await publicData(u),recovery})
  }
  if(!me||me.id!==body.id)fail('Your session changed. Reload and sign in.',401)
+ if(act==='placement'||act==='placementAnswer'){
+  const setup=await sql('SELECT answers FROM account_setup WHERE uid=?').get(me.id)
+  if(!setup||!JSON.parse(me.settings).goal)fail('Complete your study plan first or refresh to continue.',403)
+  const answers=placementDraft(setup.answers)
+  if(act==='placementAnswer'){
+   if(body.index!==answers.length||placementResult(answers)||!Number.isInteger(body.answer)||body.answer<0||body.answer>3)fail('Refresh to resume your test.',409)
+   answers.push(body.answer)
+   if(!(await sql('UPDATE account_setup SET answers=? WHERE uid=? AND answers=?').run(JSON.stringify({ten:answers}),me.id,setup.answers)).changes)fail('Refresh to resume your test.',409)
+   return send({ok:true})
+  }
+  const result=body.beginner===true?{placed:0}:placementResult(answers)
+  if(!result)fail('Finish the test or start from Lesson 1.')
+  const row=await sql('INSERT INTO placement(uid,placed) VALUES(?,?) ON CONFLICT(uid) DO NOTHING RETURNING placed').get(me.id,result.placed)
+  if(!row)fail('Placement already saved. Refresh to continue.',409)
+  await sql('DELETE FROM account_setup WHERE uid=?').run(me.id)
+  return send({placed:row.placed})
+ }
  if(act==='billing'&&!hosted&&typeof body.change==='string'&&body.change){
   return send({billing:demo(me,body.change)})
  }

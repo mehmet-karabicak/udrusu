@@ -19,9 +19,11 @@ const acct=(()=>{
 <!-- include account/profile.js -->
 <!-- include components/pricing.js -->
 <!-- include components/landing.js -->
+<!-- include placement.mjs -->
+<!-- include account/placement.js -->
 <!-- include account/onboarding.js -->
 <!-- include account/bootstrap.js -->
-return {get library(){return user?.library},premium,changePlan,authorize,quota,get limits(){return limits()},ask:askTutor,get learnerName(){return user?.name||''},async syncProgress(){await flush();return !failed&&!pending},get admin(){return user?.courseAdmin===true},get plan(){return pref},display:text=>strip(text,pref.vowels),revisit:()=>{draft=null;onboard()},discover,hintDemo,glossDemo,pickGoal,previous,onboard,store,resendCode,verifyAccount,auth,logout,profile,security,premium,settings,dismiss,trial,backup,transfer,resetSizes,decorate,remember,resume,get active(){return !!user}}
+return {get placed(){return user?.placed||0},get library(){return user?.library},premium,changePlan,authorize,quota,get limits(){return limits()},ask:askTutor,get learnerName(){return user?.name||''},async syncProgress(){await flush();return !failed&&!pending},get admin(){return user?.courseAdmin===true},get plan(){return pref},display:text=>strip(text,pref.vowels),revisit:()=>{draft=null;onboard()},discover,hintDemo,glossDemo,pickGoal,previous,onboard,store,resendCode,verifyAccount,auth,logout,profile,security,premium,settings,dismiss,trial,backup,transfer,resetSizes,decorate,remember,resume,get active(){return !!user}}
 })()
 </script>
 <style><!-- include styles/base/shell.css -->
@@ -141,6 +143,8 @@ window.landing=home;home()
 <!-- include styles/library-page.css -->
 <!-- include styles/reading-report.css -->
 <!-- include styles/mobile.css -->
+<!-- include styles/placement.css -->
+<!-- include styles/setup.css -->
 </style>
 <script>
 <!-- include components/navigation.js -->

@@ -318,3 +318,88 @@ test('all signed-in palettes preserve aubergine contrast, transparency and disti
   }
  }
 })
+
+test('Ten adaptive questions cover each part and require consecutive passes',async()=>{
+ const {placementBank,placementDraft,placementStep,placementResult:score}=await import('./src/placement.mjs')
+ assert.deepEqual(placementDraft('[0,1,2]'),[0,1])
+ assert.equal(score(Array(9).fill(0)),null)
+ assert.equal(score(Array(11).fill(0)),null)
+ assert.equal(score(Array(10).fill(5)),null)
+ for(let i=0;i<=4;i++)assert.equal(score([...Array(i*2).fill(0),...Array(8-i*2).fill(3),0,0]).placed,i*16)
+ for(let mask=0;mask<1024;mask++){
+  const a=[],seen=new Set()
+  for(let n=0;n<10;n++){
+   const [part,id]=placementStep(a)
+   assert.equal(new Set(placementBank[part][id][3]).size,3)
+   seen.add(part+':'+id)
+   a.push((mask>>n)&1)
+  }
+  assert.equal(seen.size,10)
+  assert.equal(score(a).stages.reduce((n,s)=>n+s.total,0),10)
+ }
+ assert.equal(score([0,1,0,0,0,0,0,0,0,0]).placed,64)
+ assert.equal(score([0,1,0,0,0,0,0,0,0,1]).placed,0)
+})
+
+test('Placement survives sign-in, protects prior access and leaves study records untouched',async()=>{
+ const origin='http://localhost:3417'
+ let cookie='',id
+ async function request(action,params={},status=200){
+  const res=await api(new Request(origin+'/api',{method:'POST',headers:{host:'localhost:3417',origin,cookie,'content-type':'application/json'},body:JSON.stringify({course:'foundations',action,id,...params})}))
+  const result=await res.json()
+  assert.equal(res.status,status,result.error)
+  cookie=res.headers.get('set-cookie')?.split(';')[0]||cookie
+  return result
+ }
+ const login={email:'placement@example.org',password:crypto.randomUUID()}
+ const progress={halaMadinaB1L1:'{"0":{"best":5}}',halaResume:'{"i":1,"queue":[3,4,5],"score":2,"attempts":3}'}
+ await request('placement',{answers:[]},401)
+ const account=(await request('register',{...login,name:'Learner',progress})).user
+ id=account.id
+ const setup={initialSetup:true,name:'Learner',settings:{english:18,arabic:32,question:22,answer:18,goal:10,vowels:'full'}}
+ assert.ok(account.setup)
+ await request('placement',{beginner:true},403)
+ await request('profile',setup)
+ await request('placement',{placed:64,answers:[0]},400)
+ const answers=[0,0,0,0,0,3,3,3,0,3]
+ for(const [index,answer] of answers.entries())await request('placementAnswer',{index,answer})
+ await request('placementAnswer',{index:10,answer:0},409)
+ await request('logout')
+ const after=(await request('login',login)).user
+ assert.deepEqual(JSON.parse(after.setup.answers).ten,answers)
+ assert.deepEqual(after.progress,progress)
+ assert.equal(after.rev,account.rev)
+ assert.equal((await request('placement')).placed,32)
+ await request('profile',setup)
+ await request('placement',{beginner:true},403)
+ const finished=(await request('load')).user
+ assert.equal(finished.setup,null)
+ assert.equal(finished.placed,32)
+ assert.deepEqual((await request('load')).user.progress,progress)
+})
+
+test('Placed-out sets unlock later lessons without awarding graduation',async()=>{
+ const {assemble}=await import('./src/page.mjs')
+ const html=assemble()
+ const acct={placed:32},saved={},state={tests:{}},course=Array(64).fill(null)
+ const gates=html.slice(html.indexOf('const complete=n=>'),html.indexOf('function paidLabel'))
+ const path=html.slice(html.indexOf('function path(){'),html.indexOf('function resume(){let i=path()'))
+ const graduated=html.match(/function graduated\(\)\{[^}]+\}/)[0]
+ const check=new Function('acct','saved','state','course','checkpoints',gates+path+graduated+';return {path,eligible,blocked,graduated}')(acct,saved,state,course,[16,32,48,64].map(end=>({end})))
+ assert.equal(check.path(),32)
+ assert.equal(check.blocked(32),false)
+ assert.equal(check.blocked(48),true)
+ assert.equal(check.eligible(2),true)
+ for(let i=32;i<48;i++)saved[i]={best:5}
+ assert.equal(check.path(),-3)
+ state.tests[3]={passed:true}
+ assert.equal(check.path(),48)
+ acct.placed=64
+ assert.equal(check.path(),-1)
+ for(let i=1;i<=4;i++)state.tests[i]={passed:true}
+ assert.equal(check.graduated(),false)
+ assert.equal(check.path(),0)
+ for(let i=0;i<64;i++)saved[i]={best:5}
+ assert.equal(check.graduated(),true)
+ assert.equal(check.path(),-7)
+})
