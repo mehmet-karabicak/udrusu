@@ -10,3 +10,19 @@ body.studying #studyBar,#front#front>nav,#memberPage>nav,#studio.cpPage>.cap{pad
 @media(max-width:480px){#studio.cpPage .cap small{flex-direction:column;align-items:flex-start;gap:4px;padding-top:8px}}
 
 html:not(.night) :is(#front:not(.visitor)>nav,#studyBar,#memberPage>nav,#studio>.cap) .udBrand::before{background:#996e21;mask:var(--seal) center/contain no-repeat}
+/* Keep the seal and wordmark a single unboxed link in every header. */
+:is(#studio,#practicePage,#account,#administration) .brandHome,
+#studyHome,#front nav #homeMark,#memberPage nav .wordmark,
+:is(#studio,#practicePage,#account,#administration) .brandHome:hover,
+#studyHome:hover,#front nav #homeMark:hover,#memberPage nav .wordmark:hover{
+ display:inline-flex;align-items:center;min-height:var(--control-height);padding:0!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;text-decoration:none!important;color:inherit;cursor:pointer
+}
+.brandHome:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#practicePage .practiceWrap nav button:last-child,#studio .cap>button:last-child{
+ min-height:var(--control-height);padding:8px 14px;border-radius:var(--control-radius);background:var(--nav-tint,var(--raised,#ebe6ec));color:inherit
+}
+.night #practicePage .practiceWrap nav button:last-child,.night #studio .cap>button:last-child{background:var(--raised)}
+#front.visitor footer a.brandHome,#rail header a.brandHome{color:inherit;text-decoration:none;background:transparent;box-shadow:none}
+
+.night :is(#front,#studio,#studyBar,#memberPage,#account,#administration,#practicePage,#rail,#firstRun) .udBrand,.night #front.visitor footer a.brandHome strong{color:#fff!important}

@@ -15,6 +15,9 @@ body:has(#practicePage)>:is(#front,#studyBar,#chapter,#rail,main){display:none!i
 .practiceTabs{display:flex;gap:clamp(18px,4vw,40px);margin:20px 0;border-bottom:1px solid var(--rule)}
 #practicePage .practiceTabs button{border-radius:0;border-bottom:3px solid transparent;padding:12px 0}
 #practicePage .practiceTabs [aria-pressed=true]{font-weight:600;border-color:#bf9243}
+#practicePage .practiceTabs button:hover{box-shadow:none}
+#practicePage .practiceTabs button[aria-pressed=false]:hover{border-bottom-color:#bf924380}
+#practicePage .practiceTabs button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 #practicePage .practiceTabs button:focus:not(:focus-visible){outline:none}
 .practiceGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 #practicePage .practiceGrid button{display:flex;text-align:left;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px;min-width:0;border:1px solid var(--rule,#ded8c7);border-radius:9px;background:var(--panel,#fffdf8)}

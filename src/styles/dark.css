@@ -21,8 +21,8 @@
 .night #desk #response:not(.miss)>b:first-child,.night #studio .feedback:not(.wrong)>b:first-child{color:var(--gold)!important}
 .night #desk #response.miss,.night #studio .feedback.wrong,.night #studio .wrong{background:var(--ui-night-error);color:var(--ui-night-error-text)}
 .night #accError{color:#ffbda4}
-.night #hub .focusGrid .afreading:not(.personal),.night #desk .usage,.night #studio .gpage .usage,.night #studio .verseAF{--tone:var(--ui-night-verse-text);--source:var(--ui-night-verse-bg);--edgeInk:#9f854c;--rule:#85734c;--ink:var(--tone);background:var(--source);color:var(--tone);border-color:var(--edgeInk)}
-.night #hub .focusGrid .afreading.sea,.night #desk .usage.hadith,.night #studio .gpage .usage.hadith{--tone:var(--ui-night-hadith-text);--source:var(--ui-night-hadith-bg);--edgeInk:#745a77;--rule:#745a77}
+.night #hub .focusGrid .afreading:not(.personal),.night #desk .usage,.night #studio :is(.gpage,.qReader) .usage,.night #studio .verseAF{--tone:var(--ui-night-verse-text);--source:var(--ui-night-verse-bg);--edgeInk:#9f854c;--rule:#85734c;--ink:var(--tone);background:var(--source);color:var(--tone);border-color:var(--edgeInk)}
+.night #hub .focusGrid .afreading.sea,.night #desk .usage.hadith,.night #studio :is(.gpage,.qReader) .usage.hadith{--tone:var(--ui-night-hadith-text);--source:var(--ui-night-hadith-bg);--edgeInk:#745a77;--rule:#745a77}
 .night :is(#hub,#desk,#studio) :is(.usage,.afreading,.verseAF) :is(p,a,small,button.meaning,details,.translated,.rendering){color:inherit!important;background:transparent;border-color:var(--edgeInk)}
 .night :is(#hub,#desk,#studio) button.meaning:is(.activeWord,.showing,:focus-visible){background:#ffffff20!important}
 .night #studio .afword .star[aria-pressed=true]{background:#504327}

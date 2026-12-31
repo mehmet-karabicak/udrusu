@@ -23,7 +23,7 @@ let u=Math.min(state.done,5),stepNo=0,d,selected,count,tiles,order,review=false
 state.finished??=Array.from({length:state.done},(_,i)=>i)
 const num=i=>String(i+1).padStart(2,'0')
 function sidebar(){
-rail.innerHTML='<header>{{udrusuWordmark}}</header><small>Arabic in context</small>'+units.map(([name],i)=>'<button class="'+(i===u&&!review?'current':'')+'" onclick="begin('+i+')"><span>'+num(i)+'</span>'+name+(state.finished.includes(i)?' ✓':'')+'</button>').join('')+'<button onclick="begin(u,true)" class="'+(review?'current':'')+'">Mixed review</button><p>'+state.finished.length+' of 6 lessons complete</p>'
+rail.innerHTML='<header><a class=brandHome href="#" onclick="event.preventDefault();grammar.home()">{{udrusuWordmark}}</a></header><small>Arabic in context</small>'+units.map(([name],i)=>'<button class="'+(i===u&&!review?'current':'')+'" onclick="begin('+i+')"><span>'+num(i)+'</span>'+name+(state.finished.includes(i)?' ✓':'')+'</button>').join('')+'<button onclick="begin(u,true)" class="'+(review?'current':'')+'">Mixed review</button><p>'+state.finished.length+' of 6 lessons complete</p>'
 }
 function begin(i,r=false){document.body.className="";window.scrollTo(0,0);u=i;review=r;stepNo=0;render()}
 function entries(ids){return ids.map(i=>'<div class="entry row"><b lang=ar>'+all[i][0]+'</b><span>'+all[i][1]+'</span>'+all[i][2]+'<button onclick="say('+i+',this)">▷ Listen</button></div>').join('')}
@@ -84,7 +84,7 @@ example.innerHTML=deck(0).slice(0,3).map(([ar,r,en],k)=>'<button dir=ltr aria-pr
 gloss.innerHTML=['<b>Rabb</b> means “Lord.” Here, <b>rabbi</b> is how the speaker addresses Allah directly as “my Lord.”','<b>Zid</b> means “increase.” The ending <b>−nī</b> means “me.” Together they form a request.','<b>ʿIlm</b> means “knowledge.” Here, <b>ʿilman</b> tells us what the speaker is asking for more of.'][i]
 }
 function landing(){
-document.body.className='home';sidebar();brand.innerHTML=rail.querySelector('header').innerHTML
+document.body.className='home';sidebar()
 startBtn.textContent=state.finished.length===6?'Review the course →':state.finished.length?'Continue learning →':'Start the first lesson →'
 topics.innerHTML=units.map(([name],i)=>'<button onclick="begin('+i+')"><small>'+num(i)+'</small>'+name+(state.finished.includes(i)?' ✓':'')+'<p>'+phrases[i][0]+'</p></button>').join('')
 explore(1);window.scrollTo(0,0)

@@ -40,9 +40,15 @@ function libraryScreen(path,html){
  root.style.paddingBottom=''
  root.dataset.shelf=section
  root.classList.toggle('itemView',detailPage)
- root.innerHTML='<nav class="row cap"><button onclick="H.done()">{{udrusuWordmark}}</button>'+button(studying?'← Return to lesson':'← Dashboard',studying?'close()':'done()')+'</nav>'+
+ root.innerHTML='<nav class="row cap"><a class=brandHome href="#" aria-label="Udrusu home" onclick="event.preventDefault();H.done()">{{udrusuWordmark}}</a>'+button(studying?'← Return to lesson':'Dashboard',studying?'close()':'done()')+'</nav>'+
  '<div class=shelfBody role=main>'+(section==='weekly'?'':'<nav class=shelfTabs aria-label="Study library">'+Object.entries(shelves).filter(([key])=>key!=='weekly').map(([key,name])=>'<a href="#'+key+'" '+(key===section?'aria-current=page':'')+'>'+name+'</a>').join('')+'</nav>')+html+'<div role=status id=afNotice></div></div>'
  root.scrollTop=0
+ const previous=old.split('/')[0]
+ if(previous&&previous!==section&&previous!=='weekly'&&section!=='weekly'&&!detailPage&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  for(const child of root.querySelectorAll('.shelfTabs ~ :not(#afNotice)')){
+   child.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:200,easing:'cubic-bezier(.2,.7,.3,1)'})
+  }
+ }
  const heading=root.querySelector('h1,h2')
  if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
  if(!detailPage&&old.startsWith(section+'/'))queueMicrotask(()=>{

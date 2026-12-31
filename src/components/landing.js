@@ -73,7 +73,7 @@ ${btn(finished?'Save my progress →':'Create a free account →','auth()','go')
 <div>${chapters.map(([name,ar,p,en],i)=>'<details name="courseMap"><summary><span>'+String(i+1).padStart(2,'0')+'</span>'+name+'</summary><p>'+p+'</p><div class=miniExample><bdi lang=ar>'+ar+'</bdi>'+en+'</div></details>').join('')}</div></div>
 </div>
 ${publicPricing()}
-<footer><strong>udrusu</strong><span>Arabic for Muslim learners</span><a href="#pricing">Pricing</a><a href="#brand">Back to top ↑</a></footer>`
+<footer><a class=brandHome href="#brand"><strong>udrusu</strong></a><span>Arabic for Muslim learners</span><a href="#pricing">Pricing</a><a href="#brand">Back to top ↑</a></footer>`
 discover(0)
 glossDemo(0)
 showPage()

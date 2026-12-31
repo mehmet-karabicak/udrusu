@@ -29,8 +29,9 @@ function reload(){channel?.postMessage('session');location.reload()}
 function field(id,label,type='text',attrs=''){return '<label>'+label+'<input name="'+id+'" type="'+type+'" required '+attrs+'></label>'}
 function btn(t,a,cls=''){return '<button type=button class="'+cls+'" onclick="acct.'+a+'">'+t+'</button>'}
 function box(title,html,submit,callback){
-modal.setAttribute('aria-labelledby','accountTitle');modal.innerHTML='<div class=top><small>{{udrusuWordmark}} · '+(user?esc(user.plan):'Local accounts')+'</small>'+btn('Close ×','dismiss()')+'</div><h2 id=accountTitle>'+title+'</h2><form id=accountForm>'+html+'<div id=accError role=alert></div>'+(submit?'<button class=go>'+submit+'</button>':'')+'</form>'
+modal.setAttribute('aria-labelledby','accountTitle');modal.innerHTML='<div class=top><small><a class=brandHome href="#" aria-label="Udrusu home">{{udrusuWordmark}}</a> · '+(user?esc(user.plan):'Local accounts')+'</small>'+btn('Close ×','dismiss()')+'</div><h2 id=accountTitle>'+title+'</h2><form id=accountForm>'+html+'<div id=accError role=alert></div>'+(submit?'<button class=go>'+submit+'</button>':'')+'</form>'
 if(!modal.open)modal.showModal()
+modal.querySelector('.brandHome').onclick=e=>{e.preventDefault();if(modal.querySelector(".top button")?.hidden)return;dismiss();grammar.home()}
 modal.scrollTop=0
 $('accountForm').onsubmit=async e=>{e.preventDefault();let b=e.submitter;if(b)b.disabled=true
 try{await callback?.(Object.fromEntries(new FormData(e.target)))}catch(err){$('accError').textContent=err.message;$('accError').scrollIntoView({block:'nearest'})}finally{if(b)b.disabled=false}}
