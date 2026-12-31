@@ -4,7 +4,7 @@ const checkpoints=[
  {end:48,title:'Description and conversation'},
  {end:64,title:'People and things'},
  {end:80,title:'Pairs and quantities'},
- {end:92,title:'Book 1 final exam'}
+ {end:92,title:'Foundations final exam'}
 ]
 const roman=['','I','II','III','IV','V','VI']
 const complete=n=>!!checkpoints[n-1]&&course.slice(0,checkpoints[n-1].end).every((_,i)=>saved[i])

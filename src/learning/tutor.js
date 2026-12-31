@@ -1,4 +1,4 @@
-// Answers are drawn from the displayed text, Book 1 and completed examples only.
+// Answers are drawn from the displayed text, Foundations and completed examples only.
 const tutorTokens=text=>text.trim().split(/\s+/).filter(w=>/[ء-ي]/.test(w))
 const tutorKey=w=>clean(w||'').replace(/[،؛ۖۚۗۙۛۘ]/g,'')
 const tutorSources=(i,source)=>source?extracts[i].slice(1,3):course[i].slice(3,5)
@@ -36,7 +36,7 @@ function askView(box,source){
  '')+
  '<div class=askReply role=log aria-live=polite></div></div>'+
  '<div class=askBottom><div class=askCompose><input name=question aria-label="Ask about this text" autocomplete=off dir=auto maxlength=400 required placeholder="Ask about this '+(current?'question':source?'excerpt':'sentence')+'…"><button type=submit aria-label="Send question"><svg viewBox="0 0 24 24" width=22 height=22 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden=true><path d="M12 20V4M5 11l7-7 7 7"/></svg></button></div>'+
- (source?'<small>Book 1 notes · Language only</small>':'<small class=askQuota>'+acct.quota()+'</small><details class=askInfo><summary>How answers work</summary><small>Word taps and shortcuts use Book 1. AI requires verified email. Typed questions, this lesson, completed set numbers and up to two recent exchanges may go to OpenAI. AI can make mistakes.</small></details>')+'</div></form>'
+ (source?'<small>Foundations notes · Language only</small>':'<small class=askQuota>'+acct.quota()+'</small><details class=askInfo><summary>How answers work</summary><small>Word taps and shortcuts use Foundations. AI requires verified email. Typed questions, this lesson, completed set numbers and up to two recent exchanges may go to OpenAI. AI can make mistakes.</small></details>')+'</div></form>'
  box.querySelector('form').turns=[]
 }
 function askWord(b){
@@ -103,7 +103,7 @@ async function askAnswer(form,mode){
   finally{form.busy=false;submit.disabled=false}
  }
  if(mode==null&&!form.busy&&form.elements.question.value.trim()===question)form.elements.question.value=''
- line.innerHTML=prompt+(status?'<small>'+status+'Using Book 1 notes.</small><br>':question?'<small>Book 1 notes</small><br>':'')+'<strong>'+esc(result.title)+'</strong><p>'+isolateArabic(esc(result.text))+'</p>'+
+ line.innerHTML=prompt+(status?'<small>'+status+'Using Foundations notes.</small><br>':question?'<small>Foundations notes</small><br>':'')+'<strong>'+esc(result.title)+'</strong><p>'+isolateArabic(esc(result.text))+'</p>'+
  (result.refs||[]).map(j=>button('Set '+num(j)+' · '+esc(course[j][0])+' ↗','note('+j+')')).join('')+
  (source?'<a href="'+esc(ref[1])+'" target=_blank rel=noopener>'+esc(ref[0])+' ↗</a>':'')
  show()
@@ -112,7 +112,7 @@ function tutorReply(i,source,index,question,mode){
  const [text,translation]=tutorSources(i,source),tokens=tutorTokens(text)
  const q=question.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),set=i+1
  const reply=(title,text,refs=[])=>({title,text,refs:refs.filter(j=>j!==i&&saved[j]).slice(0,3)})
- const fallback=()=>reply('Try a more specific question','I couldn’t match that to a Book 1 explanation. You can select a word, ask about its ending or choose one of the questions above.')
+ const fallback=()=>reply('Try a more specific question','I couldn’t match that to a Foundations explanation. You can select a word, ask about its ending or choose one of the questions above.')
  if(/tafs[iīe]+r|fatwa|halal|haram|ruling|permissible|sinful|theolog|interpretation|تفسير|حكم|حرام|حلال/.test(q))return reply('Language questions only','I can help with Arabic vocabulary and grammar. For tafsīr or religious rulings, please consult a qualified scholar.')
  const word=tokens[index],key=tutorKey(word)
  if(mode===2||/seen|before|earlier|previous|where.*learn|already/.test(q)){

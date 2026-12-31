@@ -10,7 +10,7 @@ const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;')
 const messages={
  verify:['accounts','Verify your email for udrusu','Email verification','Confirm your email'],
  reset:['accounts','Reset your udrusu password','Password reset','Reset your password'],
- welcome:['hello','Welcome to udrusu','Madina · Book 1','Welcome to udrusu'],
+ welcome:['hello','Welcome to udrusu','Udrusu Foundations','Welcome to udrusu'],
  changed:['security','Your udrusu password changed','Account security','Your password has changed'],
  weekly:['hello','Your weekly udrusu report','Weekly report','Your week in Arabic']
 }

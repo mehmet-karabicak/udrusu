@@ -107,7 +107,7 @@ function recordPage(){
  const badge=premium?'<span class=premiumMark>Premium member</span>':'<small>My profile</small>'
  return `<div class="identity${premium?' premiumIdentity':''}"><div>${badge}<h1>${esc(user.name)}</h1><p>${esc(pref.motivation)} · ${pref.goal} minutes a day</p></div><div class=planLinks><a href="#membership">${premium?"Manage membership":"Explore Premium"} →</a><a href="#settings">Edit profile & settings →</a></div></div>
  <div class=ledger>
- <div><h2>Madina Arabic <em>Book 1</em></h2>
+ <div><h2>Udrusu Arabic <em>Foundations</em></h2>
  <progress value="${r.sets}" max="${r.total}" aria-label="Sets completed"></progress>
  <dl>${row('Sets completed',r.sets+' of '+r.total)}${row('Lessons completed',r.lessons+' of '+r.lessonCount)}${row('Perfect sets',r.perfect)}${row('Checkpoints passed',r.passed+' of '+r.tests.length)}</dl>
  <h2>Study activity</h2><p>Last seven days · ${duration(week.reduce((s,d)=>s+d.seconds,0))}</p>

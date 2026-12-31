@@ -32,7 +32,7 @@ function quran(n=activeVerse){
  const counter=(value,title)=>'<div><strong>'+value+'</strong>'+title+'</div>'
  const picker=chapters.map(([id,name],i)=>'<option value="'+i+'" '+(n===i?'selected':'')+'>'+name+' · '+(id===2?'2:255':id)+'</option>').join('')
  const ready=Object.entries(qIndex.ready).filter(([,set])=>set<=stats.through).map(([ref])=>'<a href="https://quran.com/'+ref.replace(":","/")+'" target="_blank" rel="noopener">'+ref+' ↗</a>')
- const coverage='<div class=qCoverage><small>Book 1 · Qur’anic vocabulary</small><div class=qStats>'+
+ const coverage='<div class=qCoverage><small>Foundations · Qur’anic vocabulary</small><div class=qStats>'+
  counter(stats.percent+'%','word occurrences linked')+counter(fmt(stats.verses),'verses with a match')+counter(stats.complete,stats.complete===1?'verse fully linked':'verses fully linked')+
  '</div><progress max="'+qIndex.total+'" value="'+stats.count+'" aria-label="Vocabulary coverage"></progress>'+(ready.length?'<div class=qReady>Try reading '+ready.join(' · ')+'</div>':'')+'<details><summary>'+fmt(stats.count)+' of '+fmt(qIndex.total)+' word occurrences · How we count</summary>'+
  '<p>Across 6,236 verses, each written word counts once. We match selected base words from completed sets in course order, including inflected forms. An attached “and” alone does not count. Unmapped words are left out of the matches.</p><p>This measures vocabulary exposure. Meanings can change in context, and even a fully linked verse may contain new grammar. Your personal marks affect the reader only.</p><a href="https://corpus.quran.com/download/" target="_blank" rel="noopener">Quranic Arabic Corpus v0.4 · Kais Dukes ↗</a></details></div>'
@@ -101,6 +101,6 @@ function word(v,i,toggle=false){
  b.setAttribute('aria-pressed','true')
  detail.innerHTML='<div class=qSet><strong><bdi dir=rtl lang=ar>'+w+'</bdi> · '+esc(tr.split('|')[i])+'</strong>'+button(state.known[key]?'Undo familiar':'Mark familiar','word('+v+','+i+',true)')+'</div>'+
  (vocab?qSet(vocab,'Related vocabulary'):'')+grammar.map(([n,copy])=>'<p>'+isolateArabic(copy)+'</p>'+qSet(n,'Related grammar')).join('')+
- (!vocab&&!grammar.length?'<p>No direct Book 1 link yet. You can mark this word as familiar.</p>':'')
+ (!vocab&&!grammar.length?'<p>No direct Foundations link yet. You can mark this word as familiar.</p>':'')
  if(detail.getBoundingClientRect().bottom>dlg().getBoundingClientRect().bottom)detail.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
 }

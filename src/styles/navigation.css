@@ -52,3 +52,31 @@ body.studying #studyBar:not(.trialMode){position:relative;z-index:9;overflow:vis
 #studyBar:not(.trialMode) #studyLinks button:is(:hover,:focus-visible){background:#edf1e9}
 .night #studyBar:not(.trialMode) #studyLinks{background:var(--panel)}
 .night #studyBar:not(.trialMode) #studyLinks button:is(:hover,:focus-visible){background:var(--raised)}
+
+/* Match the account button throughout signed-in aubergine navigation. */
+html:not([data-palette]):not(.night) body:not(.night) {
+ --nav-tint:#ebe6ec;
+ --nav-ink:#3f2c41;
+ --nav-hover:#dfd6e1;
+}
+html:not([data-palette]):not(.night) body:not(.night) :is(
+ #front:not(.visitor) #dashToggle,
+ #front:not(.visitor) nav #dashLinks #member,
+ #studyBar :is(#lessonToggle,#menuToggle),
+ #account .top button,
+ #studio .cap button:last-child,
+ #studio :not(nav):not(.cap)>button[onclick="H.done()"], #studio .practiceWrap nav button:last-child,
+ #memberPage .return,
+ #desk footer button[onclick="grammar.home()"]
+){
+ background:var(--nav-tint);color:var(--nav-ink);border-radius:var(--control-radius)
+}
+html:not([data-palette]):not(.night) body:not(.night) :is(#memberPage .return,#studio.libraryScreen>.cap button:last-child){
+ padding-inline:14px
+}
+html:not([data-palette]):not(.night) body:not(.night) :is(
+ #front:not(.visitor) nav #dashLinks :is(a,button):not(.go),
+ #front #dashToggle,#studyBar :is(#lessonToggle,#menuToggle),
+ #studyBar:not(.trialMode) #studyLinks button,#studio .cap button:last-child,
+ #memberPage .return,#account .top button
+):is(:hover,:focus-visible,[aria-expanded=true]){background:var(--nav-hover);color:var(--nav-ink)}

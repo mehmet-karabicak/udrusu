@@ -33,9 +33,9 @@ export const readers=[
  [16,'An open window','الْبَابُ مُغْلَقٌ. النَّافِذَةُ وَاسِعَةٌ وَمَفْتُوحَةٌ.','the door|closed|the window|wide|and open','The door is closed. The window is wide and open.','Both feminine descriptions refer to the window.',['What is open?','The window','The door','Both','مَفْتُوحَةٌ describes the window.'],['Which detail is added by وَ?','The window is open.','The window is wide.','The door is closed.','The connector introduces the final detail.']]
 ]
 export function adapt(path,s,preview=false){
- if(path.startsWith('curriculum/book-1/')){
+ if(path.startsWith('foundations/')){
   switch(path.split('/').pop()){
-   case 'lessons-01-03.js':return declare(lessonData)+'\nconst citationFor=ref=>links[ref]'
+   case 'data.js':return declare(lessonData)+'\nconst citationFor=ref=>links[ref]'
    case 'practice.js':return declare({assessments:foundations.parts.map(p=>p.assessment).filter(Boolean)})+'\n'+read('practice.js')
    case 'readers.js':return declare({readerTitles:readers.map(r=>r.slice(0,2))})
    default:return ''
@@ -68,8 +68,8 @@ export function adapt(path,s,preview=false){
 
   case 'components/landing.js':
    s=s.replace(/const chapters=[\s\S]*?const faqs=/, 'const chapters='+JSON.stringify(data.outlines.map(([title,intro,ar,en])=>[title,ar,intro,en]))+'\nconst faqs=')
-    .replace('Study Arabic through the Madina books','Study Arabic with Udrusu Foundations')
-    .replace('udrusu follows the grammar sequence of Madina Book 1 with original exercises.', 'Udrusu Foundations teaches Arabic grammar through short readings and exercises.')
+
+
     .replace(/\[\['01–08'.*?\]\]\.map/,JSON.stringify(divisions.map((title,i)=>[
      String(i+1).padStart(2,'0'),title,topics.filter(t=>checkpoints.filter(c=>c.end<t[1]).length===i).map(t=>t[0]).join(' · ')
     ]))+'.map')
@@ -86,7 +86,7 @@ export function adapt(path,s,preview=false){
  if(lesson===63){
   const footer=el('desk').querySelector('section footer')
   footer?.insertAdjacentHTML('beforebegin','<div class="specimen" style="text-align:center"><small>The first sentence</small><div class="ar" lang="ar" dir="rtl">الْقَمَرُ مُنِيرٌ.</div><p>The moon is bright.</p><p>In Set 1, you read this sentence. Today, you read the whole story that began with it.</p><strong>One final checkpoint remains.</strong></div>')
- }`).replace("next===-7?'Book 1 complete'","next===-7?'All available sets complete'")
+ }`)
    break
   case 'components/lesson-intro.js':return s.replace("'Save excerpt'","companionCitations[lesson]?'Save both passages':'Save excerpt'").replace(" /　 Grammar"," /　 '+([19,23,27,31,35,39,43,47,51,55,59,63].includes(lesson)?'Reading':'Grammar')+'")
   case 'components/excerpts.js':
@@ -109,7 +109,7 @@ export function adapt(path,s,preview=false){
   case 'learning/exercises.js':
    s=s.replace('sentenceFiles[items[i].normalize()]','sentenceClip(items[i].normalize(),lesson)')
    return read('room.js')+'\n'+read('glossary.js')+'\n'+s
-    .replace('Choose tiles in Arabic reading order.',"Choose '+text.split(' ').length+' tiles in Arabic reading order.")
+    .replace('Choose tiles in Arabic reading order.',"Choose '+(kind==='build'?text.split(' ').length:0)+' tiles in Arabic reading order.")
     .replace(/^draw\(\)$/m,'draw()\nroomPractice()').replace('if(exercise)exerciseTools()', "markGrammar(el('desk').querySelector('section'),exercise?-1:lesson)\nif(exercise)exerciseTools()")
     .replace(/el\('response'\).innerHTML=.*/,line=>line+"\nmarkGrammar(el('response'))")
   case 'account/session.js':
@@ -138,20 +138,20 @@ export function adapt(path,s,preview=false){
    s=s.replaceAll('/20','/6').replaceAll('20 questions','6 questions').replace('of 20 answered','of 6 answered').replace('16 correct','5 correct').replace('Pass with 16','Pass with 5').replace('max="20"','max="6"').replace('Each submitted answer is saved to your account. You can continue on another device once it’s synced.','Read the scene and use the word lookup whenever you need it. Each answer is saved in this browser.').replace('Saved to account','Saved locally')
    break
   case 'components/reports.js':
-   s=s.replace('n===6&&graduated()', 'n===checkpoints.length&&graduated()').replace('Book 1 record','View completion record')
-   s=s.replaceAll('16/20','5/6').replaceAll('/20','/6').replaceAll('/ 20','/ 6').replaceAll('>=16','>=5').replaceAll('score*5','Math.round(score*100/6)').replace('right*5','Math.round(right*100/6)').replace('16-right','5-right').replace('right===15','right===4').replace("n===6?'You’ve completed Madina Book 1.'","checkpoints[n-1].end===course.length?'You’ve completed Part '+roman[n]+'.':n===1?'You’ve completed the first part of Foundations.'")
+   s=s.replace('n===6&&graduated()', 'n===checkpoints.length&&graduated()')
+   s=s.replaceAll('16/20','5/6').replaceAll('/20','/6').replaceAll('/ 20','/ 6').replaceAll('>=16','>=5').replaceAll('score*5','Math.round(score*100/6)').replace('right*5','Math.round(right*100/6)').replace('16-right','5-right').replace('right===15','right===4')
    break
   case 'components/milestones.js':
    s=s.replace(/^const divisions=.*$/m,'').replace('complete(6)','complete(checkpoints.length)').replace('20/20','6/6').replace('||0)),20','||0)),6').replace('Master 100 words','Master 10 words').replace('r.mastered,100','r.mastered,10').replace('Finish all sets and pass six checkpoints\',graduated()?6:Math.min(5,r.passed),6','Complete all 64 sets and pass four checkpoints\',graduated()?4:Math.min(3,r.passed),4')
    s=s.replace('||state.seals?.[i]===true','||(i!==6&&state.seals?.[i]===true)')
     .replace('length>=16','length>=5').replace('dates.length===6','dates.length===checkpoints.length')
-    .replace('Book 1 report & certificate','View completion record')
-    .replace('Book 1 · Completion','Foundations · Completion').replace('Madina Arabic · Book 1','Udrusu').replace('Book 1 complete','Foundations complete')
+
+
     .replace('23 lessons · 92 sets · 552 exercises','16 lessons · 64 sets · 384 exercises · 4 checkpoints')
-    .replaceAll(' / 20',' / 6').replace('Prepare for Book 2','Keep practising').replace('Book 2 is not available yet. ','')
-    .replace('MADINA ARABIC   /   BOOK 1','UDRUSU   /   FOUNDATIONS').replace('23 lessons and 92 practice sets','16 lessons and 64 practice sets')
-    .replace('six assessments in Madina Arabic Book 1','four checkpoints in Udrusu Foundations')
-    .replace('Madina Book 1 · Academic record','Foundations · Academic record').replace('23 lessons   ·   92 sets   ·   552 exercises','16 lessons   ·   64 sets   ·   384 exercises')
+    .replaceAll(' / 20',' / 6')
+    .replace('23 lessons and 92 practice sets','16 lessons and 64 practice sets')
+
+    .replace('23 lessons   ·   92 sets   ·   552 exercises','16 lessons   ·   64 sets   ·   384 exercises')
     .replace('Udrusu-Book-1-','Udrusu-Foundations-').replace('#102d28','#302033')
     .replace(/function graduation\([\s\S]*?(?=async function bookPDF)/,()=>read('graduation.js'))
    break
@@ -253,11 +253,11 @@ export function adapt(path,s,preview=false){
     .replaceAll('course[j][3]','focusPairs[j][0]').replaceAll('course[j][4]','focusPairs[j][1]')
     .replace("'<p>'+course[j][2]+'</p>'","'<p>'+guides[j][4]+'</p>'")
     .replace("' · Set '+num(i)", "' · Set&nbsp;'+num(i)")
-    .replace('View academic record','View completion record').replace('Book 1 complete','Foundations complete').replace('Your report and certificate are ready.','Your certificate and checkpoint scores are ready.');break
+    .replace('View academic record','View completion record').replace('Your report and certificate are ready.','Your certificate and checkpoint scores are ready.');break
   }
   case 'components/quran.js':return read('library.js')
-  case 'curriculum/quran-index.js':case 'curriculum/passages.js':return ''
+
  }
  if(!preview)s=s.replaceAll('guestStudy','foundationsGuest').replaceAll('Saved locally','Saved to account').replaceAll('Each answer is saved in this browser.','Your answers sync to your account.')
- return s.replaceAll('23 lessons',data.outlines.length+' lessons').replaceAll('Madina Arabic · Book 1','Udrusu Foundations').replaceAll('Madina · Book 1','Udrusu Foundations').replaceAll('Madina Book 1','Udrusu Foundations').replaceAll('MADINA BOOK 1','UDRUSU FOUNDATIONS').replaceAll('Madina Arabic','Udrusu Arabic').replaceAll('Book 1 complete','Foundations complete').replaceAll('Book 1','Foundations')
+ return s.replaceAll('23 lessons',data.outlines.length+' lessons')
 }

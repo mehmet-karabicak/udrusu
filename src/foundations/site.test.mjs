@@ -66,7 +66,7 @@ test('Foundations uses its own course name and counts with or without a demo acc
   assert.ok(!/\bMadina\b/i.test(html))
   assert.ok(html.includes(data.course.length+' practice sets'))
  }
- assert.ok(assemble().includes('Madina Arabic <em>Book 1</em>'))
+ assert.doesNotMatch(assemble(),/\bMadina\b|Book 1/i)
 })
 
 test('Lesson 7 indexes pronouns, verses and a complete reading passage',()=>{
@@ -101,7 +101,7 @@ test('all checkpoints use their own scene, source sets and six-question report',
  const {adapt}=await import('./adapter.mjs')
  const {runInNewContext}=await import('node:vm')
  const ctx={course:[],shuffle:a=>a}
- runInNewContext(adapt('curriculum/book-1/practice.js',''),ctx)
+ runInNewContext(adapt('foundations/practice.js',''),ctx)
  assert.deepEqual(data.checkpoints.map(c=>[c.end,c.pass,c.size]),[[16,5,6],[32,5,6],[48,5,6],[64,5,6]])
  for(const n of [1,2,3,4]){
   const tasks=ctx.exam(n)

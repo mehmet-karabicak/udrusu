@@ -1,6 +1,6 @@
 # udrusu
 
-Interactive Arabic study for readers of the Arabic alphabet. Book 1 includes 23 lessons and six checkpoints.
+Interactive Arabic study for readers of the Arabic alphabet. Udrusu Foundations includes 16 lessons and four checkpoints.
 
 ## Development
 

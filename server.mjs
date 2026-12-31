@@ -199,11 +199,6 @@ if(!data||typeof data!=='object'||Array.isArray(data))fail('Invalid record.')
  }
  return JSON.stringify(x)
 }
-export const lessonAudio=new Set([14,10,12,21,8,10,13,12,12,24,15,14,23,17,13,11,9,15,17,14,13,16,13].flatMap((count,unit,counts)=>{
- const start=counts.slice(0,unit).reduce((sum,n)=>sum+n,0)
- return Array.from({length:count},(_,i)=>'/audio/lesson-'+String(unit+1).padStart(2,'0')+'/word-'+String(start+i+1).padStart(2,'0')+'.mp3')
-})
- .filter(path=>existsSync(join(process.cwd(),'public',path))))
 // Local simulator only. Never assign a real subscription or collect payment.
 function demo(u,action){
  if(hosted||!u)return null
@@ -237,20 +232,19 @@ function demo(u,action){
   return info
  }catch(e){db.exec('ROLLBACK');throw e}
 }
-import {readers as bookReadings} from './src/book-readings.mjs'
 import {readers as foundationReadings} from './src/foundations/adapter.mjs'
 import {voyage,voyageVocabulary} from './src/voyage.mjs'
 import {morning,morningVocabulary} from './src/damascus.mjs'
-export function page(foundations=false){return renderPage(foundations?{hosted,lessonAudio:foundationAudio,adapt}:{hosted,lessonAudio})}
-function studyData(user,foundation){
- const {foundationsV1,...book}=JSON.parse(user?.progress||'{}')
- return foundation?foundationsV1||{}:book
+export function page(){return renderPage({hosted,lessonAudio:foundationAudio,adapt})}
+function studyData(user){
+ return JSON.parse(user?.progress||'{}').foundationsV1||{}
 }
-function saveStudy(input,user,foundation){
+function saveStudy(input,user){
  const previous=JSON.parse(user?.progress||'{}')
- const checked=JSON.parse(progress(input,user&&{...user,progress:JSON.stringify(studyData(user,foundation))},foundation?6:20))
- return JSON.stringify(foundation?{...previous,foundationsV1:checked}:{...checked,foundationsV1:previous.foundationsV1})
+ const checked=JSON.parse(progress(input,user&&{...user,progress:JSON.stringify(studyData(user))},6))
+ return JSON.stringify({...previous,foundationsV1:checked})
 }
+
 export async function canListen(cookie=''){
  const session=cookie.match(/(?:^|; *)hala_session=([^;]+)/)?.[1]
  if(!session)return false
@@ -267,16 +261,16 @@ export async function api(req){
  if(!validHost||req.headers.get('origin')!==(hosted?'https://':'http://')+host||!req.headers.get('content-type')?.startsWith('application/json'))fail('Invalid request origin.',403)
  if(Number(req.headers.get('content-length'))>2000000)fail('Progress file too large.')
  await (ready??=connect())
- const now=Date.now(),body=await req.json(),act=body.action,foundation=body.course==='foundations'
+ const now=Date.now(),body=await req.json(),act=body.action
  const token=digest((req.headers.get('cookie')||'').match(/(?:^|; *)hala_session=([^;]+)/)?.[1]||'')
  if(now>cleanup){cleanup=now+60000;(await sql('DELETE FROM sessions WHERE expires<?').run(now))}
  const me=(await sql('SELECT u.* FROM users u JOIN sessions s ON s.uid=u.id WHERE s.token=? AND s.expires>?').get(token,now))
  const billing=demo(me)
  const remaining=async u=>Math.max(0,benefits(u.plan).questions-((await sql('SELECT n FROM attempts WHERE bucket=?').get(digest('tutor:'+Math.floor(now/86400000)+':learner:'+u.id)))?.n||0))
- const publicData=async u=>({billing:u===me?billing:demo(u),library:benefits(u.plan).readings?{morning,morningVocabulary,voyage,voyageVocabulary,readers:foundation?foundationReadings:bookReadings}:null,limits:benefits(u.plan),remaining:await remaining(u),verified:await verified(u),courseAdmin:!!(await sql("SELECT 1 FROM course_admins WHERE uid=?").get(u.id)),id:u.id,name:u.name,email:u.email,plan:u.plan,settings:effectiveSettings(u),progress:studyData(u,foundation),rev:u.revision})
+ const publicData=async u=>({billing:u===me?billing:demo(u),library:benefits(u.plan).readings?{morning,morningVocabulary,voyage,voyageVocabulary,readers:foundationReadings}:null,limits:benefits(u.plan),remaining:await remaining(u),verified:await verified(u),courseAdmin:!!(await sql("SELECT 1 FROM course_admins WHERE uid=?").get(u.id)),id:u.id,name:u.name,email:u.email,plan:u.plan,settings:effectiveSettings(u),progress:studyData(u),rev:u.revision})
  if(act==='ask'){
   if(!me||me.id!==body.id)fail('Please sign in again.',401)
-  if(!validAsk(body)||(foundation&&!foundationData.course[body.set]))fail('Check the lesson and question.',400)
+  if(!validAsk(body)||(!foundationData.course[body.set]))fail('Check the lesson and question.',400)
   const key=process.env.OPENAI_API_KEY||(!hosted&&existsSync('.env.local')&&parseEnv(readFileSync('.env.local','utf8')).OPENAI_API_KEY)
   if(!key)return send({offline:true})
   if(!await verified(me))return send({verificationRequired:true,mailAvailable:mailEnabled()})
@@ -291,8 +285,8 @@ export async function api(req){
   }
   }
   try{
-   const saved=JSON.parse(studyData(me,foundation).halaMadinaB1L1||'{}')
-   const answer=await askAI(body,saved,key,fetch,me.plan==='Premium'?null:{sql,now},foundation?foundationData.course:null)
+   const saved=JSON.parse(studyData(me).halaMadinaB1L1||'{}')
+   const answer=await askAI(body,saved,key,fetch,me.plan==='Premium'?null:{sql,now},foundationData.course)
    if(answer===null){
     for(const bucket of ['learner:'+me.id,'total'])await sql('UPDATE attempts SET n=n-1 WHERE bucket=?').run(digest('tutor:'+day+':'+bucket))
     return send({monthlyLimit:true})
@@ -353,7 +347,7 @@ export async function api(req){
  if(act==='register'){
  const name=String(body.name||'').trim().slice(0,48)
  if(!name)fail('Enter a display name.')
- await sql('INSERT INTO users(id,email,name,salt,password,recovery,progress) VALUES(?,?,?,?,?,?,?)').run(random(),email,name,salt,pw,recovery?digest(recovery):null,saveStudy(body.progress||{},null,foundation))
+ await sql('INSERT INTO users(id,email,name,salt,password,recovery,progress) VALUES(?,?,?,?,?,?,?)').run(random(),email,name,salt,pw,recovery?digest(recovery):null,saveStudy(body.progress||{},null))
  }else{
  if(act==='password'&&mailEnabled()&&!await verified(u))fail('Verify your email in My account before changing your password.')
  if(!(await sql('UPDATE users SET salt=?,password=?,recovery=? WHERE id=? AND salt=?').run(salt,pw,recovery?digest(recovery):null,u.id,u.salt)).changes)fail('Please try again.')
@@ -396,7 +390,8 @@ export async function api(req){
  return send({ok:true})
  }
  if(act==='sync'){
- if(!(await sql('UPDATE users SET progress=?,revision=revision+1 WHERE id=? AND revision=?').run(saveStudy(body.progress,me,foundation),me.id,body.rev)).changes)fail('Another tab saved newer progress. Reload before continuing.',409)
+ if(body.course!=='foundations')fail('Refresh before saving progress.',409)
+ if(!(await sql('UPDATE users SET progress=?,revision=revision+1 WHERE id=? AND revision=?').run(saveStudy(body.progress,me),me.id,body.rev)).changes)fail('Another tab saved newer progress. Reload before continuing.',409)
  return send({rev:body.rev+1})
  }
  fail('Unknown operation.')
@@ -415,7 +410,7 @@ export async function sendWeeklyReports(now=new Date()){
   if(!u)continue
   demo(u)
   if(!benefits(u.plan).weekly||JSON.parse(u.settings).weeklyEmail!==true)continue
-  const data=JSON.parse(u.progress),study=JSON.parse(data.halaStudy2||'{}')
+  const data=studyData(u),study=JSON.parse(data.halaStudy2||'{}')
   const report=weekSummary(start,study.days||{},JSON.parse(data.halaTime||'{}'))
   if(!report.active)continue
   const claim=await sql('INSERT INTO weekly_sent(uid,week) VALUES(?,?) ON CONFLICT(uid,week) DO NOTHING').run(id,start)

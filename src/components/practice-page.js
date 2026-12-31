@@ -43,10 +43,10 @@ function review(tab=practiceTab){
  const restoreFocus=page.contains(document.activeElement)&&document.activeElement.matches('.practiceTabs button:focus-visible')
  page.dataset.tab=tab
 
- page.innerHTML='<div class=practiceWrap><nav><button onclick="H.done()">{{udrusuWordmark}}</button>'+button('← Dashboard','done()')+'</nav><div role=main><div class=practiceLead><div><small>Practice · Madina Book 1</small><h1>'+title+'</h1><p>'+note+'</p></div>'+action+'</div>'+
+ page.innerHTML='<div class=practiceWrap><nav><button onclick="H.done()">{{udrusuWordmark}}</button>'+button('← Dashboard','done()')+'</nav><div role=main><div class=practiceLead><div><small>Practice · Udrusu Foundations</small><h1>'+title+'</h1><p>'+note+'</p></div>'+action+'</div>'+
  '<div class=practiceTabs role=group aria-label="Practice sections">'+['Review','Skills','Checkpoints'].map((label,i)=>'<button aria-pressed="'+(tab===i)+'" onclick="H.review('+i+')">'+label+'</button>').join('')+'</div>'+
  '<div class=practiceGrid>'+cards.join('')+'</div>'+(!cards.length&&tab===1?'<p>Skill drills unlock as you finish sets.</p>':'')+'</div></div>'
- if(tab!==0)page.querySelector('.practiceLead').innerHTML='<div><small>Practice · Madina Book 1</small><h1>'+(tab===1?'Skill drills':'Checkpoints')+'</h1></div>'
+ if(tab!==0)page.querySelector('.practiceLead').innerHTML='<div><small>Practice · Udrusu Foundations</small><h1>'+(tab===1?'Skill drills':'Checkpoints')+'</h1></div>'
  page.scrollTop=0
  if(restoreFocus)page.querySelector('[aria-pressed=true]').focus({preventScroll:true})
 }

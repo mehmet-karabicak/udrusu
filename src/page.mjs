@@ -1,13 +1,13 @@
-import {readers} from './book-readings.mjs'
+import {adapt as foundations} from './foundations/adapter.mjs'
 import {themePage} from './palette-style.mjs'
 import {readFileSync} from 'node:fs'
 import {join} from 'node:path'
 
 // Include paths come exclusively from the checked-in shell, never from a request.
-export function assemble(root = process.cwd(), adapt = (_, source) => source) {
+export function assemble(root = process.cwd(), adapt = foundations) {
   const read = path => readFileSync(join(root, path), 'utf8').replaceAll('\r\n', '\n')
   const html = read('Hala.app.html').replace(/<!-- include ([a-z0-9/-]+\.(?:mjs|js|css|html)) -->/g,
-    (_, path) => adapt(path, read('src/' + path)).replace(/^export (?=function |const )/gm,'').replace(/\n$/, ''))
+    (_, path) => adapt(path, path.startsWith('foundations/') ? '' : read('src/' + path)).replace(/^export (?=function |const )/gm,'').replace(/\n$/, ''))
   return themePage(html).replaceAll('{{udrusuWordmark}}', read('src/components/wordmark.html').trim())
 }
 
@@ -16,11 +16,7 @@ const templates=new Map()
 export function renderPage({hosted, lessonAudio, adapt}){
  if(hosted&&!templates.has(adapt))templates.set(adapt,assemble(process.cwd(),adapt))
  let html=hosted?templates.get(adapt):assemble(process.cwd(),adapt)
- if(adapt===undefined||hosted){
-  const notice=adapt?'Udrusu Foundations · 16 lessons and 4 checkpoints. Progress is saved separately. <a href="/">Return to Book 1</a>':'<a href="/foundations">Try Udrusu Foundations →</a> · 16 lessons · 4 checkpoints'
-  html=html.replace('<dialog id="studio"', '<div id="courseNotice" style="text-align:center;background:#f6ebce;color:var(--ui-pine);padding:10px;font-size:16px">'+notice.replace('<a ','<a style="color:inherit;font-weight:600" ')+'</div><dialog id="studio"')
- }
- html=html.replace('/*readerTitles*/[]',JSON.stringify(readers.map(r=>r.slice(0,2))))
+
  html=html.replace('/*lessonAudio*/[]',JSON.stringify([...lessonAudio]))
  if(hosted)html=html.replace('Local accounts don’t send email','We don’t send recovery emails').replace('Local accounts','Accounts')
  .replace('Your progress and study preferences stay on this computer.', 'Your account saves your progress and study preferences across devices.')

@@ -11,7 +11,7 @@ if(!acct.active){
  acct.decorate()
  return
 }
-el('course').innerHTML='<small>Madina · Book 1</small><h2>Course outline</h2><p>'+Object.keys(saved).length+' of '+course.length+' sets complete'+(Object.keys(saved).length===course.length?' · Revisit any set below.':' · Complete each set to unlock the next.')+'</p><div id=topics>'+H.road()+'</div><details id=extra><summary>Extra practice · Original vocabulary lessons</summary>'+units.map(([name],i)=>'<button onclick="begin('+i+')">'+name+'</button>').join('')+'</details>'
+el('course').innerHTML='<small>Udrusu Foundations</small><h2>Course outline</h2><p>'+Object.keys(saved).length+' of '+course.length+' sets complete'+(Object.keys(saved).length===course.length?' · Revisit any set below.':' · Complete each set to unlock the next.')+'</p><div id=topics>'+H.road()+'</div><details id=extra><summary>Extra practice · Original vocabulary lessons</summary>'+units.map(([name],i)=>'<button onclick="begin('+i+')">'+name+'</button>').join('')+'</details>'
 let first=course.findIndex((_,i)=>!saved[i])
 for(let b of [el('startBtn'),el('front').querySelector('nav button.go')])b.onclick=()=>H.resume();H.dashboard()
 el('startBtn').textContent=(first<0?'Review chapter':first?'Continue chapter':'Start the first lesson')+'　→';acct.decorate()

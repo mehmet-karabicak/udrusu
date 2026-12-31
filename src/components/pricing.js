@@ -12,9 +12,9 @@ function publicPricing(){
  ['PDF downloads','Completion certificate','Also notebook, checkpoint reports and academic transcript']
  ]
  return `<div id="pricing" hidden>
- <div class="priceIntro"><small>Madina Arabic · Book 1</small>
- <h1>Learn all of Book 1 for free.</h1>
- <p>Every plan includes 23 lessons, vocabulary recordings, grammar notes, Qur’an and hadith examples, and all six checkpoints.</p></div>
+ <div class="priceIntro"><small>Udrusu Foundations</small>
+ <h1>Learn all of Foundations for free.</h1>
+ <p>Every plan includes 23 lessons, vocabulary recordings, grammar notes, Qur’an and hadith examples, and all four checkpoints.</p></div>
  <div class="pricePair">
  <div class="priceBasic"><small>Free</small>
  <h2>$0</h2>

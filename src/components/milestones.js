@@ -29,7 +29,7 @@ function achievementList(){
   ['Word scholar','Master 100 words',r.mastered,100],
   ['Steady study','Study on 30 different days',days.size,30],
   ['Independent reader','Answer a daily reading correctly',state.readDate!=null?1:0,1],
-  ['Madina Book 1','Finish all sets and pass six checkpoints',graduated()?6:Math.min(5,r.passed),6]
+  ['Udrusu Foundations','Finish all sets and pass six checkpoints',graduated()?6:Math.min(5,r.passed),6]
  ]
  return milestones.map(([title,goal,value,target],i)=>({title,goal,value,target,earned:value>=target||state.seals?.[i]===true}))
 }
@@ -41,7 +41,7 @@ function keepSeals(){
 function collection(){
  const items=achievementList()
  if(items.some((x,i)=>x.earned&&!state.seals?.[i])&&!previewing){keepSeals();save()}
- return '<section class=sealShelf><small>Achievements · '+items.filter(x=>x.earned).length+' of 7</small><h2>My seals</h2><div class=sealGrid>'+items.map(x=>'<div class="'+(x.earned?'earned':'waiting')+'"><div class="achievementStamp" aria-hidden="true"></div><strong>'+x.title+'</strong><span>'+x.goal+'</span><small>'+(x.earned?'Earned':x.value+' / '+x.target)+'</small></div>').join('')+'</div>'+(graduated()?button('Book 1 report & certificate →','graduation()','go'):'')+'</section>'
+ return '<section class=sealShelf><small>Achievements · '+items.filter(x=>x.earned).length+' of 7</small><h2>My seals</h2><div class=sealGrid>'+items.map(x=>'<div class="'+(x.earned?'earned':'waiting')+'"><div class="achievementStamp" aria-hidden="true"></div><strong>'+x.title+'</strong><span>'+x.goal+'</span><small>'+(x.earned?'Earned':x.value+' / '+x.target)+'</small></div>').join('')+'</div>'+(graduated()?button('View completion record →','graduation()','go'):'')+'</section>'
 }
 function bookDate(){
  const dates=checkpoints.map((_,i)=>reports(state.tests[i+1]).find(r=>r.marks.filter(Boolean).length>=16)?.date).filter(Boolean)
@@ -60,9 +60,9 @@ function graduation(celebrate=false){
  if(location.hash==='#profile')location.hash=''
  const {scores,strong,revisit}=bookAnalysis()
  const date=bookDate()
- panel('Book 1 · Completion','<article class="bookHonours'+(celebrate?' celebrateBook':'')+'"><div class=bookMedal>'+courseSeal()+'</div><small>Madina Arabic · Book 1</small><h1>Book 1 complete</h1><p>'+esc(acct.learnerName)+(date?' · '+date:'')+'</p><p>23 lessons · 92 sets · 552 exercises</p><div class=cpActions>'+button('Download certificate','bookPDF(false)','go')+button('Download report','bookPDF(true)')+'</div></article>'+
+ panel('Foundations · Completion','<article class="bookHonours'+(celebrate?' celebrateBook':'')+'"><div class=bookMedal>'+courseSeal()+'</div><small>Udrusu</small><h1>Foundations complete</h1><p>'+esc(acct.learnerName)+(date?' · '+date:'')+'</p><p>23 lessons · 92 sets · 552 exercises</p><div class=cpActions>'+button('Download certificate','bookPDF(false)','go')+button('Download report','bookPDF(true)')+'</div></article>'+
  '<div class=bookRecord><h2>Academic record</h2><p>Best scores across all attempts</p>'+scores.map((score,i)=>button('<span>'+roman[i+1]+' · '+(i===5?'Final exam':divisions[i])+'</span><strong>'+score+' / 20 ↗</strong>','take('+(i+1)+')','afrow')).join('')+
- (acct.limits.mastery?'<h3>Strengths</h3><p>'+strong+'</p><h3>Prepare for Book 2</h3><p>Book 2 is not available yet. '+(revisit.length?'Start with these topics from your recent mistakes.':'Keep your vocabulary fresh with a mixed review and a daily reading.')+'</p>'+
+ (acct.limits.mastery?'<h3>Strengths</h3><p>'+strong+'</p><h3>Keep practising</h3><p>'+(revisit.length?'Start with these topics from your recent mistakes.':'Keep your vocabulary fresh with a mixed review and a daily reading.')+'</p>'+
  revisit.map(r=>button(r.name+' ↗','focusPractice('+r.key+')')).join(''):button('Grammar progress','strengths()'))+button('Open review →','review()')+button('Daily reading →','readToday()')+'</div>',true)
  if(celebrate)cue('complete')
 }
@@ -94,16 +94,16 @@ async function bookPDF(report){
   const date=bookDate()
   if(!report){
    g.drawImage(medal,219,152,157,157)
-   text('MADINA ARABIC   /   BOOK 1',347,15,gold)
+   text('UDRUSU   /   FOUNDATIONS',347,15,gold)
    text('Certificate of completion',405,40)
    text('Awarded to',458,18)
    text(acct.learnerName,516,42,gold)
    text('for completing all 23 lessons and 92 practice sets',576,19)
-   text('and passing all six assessments in Madina Arabic Book 1.',606,19)
+   text('and passing all four checkpoints in Udrusu Foundations.',606,19)
    if(date)text(date,684,19)
   }else{
    const {scores,strong,revisit}=bookAnalysis()
-   text('Madina Book 1 · Academic record',177,30)
+   text('Foundations · Academic record',177,30)
    text(acct.learnerName,220,26,gold)
    text('23 lessons   ·   92 sets   ·   552 exercises',255,17)
    text('BEST SCORES',306,14,gold,58,'left')

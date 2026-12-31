@@ -13,8 +13,8 @@ const chapters=[
 ['Phrases and sentences','هَذَا الْكِتَابُ جَدِيدٌ','Build complete sentences from phrases and describe where things are.','This book is new.'],['Describing a noun','الْكِتَابُ الْجَدِيدُ','Learn how one article changes a sentence into a description.','The new book.'],['Possession and conversation','هَذَا أَخِي','Talk about family and belongings, then ask someone where they went.','This is my brother.'],['In it, and what I love','فِيهَا أَخِي','Refer back to a place and ask what someone loves.','My brother is in it.'],['Speaking to and about women','أَيْنَ كِتَابُكِ؟','Address one woman and describe what she did.','Where is your book?'],['These, those and they','هَؤُلَاءِ طُلَّابٌ جُدُدٌ','Recognize plural nouns, describe groups and say where they went.','These are new students.'],['You, we and which one?','أَيْنَ ذَهَبْتُمْ؟','Address a group, describe what you share and ask which one.','Where did you go?'],["Speaking to a group of women","مَنْ أَنْتُنَّ؟ نَحْنُ طَالِبَاتٌ","Ask where a group went and say when they returned.","Who are you? We are female students."],["When a plural takes هي","هَذَا كِتَابٌ. هَذِهِ كُتُبٌ","Connect things and animals to feminine singular words.","This is a book. These are books."],["Reading about people and things","تِلْكَ حَمِيرٌ. هِيَ فِي الْحَدِيقَةِ","Follow clues across descriptions, places and actions.","Those are donkeys. They are in the garden."],["Exactly two · المُثَنَّى","عِنْدِي كِتَابَانِ وَقَلَمَانِ","Introduce a pair, describe it and ask how many.","I have two books and two pens."],["Counting books and days","كِتَابٌ وَاحِدٌ. كِتَابَانِ. ثَلَاثَةُ كُتُبٍ","Build number phrases from one to ten with masculine nouns.","One book. Two books. Three books."],["Counting hours and nights","لِي أُخْتَانِ اثْنَتَانِ","Choose number forms from the gender of the singular noun.","I have two sisters."],["Reading checkpoint","فِي الْفَصْلِ ثَلَاثَةُ طُلَّابٍ. هُمْ مِنْ آسِيَا. بَعْضُهُمْ مِنْ بَاكِسْتَانَ","Read short accounts and check details against the Arabic.","Three students are in the classroom. They are from Asia. Some of them are from Pakistan."],["Words without tanwīn","هَذَا بِلَالٌ. هَذَا أَحْمَدُ","Recognize names, adjectives and plurals with special endings.","This is Bilal. This is Ahmad."],["The genitive and diptotes","مِنْ بِلَالٍ. مِنْ أَحْمَدَ","Read case endings after prepositions, in ownership phrases and after numbers.","From Bilal. From Ahmad."]]
 const faqs=[
 ['Do I need to know the Arabic alphabet?','Yes. udrusu assumes you can read Arabic letters and basic vowel marks. You can start without knowing any grammar. The explanations are in English.'],
-['Which Arabic will I learn?','udrusu follows the grammar sequence of Madina Book 1 with original exercises. You’ll work with written Arabic and see familiar patterns in Qur’an and hadith excerpts. The notes focus on language. For tafsir, consult a qualified teacher.'],
-['What can I try without signing up?','The first set includes an explanation and six exercises. If you create an account in this tab afterwards, your completed set comes with you. All 23 lessons in Book 1 are free.'],
+['Which Arabic will I learn?','Udrusu Foundations teaches Arabic grammar through short readings and exercises. You’ll work with written Arabic and see familiar patterns in Qur’an and hadith excerpts. The notes focus on language. For tafsir, consult a qualified teacher.'],
+['What can I try without signing up?','The first set includes an explanation and six exercises. If you create an account in this tab afterwards, your completed set comes with you. All 23 lessons in Foundations are free.'],
 ['Where is my progress saved?','This edition runs on your computer. Your local account saves progress here, and you can export a backup from your profile. If you used the earlier offline file, export your progress there and choose Import progress in your new account.'],
 ['Can I hide the vowel marks?','Yes. You can choose full harakat, shaddah only or no marks for reading. Exercises keep the vowel clues needed to answer. Arabic, English, questions and answer buttons each have their own size control.']]
 
@@ -24,7 +24,7 @@ $('course').innerHTML=`
 <div role=main id=reader>
 <section class=entrance>
 <div><h1>You can read the Qur’an. Now learn to understand it.</h1>
-<p>Study Arabic through the Madina books, with guided practice and examples from the Qur’an and hadith.</p>
+<p>Study Arabic with Udrusu Foundations, with guided practice and examples from the Qur’an and hadith.</p>
 ${btn(finished?'Save my progress →':'Begin learning →',finished?'auth()':'trial()','go')}
 <a href="#sample">Try a short example ↓</a></div>
 <div class=portal>
@@ -58,7 +58,7 @@ ${btn(finished?'Save my progress →':'Begin learning →',finished?'auth()':'tr
 <div id=verseNote aria-live=polite aria-atomic=true></div></div>
 </section>
 <section class=journey>
-<header><h2>Madina Arabic</h2><p>Book 1 &nbsp; / &nbsp; 23 lessons</p></header><div class=contents>
+<header><h2>Udrusu Arabic</h2><p>Foundations &nbsp; / &nbsp; 23 lessons</p></header><div class=contents>
 ${[['01–08','Build a sentence','Start with “this” and “that”. Learn how two letters turn a sentence into a phrase.'],['09–16','Follow a conversation','See how endings change when you speak to a friend, a sister or a group.'],['17–23','Read a passage','Work out who did what, count objects and follow a story across several sentences.']].map(([n,t,p])=>'<div><small>'+n+'</small><h3>'+t+'</h3><p>'+p+'</p></div>').join('')}
 <a href="#curriculum">Explore all 23 lessons →</a></div></section>
 <section id=plan><div><h2>What brings you to Arabic?</h2><p>Choose a focus for your study plan. You can change it as you learn.</p></div><div>
@@ -69,7 +69,7 @@ ${btn(finished?'Save my progress →':'Create a free account →','auth()','go')
 <div id=questions class=split><div><h2>Common questions</h2></div><div>${faqs.map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')}</div></div>
 
 </div>
-<div id=library hidden><a href="#">← Back to the introduction</a><div id=bookMap class=split><div><small>Madina · Book 1</small><h2>All 23 lessons</h2><p>92 practice sets · 552 exercises</p><p>Each lesson builds on the last. Six checkpoints bring familiar words together in new ways, with a final review after Lesson 23.</p>${btn(finished?'Repeat the first set':'Start Lesson 1','trial()','outlineBtn')}</div>
+<div id=library hidden><a href="#">← Back to the introduction</a><div id=bookMap class=split><div><small>Udrusu Foundations</small><h2>All 23 lessons</h2><p>92 practice sets · 552 exercises</p><p>Each lesson builds on the last. Six checkpoints bring familiar words together in new ways, with a final review after Lesson 23.</p>${btn(finished?'Repeat the first set':'Start Lesson 1','trial()','outlineBtn')}</div>
 <div>${chapters.map(([name,ar,p,en],i)=>'<details name="courseMap"><summary><span>'+String(i+1).padStart(2,'0')+'</span>'+name+'</summary><p>'+p+'</p><div class=miniExample><bdi lang=ar>'+ar+'</bdi>'+en+'</div></details>').join('')}</div></div>
 </div>
 ${publicPricing()}

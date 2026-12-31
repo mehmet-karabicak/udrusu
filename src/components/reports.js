@@ -60,7 +60,7 @@ async function reportPDF(n,index){
  ctx.fillStyle=ink;ctx.fillRect(0,0,595,100)
  ctx.drawImage(stamp,41,30,40,40)
  text('udrusu',88,62,34,gold,'Newsreader, Georgia')
- text('MADINA BOOK 1   /   CHECKPOINT '+n,551,55,11,'#fffbee','Arial','right')
+ text('UDRUSU FOUNDATIONS   /   CHECKPOINT '+n,551,55,11,'#fffbee','Arial','right')
  text('REPORT CARD',44,149,11,muted)
  text(checkpoints[n-1].title,44,195,33,ink,'Newsreader, Georgia')
  text(acct.learnerName,44,225,15,ink,'Arial','left',360)
@@ -118,8 +118,8 @@ function reportCard(n,index){
   const earned=questions.filter(i=>marks[i]).length
   return '<tr><th scope=row><small>Lesson '+(unit+1)+'</small><br>'+esc(outlines[unit][0])+'</th><td>'+questions.map(i=>'<span class="cpDot '+(marks[i]?'hit':'miss')+'" aria-hidden=true>'+(marks[i]?'✓':'×')+'</span>').join('')+'</td><td>'+earned+' / '+questions.length+'</td></tr>'
  }).join('')
- const message=passedNow?(n===6?'You’ve completed Madina Book 1.':'You can continue to Lesson '+(checkpoints[n-1].end/4+1)+'.'):'You need '+(16-right)+' more correct '+(right===15?'answer':'answers')+' to pass.'
- panel('Checkpoint '+n+' · Results','<article class=cpCard><small>Book 1 · Checkpoint '+n+' · Report card</small><div class=cpByline>'+esc(acct.learnerName)+'　 ·　 '+reportDate(r)+'</div><h1>'+checkpoints[n-1].title+'</h1><div class=cpScore><div><strong>'+right+' / 20</strong>　'+right*5+'%</div><b>'+(passedNow?'Passed':'Try again')+'</b></div><p>'+message+'</p><table><thead><tr><th>Lesson</th><th>Answers</th><th>Score</th></tr></thead><tbody>'+rows+'</tbody></table><p>Attempt '+(c.tries-list.length+index+1)+' · Best '+c.best+'/20 · Pass 16/20</p></article><div class=cpActions>'+button('Share PDF','shareReport('+n+','+index+')','go')+(practice?button('Practise mistakes','repair('+n+')'):'')+(n===6&&graduated()?button('Book 1 record','graduation()'):'')+button('Checkpoint details','take('+n+')')+'</div>',true)
+ const message=passedNow?(checkpoints[n-1].end===course.length?'You’ve completed Part '+roman[n]+'.':n===1?'You’ve completed the first part of Foundations.':'You can continue to Lesson '+(checkpoints[n-1].end/4+1)+'.'):'You need '+(16-right)+' more correct '+(right===15?'answer':'answers')+' to pass.'
+ panel('Checkpoint '+n+' · Results','<article class=cpCard><small>Foundations · Checkpoint '+n+' · Report card</small><div class=cpByline>'+esc(acct.learnerName)+'　 ·　 '+reportDate(r)+'</div><h1>'+checkpoints[n-1].title+'</h1><div class=cpScore><div><strong>'+right+' / 20</strong>　'+right*5+'%</div><b>'+(passedNow?'Passed':'Try again')+'</b></div><p>'+message+'</p><table><thead><tr><th>Lesson</th><th>Answers</th><th>Score</th></tr></thead><tbody>'+rows+'</tbody></table><p>Attempt '+(c.tries-list.length+index+1)+' · Best '+c.best+'/20 · Pass 16/20</p></article><div class=cpActions>'+button('Share PDF','shareReport('+n+','+index+')','go')+(practice?button('Practise mistakes','repair('+n+')'):'')+(n===6&&graduated()?button('View completion record','graduation()'):'')+button('Checkpoint details','take('+n+')')+'</div>',true)
 }
 
 

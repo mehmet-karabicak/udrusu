@@ -90,3 +90,9 @@
  #topics .lessonSegments{gap:2px}
  #topics .lessonSegments i{width:8px}
 }
+
+#syllabus .module .count{display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums;flex:none}
+#syllabus .count .lessonStamp{display:grid;margin:0}
+#syllabus .lessonSegments{display:flex;gap:3px}
+#syllabus .lessonSegments i{width:9px;height:3px;border-radius:2px;background:#f7d386;opacity:.25}
+#syllabus .lessonSegments .filled{opacity:1}
