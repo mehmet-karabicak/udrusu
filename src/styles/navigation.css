@@ -26,7 +26,12 @@
  #front:not(.visitor) nav #dashLinks :is(a,button):not(.go){background:transparent;color:inherit}
  #front:not(.visitor) nav #dashLinks :is(a,button):not(.go):is(:hover,:focus-visible){background:var(--menu-hover,#edf1e9)}
  #front:not(.visitor) nav #dashLinks button.go{justify-content:center;margin:4px 0 10px}
- #front:not(.visitor) nav #dashLinks #member{border-top:1px solid var(--rule);border-radius:0}
+ #front:not(.visitor) #dashToggle[aria-expanded=true]+#dashLinks :is(a,button):not(.go){
+  background:transparent!important;color:inherit!important;box-shadow:none
+ }
+ #front:not(.visitor) #dashToggle[aria-expanded=true]+#dashLinks :is(a,button):not(.go):is(:hover,:focus-visible){
+  background:var(--menu-hover,var(--nav-hover,#ebe6ec))!important
+ }
  #front #dashLinks #member:after{content:'Profile ↗';margin-left:auto;padding-left:12px;font-weight:400;white-space:nowrap}
 }
 @media(max-width:530px){
