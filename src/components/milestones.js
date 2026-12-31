@@ -11,7 +11,7 @@ function courseMap(side=false){
   const done=course.slice(start,end).filter((_,j)=>saved[start+j]).length
   const range=end-start===4?'Lesson '+end/4:'Lessons '+(start/4+1)+'–'+end/4
   const heading=side?'<div class=mapLabel>'+roman[n]+' · '+divisions[i]+'</div>':
-   '<div class="mapHeading '+(passed(n)?'earned':'')+'">'+courseSeal()+'<div><small>Part '+roman[n]+' · '+range+'</small><h3>'+divisions[i]+'</h3></div><div class=mapCount>'+(passed(n)?'✓ Passed':done+' / '+(end-start)+' sets')+'</div></div>'
+   '<div class="mapHeading '+(passed(n)?'earned':'')+'"><span class=partNumeral aria-hidden=true>'+roman[n]+'</span><div><small><span class=mapReader>Part '+roman[n]+' · </span>'+range+'</small><h3>'+divisions[i]+'</h3></div><div class=mapCount>'+(passed(n)?'✓ Passed':done+' / '+(end-start)+' sets')+'</div></div>'
   const rows=outlines.slice(start/4,end/4).map((_,k)=>outline(start/4+k,side)).join('')
   if(side)return '<details class="coursePart"'+(rows.includes('class="current"')?' open':'')+'><summary class="mapLabel">'+roman[n]+' · '+divisions[i]+'</summary>'+rows+'</details>'
   return heading+rows+(checkpoints[i]?checkpoint(n):'')

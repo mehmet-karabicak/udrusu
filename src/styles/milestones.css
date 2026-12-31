@@ -70,3 +70,23 @@
  .courseCheckpoint .cpCopy strong{font-size:22px}
  .courseCheckpoint .cpCopy>span{font-size:14px}
 }
+
+/* Dashboard course outline */
+#topics .mapHeading{--part-gold:#a37a39}
+.night #topics .mapHeading{--part-gold:#d9b77c}
+#front #topics .mapHeading .partNumeral{display:grid;place-items:center;min-width:1.25em;padding:.1em .28em 0 0;border-right:1px solid var(--rule);font:400 48px/1 var(--ui-heading);color:var(--part-gold)!important}
+#topics .mapHeading h3{font:500 clamp(23px,2vw,31px)/1.15 var(--ui-heading);margin:6px 0 0}
+#topics .mapReader{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+#topics .module .count{display:flex;align-items:center;gap:13px;font-variant-numeric:tabular-nums;flex:none}
+#topics .lessonSegments{display:flex;gap:4px;color:#a57422}
+.night #topics .lessonSegments{color:#edc882!important}
+#topics .lessonSegments i{width:17px;height:4px;background:currentColor;opacity:.23;border-radius:2px}
+#topics .lessonSegments .filled{opacity:1}
+#topics .module .count .lessonStamp{display:grid;margin:0}
+#topics .module summary:after{flex:none}
+@media(max-width:600px){
+ #front #topics .mapHeading .partNumeral{grid-row:span 2;font-size:36px}
+ #topics .module .count{gap:7px}
+ #topics .lessonSegments{gap:2px}
+ #topics .lessonSegments i{width:8px}
+}

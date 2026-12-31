@@ -44,6 +44,8 @@ if(!acct.active){shell('<small>Free lesson complete</small><h1>Your first Arabic
 let next=H.path()
 shell('<small>'+ (next===-7?'Book 1 complete':'Set complete')+'</small><h1>'+course[lesson][0]+'</h1><div class=studytext>You solved all six exercises. '+score+' of 6 were correct on the first try.</div><p>'+message+'</p>'+'<button onclick="H.note('+lesson+')">Grammar note</button>'+btn('View vocabulary bank','bank('+lesson+')')+'<button onclick="H.journal()">My notebook</button><details><summary>Review the rule</summary>'+notes()+'</details><footer>'+btn('Repeat set','begin('+lesson+')')+(next===-7?btn('Back to course →','home()','go'):next<0?'<button class=go onclick="H.resume()">Checkpoint '+(-next)+' →</button>':btn('Set '+num(next)+' →','begin('+next+')','go'))+'</footer>')
 if(firstClear){
+ const completedLesson=Math.floor(lesson/4)
+ if([0,1,2,3].every(i=>saved[completedLesson*4+i]))pendingDashboardStamps.set(completedLesson,null)
  const stamp=el('syllabus').querySelector('.lessonStamp[data-lesson="'+Math.floor(lesson/4)+'"]')
  if(stamp?.style.getPropertyValue('--filled')==='100%')stamp.classList.add('justEarned')
 }
