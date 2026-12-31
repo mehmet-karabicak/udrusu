@@ -37,7 +37,7 @@ export const sixPhrases={
   "بَيْتُ الطَّالِبِ كَبِيرٌ": "/audio/sentences/lesson06-10.mp3",
   "بَابُ الْبَيْتِ مُغْلَقٌ": "/audio/sentences/lesson06-11.mp3",
   "بَابُ الْغُرْفَةِ مَفْتُوحٌ": "/audio/sentences/lesson06-12.mp3",
-  "مِفْتَاحُ بَابِ الْبَيْتِ عَلَى الْمَكْتَبِ": "/audio/sentences/lesson06-13.mp3",
+  "مِفْتَاحُ بَابِ الْبَيْتِ عَلَى الْمَكْتَبِ": "/audio/foundations/house-key.mp3",
   "مِفْتَاحُ بَابِ الْغُرْفَةِ فِي حَقِيبَةِ الطَّالِبِ": "/audio/sentences/lesson06-14.mp3",
   "مِفْتَاحُ بَابِ الْبَيْتِ": "/audio/sentences/lesson06-15.mp3",
   "فِي حَقِيبَةِ الطَّالِبِ": "/audio/sentences/lesson06-16.mp3",

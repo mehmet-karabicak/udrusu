@@ -60,6 +60,12 @@ el('afbody').querySelectorAll('button').forEach((b,j)=>{let n=Math.floor(j/2),id
 function option(i){
  if(locked)return
  const t=run[pos],given=(t.options||t.choices.map(j=>words[j].en))[i]
+ if(!test){
+  const options=t.options||t.choices.map(j=>words[j].en)
+  el('afbody').querySelectorAll('.afrow').forEach((b,j)=>{
+   if(options[j]===t.b||j===i)b.dataset.verdict=options[j]===t.b?'right':'wrong'
+  })
+ }
  if(!test&&!practiceTest)el('afbody').querySelectorAll('.afrow')[i]?.classList.add('practicePick')
  const meaning=t.choices&&!t.options?words[t.choices[i]].ar:null
  grade(given===t.b,meaning?'“'+esc(given)+'” corresponds to <bdi>'+meaning+'</bdi>.':explainChoice(given,t.b))
@@ -75,7 +81,8 @@ if(t.kind==='tiles'||t.kind==='transform'){
 if(t.kind==='vocal')return grade(e.value.trim().normalize()===t.b.normalize(),explainChoice(e.value,t.b))
 if(t.kind==='match'&&matchMap.filter(x=>x!==undefined).length===matchOrder.length)return grade(matchMap.every((n,i)=>matchOrder[n]===i))
 if(!e||!e.value.trim()){el('outAF').textContent=t.kind==='fix'?'Type the corrected sentence in the answer box first.':'Complete the task above before checking.';if(e)e.focus();return}
-grade(arabicAnswer(e.value,t.b),explainChoice(e.value,t.b))
+const model=t.alternatives?.find(a=>arabicAnswer(e.value,a))||t.b
+ grade(arabicAnswer(e.value,model),explainChoice(e.value,model))
 }
 function solution(t){return t.kind==='vowel'?arabic(t.a+t.b):t.kind==='match'?t.a.split('|').map((x,i)=>'<p>'+x+' — '+t.b.split('|')[i]+'</p>').join(''):arabic(t.b)}
 function grade(ok,diagnosis=''){

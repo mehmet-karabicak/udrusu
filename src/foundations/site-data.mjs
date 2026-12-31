@@ -1,3 +1,7 @@
+import {sixteenClips} from './lesson-sixteen-audio.mjs'
+import {fifteenWords,fifteenPhrases} from './lesson-fifteen-audio.mjs'
+import {fourteenWords,fourteenPhrases} from './lesson-fourteen-audio.mjs'
+import {thirteenWords,thirteenPhrases} from './lesson-thirteen-audio.mjs'
 import {twelveWords,twelvePhrases} from './lesson-twelve-audio.mjs'
 import {elevenWords,elevenPhrases} from './lesson-eleven-audio.mjs'
 import {tenWords,tenPhrases} from './lesson-ten-audio.mjs'
@@ -60,11 +64,48 @@ pitfalls.push(
 )
 pitfalls.push('Both men and women use ـتُ for “I” and ـنَا for “we”.','Compare جَلَسَتْ with جَلَسْتَ. The sukūn moves from the ت to the س.','In فَتَحَتِ الْبَابَ the connecting kasrah does not change “she” to “you”.','Inside a quotation, ـتُ refers to whoever is speaking. The kasrah before the speaker’s yāʾ in حَقِيبَتِي does not tell you the noun’s case.')
 pitfalls.push('وَ alone does not establish which action happened first.','The fatḥah on مِنَ links it to the article. The following noun is still majrūr.','The first name mentioned need not be the first to arrive.','Bilal narrates the journey. In قَبْلِي the speaker’s yāʾ means “me”.')
+pitfalls.push('The middle vowel differs in يَكْتُبُ, يَفْتَحُ and يَجْلِسُ. Learn each present form with its past form.','تَكْتُبُ can refer to a male listener or to a female being discussed. Address one female with تَكْتُبِينَ.','The same present verb can describe a habit or an action in progress. Look for the time expression.','الْيَوْمَ can accompany a completed action. In the story, Ahmad has already opened the bakery.')
+import {plurals} from './noun-pairs.mjs'
+pitfalls.push('The sound masculine plural ends in ـُونَ as a subject and ـِينَ as a direct object.','طُلَّابٌ is the broken plural of طَالِبٌ. The plural of طَالِبَةٌ is طَالِبَاتٌ.','Both طُلَّابٌ and كُتُبٌ are broken plurals. Only the books take feminine singular agreement.','In كُتُبُ الْأَبِ كَثِيرَةٌ the description refers to the books, not their owner.')
+pitfalls.push('Use مَنْ for a person and مَا or مَاذَا for a thing.','Write هَلْ separately. Attach أَ to the following word.','Negative لَا leaves the final ḍammah of أَشْرَبُ unchanged.','In أَتَشْرَبُ the hamzah asks a question. In أَشْرَبُ it marks the speaker.')
+pitfalls.push('The kasrah in اِفْتَحِ الْبَابَ links the command to the article. In isolation the command is اِفْتَحْ.','A request addressed to Allah is a supplication.','The sukūn in سَاعَدْنَا marks “we helped”. The fatḥah in سَاعَدَنَا gives “he helped us”.','The pronoun in فَفَتَحَهُ refers to the door of Salim’s house.')
+const commandForms={"فَتَحَ":["يَفْتَحُ","اِفْتَحْ"],"كَتَبَ":["يَكْتُبُ","اُكْتُبْ"],"جَلَسَ":["يَجْلِسُ","اِجْلِسْ"],"قَرَأَ":["يَقْرَأُ","اِقْرَأْ"],"دَخَلَ":["يَدْخُلُ","اُدْخُلْ"],"غَفَرَ":["يَغْفِرُ","اِغْفِرْ"],"رَحِمَ":["يَرْحَمُ","اِرْحَمْ"],"هَدَى":["يَهْدِي","اِهْدِ"],"حَمَلَ":["يَحْمِلُ","اِحْمِلْ"],"عَرَفَ":["يَعْرِفُ","اِعْرِفْ"],"شَكَرَ":["يَشْكُرُ","اُشْكُرْ"],"طَرَقَ":["يَطْرُقُ","اُطْرُقْ"],"قَدَّمَ":["يُقَدِّمُ","قَدِّمْ"]}
+const verbPairs=Object.fromEntries(`سَكَنَ يَسْكُنُ
+رَتَّبَ يُرَتِّبُ
+ذَهَبَ يَذْهَبُ
+جَلَسَ يَجْلِسُ
+دَخَلَ يَدْخُلُ
+وَصَلَ يَصِلُ
+فَتَحَ يَفْتَحُ
+قَرَأَ يَقْرَأُ
+سَاعَدَ يُسَاعِدُ
+نَادَى يُنَادِي
+حَمَلَ يَحْمِلُ
+وَضَعَ يَضَعُ
+لَبِثَ يَلْبَثُ
+نَسِيَ يَنْسَى
+قَالَ يَقُولُ
+خَرَجَ يَخْرُجُ
+رَجَعَ يَرْجِعُ
+شَرِبَ يَشْرَبُ
+مَشَى يَمْشِي
+مَرَّ يَمُرُّ
+اِشْتَرَى يَشْتَرِي
+صَلَّى يُصَلِّي
+كَتَبَ يَكْتُبُ
+أَكَلَ يَأْكُلُ
+خَبَزَ يَخْبِزُ
+أَصْلَحَ يُصْلِحُ
+تَعَطَّلَ يَتَعَطَّلُ`.split('\n').map(row=>row.split(' ')))
 const clips={'ذَهَبَ':'04/word-54','جَلَسَ':'08/word-99','مُعَلِّمٌ':'01/word-13','ذَهَبَتْ':'12/word-159','جَلَسَتْ':'12/word-164','فَصْلٌ':'21/word-286','كُرْسِيٌّ':'03/word-26','كِتَابُ مَنْ':'05/word-61','أَنَا':'04/word-46','أَنْتَ':'04/word-47','هَذَا':'01/word-01','ذَلِكَ':'02/word-15','هَذِهِ':'06/word-66','تِلْكَ':'07/word-76','كِتَابِي':'10/word-113','كِتَابُكَ':'10/word-114','أَخٌ':'10/word-118','أَنْتِ':'12/word-152','كِتَابُكِ':'12/word-155','مَنْ':'01/word-11','هُوَ':'04/word-42','هِيَ':'04/word-43','طَالِبَةٌ':'04/word-44','طَالِبٌ':'01/word-12','مِفْتَاحٌ':'01/word-04','بَيْتٌ':'02/word-16','فِي':'04/word-37','عَلَى':'04/word-38','مَكْتَبٌ':'04/word-39','حَقِيبَةٌ':'04/word-40','أَيْنَ':'04/word-41','يَدٌ':'06/word-71','حَمْزَةُ':'10/word-135','جَدِيدَةٌ':'09/word-101','كَبِيرٌ':'03/word-30','وَاسِعٌ':'21/word-288','قَلَمٌ':'01/word-03','جَدِيدٌ':'03/word-29','بَابٌ':'01/word-06','مَفْتُوحٌ':'03/word-27','مُغْلَقٌ':'03/word-28','كِتَابٌ':'01/word-02','الْكِتَابُ':'03/word-25','نَجْمٌ':'03/word-34','وَالشَّمْسُ':'03/word-36'}
 const words=[]
 for(const [set,s] of sets.entries())for(const [ar,en] of s.words){
- if(words.some(w=>w.ar===ar))continue
- const group=set>=44?(/^(he |I |we )/.test(en)?'Verbs':/^(then|from|to or|before|after|a conjunction)/.test(en)?'Grammar':'Nouns'):set>=40?(/^(I |we |you |she |he )/.test(en)?'Verbs':/notebook|page|his bag/.test(en)?'Nouns':en==='we'?'Pronouns':/yes|together/.test(en)?'Phrases':'Grammar'):set>=36?(/^he /.test(en)?'Verbs':/heavy|difficult/.test(en)?'Descriptions':en==='a lesson'?'Nouns':/as object/.test(en)?'People':'Grammar'):set>=32?(/^(he|she) /.test(en)?'Verbs':en==='a teacher'?'People':/chair|classroom/.test(en)?'Nouns':'Grammar'):set>=28?(
+ const existing=words.find(w=>w.ar===ar)
+ if(existing){
+  if(set>=56&&set<64)(existing.reviewSets??=[]).push(set)
+  continue
+ }
+ const group=set>=60&&/^(here|there|only|how)$/.test(en)?"Phrases":set>=56&&/^(who|what|question|yes or no)/.test(en)?"Questions":set>=56&&/^(yes$|no$|also|for him|at the door)/.test(en)?"Phrases":set>=56&&/^(negative particle|with$)/.test(en)?"Grammar":set>=52&&/^(fast|beautiful|many|different|clean|organised)$/.test(en)?'Descriptions':set>=48?(/^(he |it |I |we |you )/.test(en)?'Verbs':/^(every|always|sometimes|now|today|yesterday|as usual)/.test(en)?'Time expressions':'Nouns'):set>=44?(/^(he |I |we )/.test(en)?'Verbs':/^(then|from|to or|before|after|a conjunction)/.test(en)?'Grammar':'Nouns'):set>=40?(/^(I |we |you |she |he )/.test(en)?'Verbs':/notebook|page|his bag/.test(en)?'Nouns':en==='we'?'Pronouns':/yes|together/.test(en)?'Phrases':'Grammar'):set>=36?(/^he /.test(en)?'Verbs':/heavy|difficult/.test(en)?'Descriptions':en==='a lesson'?'Nouns':/as object/.test(en)?'People':'Grammar'):set>=32?(/^(he|she) /.test(en)?'Verbs':en==='a teacher'?'People':/chair|classroom/.test(en)?'Nouns':'Grammar'):set>=28?(
   /^(I$|you )/.test(en)?'Pronouns':/^(this|that) /.test(en)?'Pointing':
   /speaker|demonstrative/.test(en)?'Grammar':en==='Khalid'?'Names':en==='a brother'?'People':/^(who|whose book)$/.test(en)?'Questions':'Phrases'
  ):set>=24?(
@@ -72,11 +113,14 @@ for(const [set,s] of sets.entries())for(const [ar,en] of s.words){
   en.includes('student')?'People':en.startsWith('hardworking')?'Descriptions':
   /^(he or|she or)/.test(en)?'Pronouns':'Phrases'
  ):set>=20?(/link between|iḍāfah/.test(en)?'Grammar':ar==='طَالِبٌ'?'People':ar.includes(' ')?'Phrases':'Nouns'):ar==='أَيْنَ'?'Questions':['فِي','عَلَى'].includes(ar)?'Prepositions':/genitive|preposition/.test(en)?'Grammar':/desk|bag|vessel|house|room|escape/.test(en)?'Nouns':/^وَ(?!اس)/.test(ar)?'Connectors':/^(masculine|feminine)$|topic|news|noun being described|adjective/.test(en)?'Grammar':/hand|Hamzah|lamp|\bpen\b|garden|book|moon|door|star|sun|window|courtyard/.test(en)?'Nouns':'Descriptions'
- words.push({ar,en,group,set,unit:s.lesson-1,clip:clips[ar]?'/audio/lesson-'+clips[ar]+'.mp3':null})
+ const present=commandForms[ar]?.[0]||(ar==='مَرَّ بِـ'?'يَمُرُّ بِـ':verbPairs[ar])
+ const past=Object.keys(verbPairs).find(k=>verbPairs[k]===ar)
+ const singular=plurals[ar.normalize()]?ar:Object.keys(plurals).find(k=>plurals[k].normalize()===ar.normalize())
+ words.push({ar,en,group,...(singular?{singular,plural:plurals[singular.normalize()]}:{}),...(present||past?{past:past||ar,present:present||ar,imperative:commandForms[past||ar]?.[1]}:{}),set,unit:s.lesson-1,clip:clips[ar]?'/audio/lesson-'+clips[ar]+'.mp3':null})
 }
 function exercise(q,n){
  const {kind,prompt,answer,why,options,pairs}=q
- if(kind==='tiles')return ['build','Translate into Arabic',prompt,answer,null,why,options.slice(answer.split(' ').length)]
+ if(kind==='tiles')return ['build','Translate into Arabic',prompt,answer,null,why,options.slice(answer.split(' ').length),null,q.alternatives]
  if(kind==='word')return ['pick','Find the word',prompt,options.join(' '),[options.indexOf(answer)],why]
  if(kind==='match')return ['match',q.target==='pronunciation'?'Match the pronunciations':'Match the meanings',prompt,pairs.map(p=>p[0]).join('|'),pairs.map(p=>p[1]),why]
  const choices=options.slice(1)
@@ -88,7 +132,7 @@ function exercise(q,n){
 const added=['الْكِتَابُ','الْمِصْبَاحُ','قَلَمٌ','الْقَلَمُ','جَدِيدٌ','الْجَدِيدُ','الْحَدِيقَةُ','مَنْعُوتٌ','نَعْتٌ','يَدٌ','حَمْزَةُ','مُذَكَّرٌ','مُؤَنَّثٌ','نَافِذَةٌ','جَدِيدَةٌ','كَبِيرٌ','كَبِيرَةٌ','الْمَفْتُوحَةُ','الْمُغْلَقَةُ']
 const order=c=>['وَاسِعٌ','وَاسِعَةٌ','مَفْتُوحَةٌ','مُغْلَقَةٌ','ظَاهِرَةٌ'].indexOf(c.ar)
 words.sort((a,b)=>Number(a.set>=16)-Number(b.set>=16)||(a.set===13&&b.set===13&&order(a)>=0&&order(b)>=0?order(a)-order(b):added.indexOf(a.ar)-added.indexOf(b.ar)))
-const firstClips={...{"ظَاهِرٌ":"vocab-1","الْبَابُ":"vocab-2","الشَّمْسُ":"vocab-3","وَ":"vocab-4","وَالْقَمَرُ":"vocab-5","وَالنَّجْمُ":"vocab-6","الْمُنِيرُ":"vocab-7","الْمَفْتُوحُ":"vocab-8","الْمُغْلَقُ":"vocab-9","الْفِنَاءُ":"vocab-10","النَّافِذَةُ":"vocab-11","وَاسِعَةٌ":"vocab-12","مَفْتُوحَةٌ":"vocab-13","مُغْلَقَةٌ":"vocab-14","ظَاهِرَةٌ":"vocab-15","وَمَفْتُوحٌ":"vocab-16","وَمَفْتُوحَةٌ":"vocab-17","وَمُغْلَقَةٌ":"vocab-18","الْوَاسِعُ":"vocab-19","الْوَاسِعَةُ":"vocab-20","الْقَلَمُ":"vocab-21","الْجَدِيدُ":"vocab-22","الْحَدِيقَةُ":"vocab-23","مَنْعُوتٌ":"vocab-24","نَعْتٌ":"vocab-25","مُذَكَّرٌ":"vocab-26","مُؤَنَّثٌ":"vocab-27","نَافِذَةٌ":"vocab-28","كَبِيرَةٌ":"vocab-29","الْمَفْتُوحَةُ":"vocab-30","الْمُغْلَقَةُ":"vocab-31","زُجَاجَةٌ":"vocab-32","الْبَيْتُ":"vocab-33","الْمَفَرُّ":"vocab-34","غُرْفَةٌ":"vocab-35","قَدِيمٌ":"vocab-36","صَغِيرٌ":"vocab-37","جَنَّةٌ":"vocab-38","عَالِيَةٌ":"vocab-40"},'أَحَدٌ':'ahad','مُبْتَدَأٌ':'mubtada','خَبَرٌ':'khabar','الْقَمَرُ':'moon','النَّجْمُ':'star','مُنِيرٌ':'bright','مَحْجُوبٌ':'hidden','اللَّهُ':'allah'}
+const firstClips={'الْمِصْبَاحُ':'lamp','مَرْيَمُ':'maryam',...{"ظَاهِرٌ":"vocab-1","الْبَابُ":"vocab-2","الشَّمْسُ":"vocab-3","وَ":"vocab-4","وَالْقَمَرُ":"vocab-5","وَالنَّجْمُ":"vocab-6","الْمُنِيرُ":"vocab-7","الْمَفْتُوحُ":"vocab-8","الْمُغْلَقُ":"vocab-9","الْفِنَاءُ":"vocab-10","النَّافِذَةُ":"vocab-11","وَاسِعَةٌ":"vocab-12","مَفْتُوحَةٌ":"vocab-13","مُغْلَقَةٌ":"vocab-14","ظَاهِرَةٌ":"vocab-15","وَمَفْتُوحٌ":"vocab-16","وَمَفْتُوحَةٌ":"vocab-17","وَمُغْلَقَةٌ":"vocab-18","الْوَاسِعُ":"vocab-19","الْوَاسِعَةُ":"vocab-20","الْقَلَمُ":"vocab-21","الْجَدِيدُ":"vocab-22","الْحَدِيقَةُ":"vocab-23","مَنْعُوتٌ":"vocab-24","نَعْتٌ":"vocab-25","مُذَكَّرٌ":"vocab-26","مُؤَنَّثٌ":"vocab-27","نَافِذَةٌ":"vocab-28","كَبِيرَةٌ":"vocab-29","الْمَفْتُوحَةُ":"vocab-30","الْمُغْلَقَةُ":"vocab-31","زُجَاجَةٌ":"vocab-32","الْبَيْتُ":"vocab-33","الْمَفَرُّ":"vocab-34","غُرْفَةٌ":"vocab-35","قَدِيمٌ":"vocab-36","صَغِيرٌ":"vocab-37","جَنَّةٌ":"vocab-38","عَالِيَةٌ":"vocab-40"},'أَحَدٌ':'ahad','مُبْتَدَأٌ':'mubtada','خَبَرٌ':'khabar','الْقَمَرُ':'moon','النَّجْمُ':'star','مُنِيرٌ':'bright','مَحْجُوبٌ':'hidden','اللَّهُ':'allah'}
 // Preserve saved review indexes for the two original supplementary cards.
 words.splice(words.filter(w=>w.set<20).length,0,
  {ar:'اللَّهُ',en:'Allah',set:0,unit:0,group:'Names'},
@@ -101,7 +145,7 @@ for(const word of words){
 for(const word of words)if(firstClips[word.ar])word.clip='/audio/foundations/'+firstClips[word.ar]+'.mp3'
 for(const word of words){
  const key=word.ar.normalize()
- word.clip=twelveWords[key]||twelvePhrases[key]||elevenWords[key]||elevenPhrases[key]||tenWords[key]||tenPhrases[key]||nineWords[key]||ninePhrases[key]||eightWords[key]||eightPhrases[key]||sixWords[key]||sevenWords[key]||sixPhrases[key]||sevenPhrases[key]||word.clip
+ word.clip=(word.set>=60&&sixteenClips[key])||(word.set>=56&&fifteenWords[key])||(word.set>=52&&(fourteenWords[key]||fourteenPhrases[key]))||thirteenWords[key]||thirteenPhrases[key]||twelveWords[key]||twelvePhrases[key]||elevenWords[key]||elevenPhrases[key]||tenWords[key]||tenPhrases[key]||nineWords[key]||ninePhrases[key]||eightWords[key]||eightPhrases[key]||sixWords[key]||sevenWords[key]||sixPhrases[key]||sevenPhrases[key]||word.clip||fifteenWords[key]
 }
 const guides=sets.map((s,i)=>[lessons[s.lesson-1].title,s.title,null,null,pitfalls[i]])
 const course=sets.map((s,i)=>[s.title,s.intro,s.intro,s.example,s.translation,s.rule,s.questions.map((q,k)=>exercise(q,i*6+k))])
@@ -119,7 +163,7 @@ const later={
  label:'In Set 7, وَ meant “and”. Here it introduces an oath and means “by”. It gives الْكِتَابِ a final kasrah, the short “i” vowel, and الْمُبِينِ takes the same ending. We’ll study this use of وَ when we cover oaths.',
  news:'You might recognise the letters ال in الصَّلَاةُ but hear a doubled ṣ instead of an l. Set 6 explains that sound. In Set 7, you’ll see how وَ joins this part of the hadith to what came before it.',
  gender:'In وَالشَّمْسِ, the first وَ means “by” and introduces an oath. In وَضُحَاهَا, the second وَ means “and” and joins the sun to its brightness. We’ll study oaths later. Lesson 7 will cover pronoun endings like هَا (“its”).',
- agreement:'Both words end in the sound “in” here. In Lesson 5, you’ll learn how فِي affects the ending of the noun that follows it. The description follows that change too.'
+ agreement:'Both words are written with two kasrahs (kasratayn). The adjective matches the noun in case. In Lesson 5, you’ll learn how فِي affects the ending of the noun that follows it.'
 }
 const extracts=sets.map(({source,id})=>{
  if(!source)return null
@@ -135,7 +179,13 @@ const checkpoints=foundations.parts.flatMap(({lessons,assessment:a})=>{
  return a?[{end,title:a.title,pass:a.pass,size:a.questions.length}]:[]
 })
 const divisions=foundations.parts.map(p=>p.title)
-export const data={tutorExamples:sets.map(s=>examples[s.id]),course,words,outlines,guides,topics,extracts,meanings,links,assessment,checkpoints,divisions}
+const companionCitations={
+ 17:{label:'Qur’an 17:4 · Excerpt',url:'https://quran.com/17/4',ar:'فِي الْكِتَابِ',body:'In the Book.'},
+ 30:{label:'Al-Baqarah · Qur’an 2:2 · Excerpt',url:'https://quran.com/2/2',ar:'ذَٰلِكَ الْكِتَابُ',body:'That is the Book.'},
+ 48:{first:true,label:'Qur’an 28:21 · Excerpt',url:'https://quran.com/28/21',ar:'فَخَرَجَ مِنْهَا',body:'So he went out of the city.'},
+ 61:{first:true,label:'Qur’an 1:6',url:'https://quran.com/1/6',ar:'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ',body:'Guide us along the straight path.'}
+}
+export const data={companionCitations,tutorExamples:sets.map(s=>examples[s.id]),course,words,outlines,guides,topics,extracts,meanings,links,assessment,checkpoints,divisions}
 export const id=foundations.id
 
 

@@ -38,7 +38,9 @@ test('origin, registration, sync conflict, profile, logout and login',async()=>{
  await call('profile',{id,name:'Student',settings:{...settings,palette:'blue'}},403)
  await call('profile',{id,name:'Test',settings:{...settings,vowels:'adaptive'}},403)
  await call('access',{id,feature:'exports'},403)
- await call('access',{id,feature:'reading',index:2})
+ assert.equal((await call('load',{})).user.library,null)
+ await call('access',{id,feature:'reading',index:0},403)
+ await call('access',{id,feature:'reading',index:2},403)
  await call('access',{id,feature:'reading',index:3},403)
  const journal=Object.fromEntries(Array.from({length:11},(_,i)=>[i+'-rule',{note:'',highlight:''}]))
  await call('sync',{id,rev:1,progress:{halaStudy2:JSON.stringify({journal})}},403)
@@ -59,6 +61,18 @@ test('origin, registration, sync conflict, profile, logout and login',async()=>{
  assert.equal(login.user.settings.palette,'blue')
  assert.equal(login.user.settings.vowels,'adaptive')
  assert.equal(login.user.settings.language,'Urdu')
+ await call('access',{id,feature:'reading',index:0})
+ const {morning,morningVocabulary}=login.user.library
+ const {voyage,voyageVocabulary}=login.user.library
+ assert.equal(voyage.length,16)
+ for(const [ar,en,gloss] of voyage){
+  const words=ar.replace(/[.،؟:]/g,'').split(' ')
+  assert.equal(words.length,gloss.split('|').length)
+  for(const w of words)assert.ok(voyageVocabulary[w],w)
+ }
+ assert.equal(morning.length,10)
+ assert.deepEqual(morning.map(([ar])=>morningVocabulary[ar.split(' ')[0]][0]),['فَتَحَ','كَانَ','خَرَجَ','مَشَى','شَمَّ','وَقَفَ','اِشْتَرَى','وَضَعَ','رَجَعَ','أَكَلَ'])
+ assert.equal(morningVocabulary['فَتَحْتُ'][1],'he opened')
  assert.deepEqual(login.user.progress,data.progress)
  await call('sync',{id,rev:login.user.rev,progress:{halaStudy2:JSON.stringify({journal,readers:{24:true}})}})
  await call('billing',{id,change:'cancel'})
@@ -328,7 +342,8 @@ test('Book 1 final samples all parts and keeps the final three lessons in focus'
 test('Graded readings have aligned glosses and two distinct comprehension checks',async()=>{
  const {page}=await import('./server.mjs')
  const html=await page().text()
- const readings=new Function(html.slice(html.indexOf('const readers=['),html.indexOf('let currentReader='))+';return readers')()
+ const {readers:readings}=await import('./src/book-readings.mjs')
+ assert.ok(!html.includes(readings[0][2]))
  assert.equal(readings.length,12)
  for(const [n,title,ar,gloss,en,note,...checks] of readings){
   assert.ok(n>=1&&n<=92&&title&&en&&note)

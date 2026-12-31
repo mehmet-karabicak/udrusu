@@ -34,7 +34,7 @@ document.addEventListener('click',event=>{
  if(!control)return
  stopExample()
  if(!control.dataset.playPassage)return
- if(!acct.limits.audio&&(typeof freeReading==="undefined"||control.dataset.playPassage!==freeReading))return
+ if(typeof narrativeAudio==='undefined'||!Object.values(narrativeAudio).includes(control.dataset.playPassage))return
  const group=control.closest('.passageControls')
  const status=group.querySelector('[role=status]')
  status.textContent=''

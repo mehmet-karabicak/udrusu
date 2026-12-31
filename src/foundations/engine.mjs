@@ -29,7 +29,8 @@ export function shuffle(items){
 }
 export function correct(q,value){
  if(q.kind==='match')return q.pairs.every(([a,b])=>value[a]===b)
- return q.answer===(q.kind==='tiles'?value.join(' '):value)
+ if(q.kind==='tiles')return [q.answer,...(q.alternatives||[])].includes(value.join(' '))
+ return q.answer===value
 }
 export function finish(step,attempt){
  const score=attempt.answers.filter(a=>!a.missed).length

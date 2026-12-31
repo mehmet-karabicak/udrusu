@@ -17,7 +17,7 @@ function pin(node){
  const key=node.dataset.entry
  if(!acct.active||!key)return
 
- if(!state.journal[key]&&acct.limits.notes!==null&&Object.keys(state.journal).length>=acct.limits.notes)return acct.premium()
+ if(!state.journal[key]&&acct.limits.notes!==null&&(Object.keys(state.journal).length+storyNoteCount())>=acct.limits.notes)return acct.premium()
  const selection=window.getSelection()
  const anchor=selection?.anchorNode
  const block=(anchor?.nodeType===1?anchor:anchor?.parentElement)?.closest('.explanation')
@@ -56,7 +56,7 @@ function journalData(key){
   const [ref,a,en]=extracts[set]
   ;[label,url]=citationFor(ref);ar=a;body=en
  }else if(kind==='rule'){
-  ar='';label='Grammar';body=decodeURIComponent(entry.highlight)||c[2]+' '+c[5]
+  ar='';label='Grammar';body=decodeURIComponent(entry.highlight)||c[2]+'\n\n'+c[5]
  }else if(kind.startsWith('q')){
   question=Number(kind.slice(1))
   const exercise=c[6][question]
@@ -65,7 +65,10 @@ function journalData(key){
   const tmp=document.createElement('div')
   tmp.innerHTML=exercise[2];body=tmp.textContent
  }
- return {title,set,kind,ar,body,label,url,question,note:decodeURIComponent(entry.note)}
+ const extra=kind==='source'&&typeof companionCitations!=='undefined'&&companionCitations[set]
+ const base={label,url,ar,body}
+ const passages=extra?(extra.first?[extra,base]:[base,extra]):null
+ return {passages,title,set,kind,ar,body,label,url,question,note:decodeURIComponent(entry.note)}
 }
 function entriesFor(unit){
  return Object.keys(state.journal).filter(k=>unit<0||Math.floor(parseInt(k)/4)===unit).sort((a,b)=>parseInt(a)-parseInt(b)||state.journal[a].at-state.journal[b].at)
@@ -78,29 +81,29 @@ function journal(unit=-1,focus=''){
  const choices=[...new Set(entriesFor(-1).map(k=>Math.floor(parseInt(k)/4)))]
  const picker='<select aria-label="Filter by lesson" onchange="H.journal(+this.value)"><option value="-1">All lessons</option>'+choices.map(n=>'<option value="'+n+'" '+(unit===n?'selected':'')+'>Lesson '+(n+1)+'</option>').join('')+'</select>'
  const content=rows.map(k=>{
-  const {title,set,ar,body,label,url,question,note,kind}=journalData(k)
-  const source=url?'<a target="_blank" rel="noopener" href="'+esc(url)+'">'+esc(label)+' ↗</a>':esc(label)
+  const {passages,title,set,ar,body,label,url,question,note,kind}=journalData(k)
+  const citation=({label,url})=>url?'<a target="_blank" rel="noopener" href="'+esc(url)+'">'+esc(label)+' ↗</a>':esc(label)
   const fullRule=kind==='rule'&&!state.journal[k].highlight&&typeof savedLessonRule==='function'
-  return '<article id="entry-'+k+'" class="journalEntry'+(fullRule?' savedRule':'')+'"><small>'+esc(title)+'</small><h3>'+source+'</h3>'+
-  (ar?arabic(esc(ar)):'')+(fullRule?savedLessonRule(set):'<p>'+(kind==='rule'&&state.journal[k].highlight?'<mark>'+esc(body)+'</mark>':isolateArabic(esc(body)))+'</p>')+
+  return '<article id="entry-'+k+'" class="journalEntry'+(fullRule?' savedRule':'')+'"><small>'+esc(title)+'</small>'+(passages?passages.map(p=>'<h3>'+citation(p)+'</h3>'+arabic(esc(p.ar))+'<p>'+isolateArabic(esc(p.body))+'</p>').join('<hr>'):'<h3>'+citation({label,url})+'</h3>'+
+  (ar?arabic(esc(ar)):'')+(fullRule?savedLessonRule(set):'<p>'+(kind==='rule'&&state.journal[k].highlight?'<mark>'+esc(body)+'</mark>':isolateArabic(esc(body)))+'</p>'))+
   '<details '+(note||focus===k?'open':'')+'><summary>'+(note?'Personal note':'Add a note')+'</summary><textarea data-note="'+k+'" maxlength=1200 dir=auto aria-label="Personal note" placeholder="Add a personal note…">'+esc(note)+'</textarea></details><div class=journalActions>'+
   (question===null?button('Open set ↗','lesson('+set+')'):button('Try again →','redo('+set+','+question+')'))+
   '<button type=button data-remove="'+k+'">Remove</button></div></article>'
  }).join('')
- const total=entriesFor(-1).length
+ const total=entriesFor(-1).length+storyNoteCount()
  libraryScreen('notebook',shelfHeading('My notebook',total+(acct.limits.notes===null?'':' of '+acct.limits.notes)+' entries')+
  '<div class="journalActions shelfTools"><input type=search dir=auto aria-label="Search notebook" placeholder="Search saved entries">'+picker+(rows.length?button('Download PDF','exportNotes('+unit+')','go'):'')+'</div>'+
   (acct.limits.notes!==null&&total>=acct.limits.notes?'<p>Free notebook limit reached. <button onclick="acct.premium()">Explore Premium ↗</button></p>':'')+
- '<div class=journalGrid>'+(content||'<p>Save an example, a grammar explanation or an excerpt from a lesson. You can also save individual exercises here to try again.</p>')+'</div><p id=noEntries hidden>No matching entries in this lesson.</p>')
+ (unit<0?storyNotes():'')+'<div class=journalGrid>'+(content||storyNoteCount()&&unit<0&&' '||'<p>Save an example, a grammar explanation or an excerpt from a lesson. You can also save individual exercises here to try again.</p>')+'</div><p id=noEntries hidden>No matching entries in this lesson.</p>')
  paginateShelf('notebook',el('entry-'+focus))
  const find=dlg().querySelector('.shelfTools input')
  find.oninput=()=>{
   const q=clean(find.value.trim())
   for(const article of dlg().querySelectorAll('.journalEntry')){
-   article.classList.toggle('filteredOut',!clean(article.textContent+' '+article.querySelector('textarea').value).includes(q))
+   article.classList.toggle('filteredOut',!clean(article.textContent+' '+(article.querySelector('textarea')?.value||'')).includes(q))
   }
   paginateShelf('notebook',null,true)
-  el('noEntries').hidden=!rows.length||!!dlg().querySelector('.journalEntry:not(.filteredOut)')
+  el('noEntries').hidden=!total||!!dlg().querySelector('.journalEntry:not(.filteredOut)')
  }
  for(const box of dlg().querySelectorAll('[data-note]'))box.oninput=()=>{
   box.closest('details').querySelector('summary').textContent=box.value?'Personal note':'Add a note'
@@ -161,11 +164,23 @@ async function exportNotes(unit){
  page()
  for(const key of entriesFor(unit)){
   const r=journalData(key)
-  if(y>650)page()
-  line(r.title,13,'#83612f');line(r.label,18)
-  if(r.ar)line(r.ar,24,exportInk('302033'),true)
-  line(r.body)
-  if(r.url)line(r.url,12,exportInk('6c4a70'))
+  if(y>(r.passages?460:650))page()
+  line(r.title,13,'#83612f')
+  for(const p of r.passages||[r]){
+   if(y>650)page()
+   line(p.label,18)
+   if(p.ar)line(p.ar,24,exportInk('302033'),true)
+   if(r.kind==='rule'){
+    for(const part of p.body.split(/\r?\n/)){
+     if(!part.trim()){y+=8;continue}
+     if(!state.journal[key].highlight&&['A note on pronunciation','For later'].includes(part.trim())){
+      if(y+56>790)page()
+      line(part,17,'#83612f')
+     }else line(part)
+    }
+   }else line(p.body)
+   if(p.url){line(p.url,12,exportInk('6c4a70'));y+=8}
+  }
   if(r.note){line('Personal note',13,'#83612f');for(const p of r.note.split('\n'))line(p,15,exportInk('3e2b40'),/^[\s]*[ء-ي]/.test(p))}
   y+=12;ctx.fillStyle='#d6c9ac';ctx.fillRect(41,y,513,1);y+=16
  }

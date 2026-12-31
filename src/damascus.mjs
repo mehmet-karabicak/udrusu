@@ -1,0 +1,48 @@
+const morning=[
+ ['فَتَحْتُ نَافِذَةَ غُرْفَتِي.','I opened my bedroom window.','I opened|the window of|my room'],
+ ['كَانَتْ شَوَارِعُ دِمَشْقَ هَادِئَةً.','The streets of Damascus were quiet.','were|the streets of|Damascus|quiet'],
+ ['خَرَجْتُ مِنْ بَيْتِي بَعْدَ الْفَجْرِ.','I left my house after dawn.','I went out|from|my house|after|dawn'],
+ ['مَشَيْتُ فِي السُّوقِ الْقَدِيمِ.','I walked through the old market.','I walked|in|the market|old'],
+ ['شَمَمْتُ رَائِحَةَ الْخُبْزِ.','I smelled bread.','I smelled|the scent of|bread'],
+ ['وَقَفْتُ أَمَامَ مَخْبَزٍ صَغِيرٍ.','I stopped in front of a small bakery.','I stopped|in front of|a bakery|small'],
+ ['اِشْتَرَيْتُ رَغِيفَيْنِ مِنَ الْخَبَّازِ.','I bought two loaves from the baker.','I bought|two loaves|from|the baker'],
+ ['وَضَعْتُ الْخُبْزَ فِي حَقِيبَتِي.','I put the bread in my bag.','I put|the bread|in|my bag'],
+ ['رَجَعْتُ إِلَى الْبَيْتِ.','I returned home.','I returned|to|the house'],
+ ['أَكَلْتُ الْخُبْزَ مَعَ أُمِّي.','I ate the bread with my mother.','I ate|the bread|with|my mother']
+]
+// Standalone vocabulary for notebook entries. Keep contextual glosses in the reader.
+const morningVocabulary={
+ 'فَتَحْتُ':['فَتَحَ','he opened'],
+ 'كَانَتْ':['كَانَ','he was'],
+ 'خَرَجْتُ':['خَرَجَ','he went out'],
+ 'مَشَيْتُ':['مَشَى','he walked'],
+ 'شَمَمْتُ':['شَمَّ','he smelled'],
+ 'وَقَفْتُ':['وَقَفَ','he stopped'],
+ 'اِشْتَرَيْتُ':['اِشْتَرَى','he bought'],
+ 'وَضَعْتُ':['وَضَعَ','he put'],
+ 'رَجَعْتُ':['رَجَعَ','he returned'],
+ 'أَكَلْتُ':['أَكَلَ','he ate'],
+ 'نَافِذَةَ':['نَافِذَةٌ','a window'],
+ 'غُرْفَتِي':['غُرْفَةٌ','a room'],
+ 'شَوَارِعُ':['شَوَارِعُ','streets'],
+ 'دِمَشْقَ':['دِمَشْقُ','Damascus'],
+ 'هَادِئَةً':['هَادِئَةٌ','quiet (feminine)'],
+ 'بَيْتِي':['بَيْتٌ','a house'],
+ 'بَعْدَ':['بَعْدَ','after'],
+ 'الْفَجْرِ':['فَجْرٌ','dawn'],
+ 'السُّوقِ':['سُوقٌ','a market'],
+ 'الْقَدِيمِ':['قَدِيمٌ','old'],
+ 'رَائِحَةَ':['رَائِحَةٌ','a scent'],
+ 'الْخُبْزِ':['خُبْزٌ','bread'],
+ 'أَمَامَ':['أَمَامَ','in front of'],
+ 'مَخْبَزٍ':['مَخْبَزٌ','a bakery'],
+ 'صَغِيرٍ':['صَغِيرٌ','small'],
+ 'رَغِيفَيْنِ':['رَغِيفَانِ','two loaves'],
+ 'مِنَ':['مِنْ','from'],
+ 'الْخَبَّازِ':['خَبَّازٌ','a baker'],
+ 'الْخُبْزَ':['خُبْزٌ','bread'],
+ 'حَقِيبَتِي':['حَقِيبَةٌ','a bag'],
+ 'الْبَيْتِ':['بَيْتٌ','a house'],
+ 'أُمِّي':['أُمٌّ','a mother']
+}
+export {morning,morningVocabulary}

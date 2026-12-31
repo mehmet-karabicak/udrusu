@@ -2,10 +2,10 @@ function roomSpecimen(d){
  return '<div class=specimen><div class=ar lang=ar dir=rtl>'+d[3].split('. ').map(s=>spokenWords(s,true)).join('.<br>')+'</div><details><summary>Show translation</summary><p>'+d[4]+'</p></details></div>'
 }
 function roomPractice(){
- if(![19,23,27,31,35,39,43,47].includes(lesson))return
+ if(![19,23,27,31,35,39,43,47,51,55,59,63].includes(lesson))return
  const task=el('task')
  const passage=document.createElement('details')
- passage.innerHTML='<summary>Read the Arabic passage</summary>'+passageControls(lesson)+'<div class=ar lang=ar dir=rtl>'+(lesson===31?dialogueLines(lessonLines[lesson]):lessonLines[lesson].map(a=>lineOfArabic(a,lesson)).join(''))+'</div>'
+ passage.innerHTML='<summary>Read the Arabic passage</summary>'+passageControls(lesson)+'<div class=ar lang=ar dir=rtl>'+(lesson===31||lesson===59?dialogueLines(lessonLines[lesson],lesson):lessonLines[lesson].map(a=>lineOfArabic(a,lesson)).join(''))+'</div>'
  task.before(passage)
  if(lesson!==19){passage.open=true;return}
  if(queue[0]!==5)return
@@ -23,7 +23,7 @@ function roomPractice(){
   const b=document.createElement('button')
   b.lang='ar';b.dir='rtl';b.className='roomChip';b.textContent=name;b.draggable=true
   b.onclick=e=>{e.stopPropagation();active=i;refresh()
-   const clip=sentenceFiles[name.normalize()]||pronunciations.get(name.normalize())
+   const clip=sentenceClip(name.normalize(),lesson)||pronunciations.get(name.normalize())
    if(clip&&!muted)pronounce(b,clip)}
   b.ondragstart=e=>{if(checked)return e.preventDefault();active=i;e.dataTransfer.setData('text/plain',String(i));refresh()}
   zones[0].append(b)

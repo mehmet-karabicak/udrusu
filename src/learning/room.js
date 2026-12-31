@@ -1,24 +1,26 @@
 let currentReader=-1,roomVoice,showMarks=true
+let roomTrack
 function stopRoom(){
+ if(roomTrack){roomTrack.pause();roomTrack.currentTime=0;roomTrack=null}
  if(roomVoice){roomVoice=null;window.speechSynthesis?.cancel()}
  const b=el('roomPlay')
  if(b)b.textContent='▷ Listen'
 }
-function room(){
- const available=readers.filter(([n])=>saved[n-1])
+function courseShelf(){
+ const available=readerTitles.filter(([n])=>saved[n-1])
  const completeCount=available.filter(([n])=>state.readers?.[n]).length
- const next=readers.find(([n])=>!saved[n-1])
- panel('Reading room','<section class=reader><small lang=ar dir=rtl>الْمَكْتَبَةُ</small><h1>Reading room</h1><p>'+completeCount+' of '+available.length+' available readings complete</p>'+
+ const next=readerTitles.find(([n])=>!saved[n-1])
+ return '<section class=reader><h2>Course readings</h2><p>'+completeCount+' of '+available.length+' available readings complete</p>'+
  (next?'<p>Finish Set '+num(next[0]-1)+' to unlock “'+next[1]+'”.</p>':'')+
- readers.map(([n,title],i)=>saved[n-1]?button('<span><small>Set '+num(n-1)+' · '+readerLevel(i)+'</small><br>'+title+'</span><span>'+(state.readers?.[n]?'✓ Read':'Read →')+'</span>','passage('+i+')','afrow'):'').reverse().join('')+
- (!available.length?button('Start learning →','lesson(0)','go'):'')+'</section>',true)
+ readerTitles.map(([n,title],i)=>saved[n-1]?button('<span><small>Set '+num(n-1)+' · '+readerLevel(i)+'</small><br>'+title+'</span><span>'+(state.readers?.[n]?'✓ Read':'Read →')+'</span>','passage('+i+')','afrow'):'').reverse().join('')+
+ (!available.length?button('Start learning →','lesson(0)','go'):'')+'</section>'
 }
 function readerLevel(i){return (i<4?'Starter':i<8?'Developing':'Consolidation')+' · '+(i<4?2:i<8?3:4)+' min'}
 async function passage(i){
- if(i>=3&&!await acct.authorize('reading',i))return
- if(!readers[i]||!saved[readers[i][0]-1])return
+ if(!await acct.authorize('reading',i))return
+ if(!acct.library.readers[i]||!saved[acct.library.readers[i][0]-1])return
  currentReader=i
- const [n,title,ar,gloss,en,note,...checks]=readers[i]
+ const [n,title,ar,gloss,en,note,...checks]=acct.library.readers[i]
  showMarks=acct.plan.vowels!=='hidden'
  panel('Reading room','<section class=reader>'+button('← All readings','room()')+'<h1>'+title+'</h1><small>Set '+num(n-1)+' · '+readerLevel(i)+'</small>'+
  '<div class=readerBar><button id=roomMarks onclick="H.roomMarks()"></button><button id=roomPlay onclick="H.speakRoom()">▷ Listen</button></div><div id=roomStatus role=status></div>'+
@@ -31,13 +33,13 @@ async function passage(i){
  paintRoom()
 }
 function paintRoom(){
- const parts=readers[currentReader][2].split(' ')
+ const parts=acct.library.readers[currentReader][2].split(' ')
  el('roomText').querySelectorAll('button').forEach((b,j)=>b.textContent=showMarks?parts[j]:parts[j].replace(/[ً-ْٰ]/g,''))
  el('roomMarks').textContent=showMarks?'Hide vowels':'Show vowels'
 }
 function roomMarks(){showMarks=!showMarks;paintRoom()}
 function glossRoom(j){
- const [n,,ar,gloss]=readers[currentReader],word=ar.split(' ')[j].replace(/[.؟]/g,'')
+ const [n,,ar,gloss]=acct.library.readers[currentReader],word=ar.split(' ')[j].replace(/[.؟]/g,'')
  const clip=words.findIndex((w,i)=>w.set<n&&w.ar.normalize()===word.normalize()&&lessonClips.has(wordPath(i)))
  el('roomText').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===j)))
  el('roomGloss').innerHTML='<bdi lang=ar>'+word+'</bdi> · '+gloss.split('|')[j]+(clip<0?'':wordAudio(clip))
@@ -49,7 +51,7 @@ function speakRoom(){
  const status=el('roomStatus')
  if(!voice){status.textContent='Install an Arabic voice on your device for full readings. Recorded words are available by tapping individual words.';return}
  stopExample()
- const u=roomVoice=new SpeechSynthesisUtterance(readers[currentReader][2])
+ const u=roomVoice=new SpeechSynthesisUtterance(acct.library.readers[currentReader][2])
  u.voice=voice;u.lang=voice.lang;u.rate=.85
  status.textContent='Device voice · '+voice.name
  el('roomPlay').textContent='Stop'
@@ -63,14 +65,14 @@ function speakRoom(){
 function answerRoom(j,k,b){
  const row=b.closest('.readerCheck'),hint=row.querySelector('[role=status]')
  b.disabled=true
- if(k!==1){hint.textContent='Try again. '+readers[currentReader][6+j][4];return}
+ if(k!==1){hint.textContent='Try again. '+acct.library.readers[currentReader][6+j][4];return}
  row.querySelectorAll('button').forEach(x=>x.disabled=true)
  row.dataset.correct='true'
- hint.textContent='✓ Correct. '+readers[currentReader][6+j][4]
+ hint.textContent='✓ Correct. '+acct.library.readers[currentReader][6+j][4]
  if(dlg().querySelectorAll('.readerCheck[data-correct]').length!==2)return
- const n=readers[currentReader][0]
+ const n=acct.library.readers[currentReader][0]
  state.readers??={}
  state.readers[n]=true;save()
- const next=readers[currentReader+1]
+ const next=acct.library.readers[currentReader+1]
  el('roomEnd').innerHTML='<p>Reading complete · 2 of 2</p>'+button('All readings','room()')+(next&&saved[next[0]-1]?button('Next reading →','passage('+(currentReader+1)+')','go'):'')
 }

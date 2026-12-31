@@ -4,7 +4,7 @@ function publicPricing(){
  const rows=[
  ['Ask Udrusu',free.questions+' AI question a day',plus.questions+' AI questions a day'],
  ['Personal notebook',free.notes+' entries','Unlimited entries'],
- ['Reading room','First '+free.readings+' passages','All '+plus.readings+' passages'],
+ ['Reading room','Browse titles','Read and listen'],
  ['Review','Spaced review and past mistakes','Also practise your weakest topics'],
  ['Practice','All 552 course exercises','Extra listening, sentence transformations and vowel restoration'],
  ['Vowel marks','Choose how much to show','Also adjust automatically as you learn'],

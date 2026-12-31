@@ -32,6 +32,7 @@ export const sevenWords={
   "الصَّغِيرِ": "/audio/foundations/lesson07-32.mp3"
 }
 export const sevenPhrases={
+  "هُوَ مَفْتُوحٌ": "/audio/foundations/huwa-open.mp3",
   "الطَّالِبُ مُجْتَهِدٌ": "/audio/sentences/lesson07-01.mp3",
   "هُوَ مُجْتَهِدٌ": "/audio/sentences/lesson07-02.mp3",
   "الطَّالِبَةُ مُجْتَهِدَةٌ": "/audio/sentences/lesson07-03.mp3",

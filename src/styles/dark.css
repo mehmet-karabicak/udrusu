@@ -17,7 +17,8 @@
  background:var(--active)!important;border-color:var(--gold)!important;box-shadow:inset 0 0 0 1px var(--gold)
 }
 .night #desk button.chosen,.night #desk #placed button,.night #studio #afbody button:is(.selected,.chosen,[aria-pressed=true]),.night #syllabus button.current{background:var(--active)!important;color:white!important;border-color:#c9bacb!important}
-.night #desk #response:not(:empty),.night #studio .feedback{background:var(--ui-night-success);color:var(--ui-night-success-text)}
+.night #desk #response:not(:empty),.night #studio .feedback{background:var(--raised);color:var(--text)}
+.night #desk #response:not(.miss)>b:first-child,.night #studio .feedback:not(.wrong)>b:first-child{color:var(--gold)!important}
 .night #desk #response.miss,.night #studio .feedback.wrong,.night #studio .wrong{background:var(--ui-night-error);color:var(--ui-night-error-text)}
 .night #accError{color:#ffbda4}
 .night #hub .focusGrid .afreading:not(.personal),.night #desk .usage,.night #studio .gpage .usage,.night #studio .verseAF{--tone:var(--ui-night-verse-text);--source:var(--ui-night-verse-bg);--edgeInk:#9f854c;--rule:#85734c;--ink:var(--tone);background:var(--source);color:var(--tone);border-color:var(--edgeInk)}
@@ -53,3 +54,13 @@
 }
 .night #studio button.go:disabled,.night #desk button.go:disabled{background:var(--line);color:var(--quiet)!important}
 .memberView body{display:block!important;overflow:auto!important;height:auto!important}
+
+/* Keep the selected palette visible under graded answers. */
+.night :is(#desk #task,#studio #afbody) button[data-verdict="right"]{--answer-tint:#49ba85}
+.night :is(#desk #task,#studio #afbody) button[data-verdict="wrong"]{--answer-tint:#e47e5d}
+.night :is(#desk #task,#studio #afbody) button[data-verdict]:is(button,.opt,.chosen){
+ background:color-mix(in srgb,var(--raised) 69%,var(--answer-tint))!important;
+ border-color:color-mix(in srgb,var(--answer-tint) 78%,var(--text))!important;
+ color:#fff!important;opacity:1!important;
+ box-shadow:inset 0 0 0 1px var(--answer-tint)!important
+}

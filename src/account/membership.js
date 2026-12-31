@@ -36,7 +36,7 @@ function membershipPage(){
  const rows=[
  ['Ask Udrusu','1 question a day','20 questions a day'],
  ['Notebook','10 entries','Unlimited entries'],
- ['Reading room','First 3 readings','All 12 readings'],
+ ['Reading room','Browse titles','Read and listen'],
  ['Review','Spaced review & mistakes','Also targets weak topics'],
  ['Extra practice','Core exercises','Listening, transformations & vowel restoration'],
  ['Vowel marks','Manual controls','Manual & adaptive'],

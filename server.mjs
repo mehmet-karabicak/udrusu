@@ -141,7 +141,7 @@ function checkStudy(data,me){
  const keys=Object.keys(data.journal||{})
  if(keys.length>limits.notes&&keys.some(k=>!Object.hasOwn(before.journal||{},k)))fail('Free notebooks hold 10 entries.',403)
  for(const [k,v] of Object.entries(data.readers||{})){
-  if(v&&!['1','8','14'].includes(k)&&!before.readers?.[k])fail('Premium reading.',403)
+  if(v&&!before.readers?.[k])fail('Premium reading.',403)
  }
 }
 function progress(x,me,size=20){
@@ -237,6 +237,10 @@ function demo(u,action){
   return info
  }catch(e){db.exec('ROLLBACK');throw e}
 }
+import {readers as bookReadings} from './src/book-readings.mjs'
+import {readers as foundationReadings} from './src/foundations/adapter.mjs'
+import {voyage,voyageVocabulary} from './src/voyage.mjs'
+import {morning,morningVocabulary} from './src/damascus.mjs'
 export function page(foundations=false){return renderPage(foundations?{hosted,lessonAudio:foundationAudio,adapt}:{hosted,lessonAudio})}
 function studyData(user,foundation){
  const {foundationsV1,...book}=JSON.parse(user?.progress||'{}')
@@ -269,7 +273,7 @@ export async function api(req){
  const me=(await sql('SELECT u.* FROM users u JOIN sessions s ON s.uid=u.id WHERE s.token=? AND s.expires>?').get(token,now))
  const billing=demo(me)
  const remaining=async u=>Math.max(0,benefits(u.plan).questions-((await sql('SELECT n FROM attempts WHERE bucket=?').get(digest('tutor:'+Math.floor(now/86400000)+':learner:'+u.id)))?.n||0))
- const publicData=async u=>({billing:u===me?billing:demo(u),limits:benefits(u.plan),remaining:await remaining(u),verified:await verified(u),courseAdmin:!!(await sql("SELECT 1 FROM course_admins WHERE uid=?").get(u.id)),id:u.id,name:u.name,email:u.email,plan:u.plan,settings:effectiveSettings(u),progress:studyData(u,foundation),rev:u.revision})
+ const publicData=async u=>({billing:u===me?billing:demo(u),library:benefits(u.plan).readings?{morning,morningVocabulary,voyage,voyageVocabulary,readers:foundation?foundationReadings:bookReadings}:null,limits:benefits(u.plan),remaining:await remaining(u),verified:await verified(u),courseAdmin:!!(await sql("SELECT 1 FROM course_admins WHERE uid=?").get(u.id)),id:u.id,name:u.name,email:u.email,plan:u.plan,settings:effectiveSettings(u),progress:studyData(u,foundation),rev:u.revision})
  if(act==='ask'){
   if(!me||me.id!==body.id)fail('Please sign in again.',401)
   if(!validAsk(body)||(foundation&&!foundationData.course[body.set]))fail('Check the lesson and question.',400)

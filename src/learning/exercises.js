@@ -110,7 +110,7 @@ html=items.map((w,i)=>'<div class=annotate><div class=ar lang=ar>'+w+'</div>'+ca
 }else if(kind==='type'){
 html='<input dir=rtl lang=ar id=entry aria-label="Arabic answer" placeholder="…" autocomplete=off><div class=tray dir=rtl>'+[...extra].map((a,i)=>btn(a,'type('+i+')','opt ar')).join('')+btn('⌫','type(-1)','opt')+'</div>'
 }else{
-html+='<div class="'+(kind==='choice'?'col':'tray')+'" '+(kind==='choice'?'':'dir=rtl')+'>'+items.map((w,i)=>btn(w,'select('+i+')','opt '+(/^[\u0600-\u06ff ]+$/.test(w)?'ar':''))).join('')+'</div>'
+html+='<div class="'+(kind==='choice'?'col':'tray')+'" '+(kind==='choice'?'':'dir=rtl')+'>'+items.map((w,i)=>btn(w,'select('+i+')','opt '+(/\p{Script=Arabic}/u.test(w)&&!/[a-z]/i.test(w)?'ar':''))).join('')+'</div>'
 }
 const labels={match:'Choose an item on the left, then its match on the right.',build:'Choose tiles in Arabic reading order. Tap again to undo.',pick:'Select one word',choice:'Choose one answer',tag:'Choose one class per row',type:'Type or tap the letters below. Vowel marks are optional and checked if included.'}
 shell('<div class=row><small>'+(attempts>=6?'Review':num(attempts)+' / 06')+'</small><div class=meter>'+course[lesson][6].map((_,i)=>'<i class="'+(i<6-queue.length?'fill':'')+'"></i>').join('')+'</div></div><h1>'+title+'</h1><div class="question '+kind+'">'+desc+'</div><div class=instruction>'+labels[kind]+'</div><div style="margin-top:16px" id=task>'+html+'</div>'+H.journalAction(lesson,'q'+queue[0],'Save exercise')+'<div role=status id=response></div><footer>'+(past.length?btn('← Back','browse(-1)'):'')+'<span id=statusText></span><button class=go id=submitAnswer disabled>Check answer</button></footer><details><summary>Review the rule</summary>'+notes()+usage()+'</details>',true)
@@ -168,10 +168,26 @@ let [kind,,,text,a,why]=q,solution
 if(kind==='match'){correct=picks.every((v,i)=>v===i);solution=items.map((w,i)=>'<bdi>'+w+'</bdi> — '+a[i]).join(' · ')}
 if(kind==='choice'){correct=picks[0]===a;solution=items[a]}
 if(kind==='tag'){correct=picks.join()===a.join();solution=items.map((w,i)=>'<bdi>'+w+'</bdi> — '+categories[a[i]]).join(' · ')}
-if(kind==='build'){correct=picks.map(i=>items[i]).join(' ')===text;solution=text}
+if(kind==='build'){const given=picks.map(i=>items[i]).join(' ');correct=given===text||!!q[8]?.includes(given);solution=correct?given:text}
 if(kind==='pick'){correct=picks.slice().sort().join()===a.join();solution=a.map(i=>items[i]).join(' · ')}
 if(kind==='type'){solution=q[7]||text;correct=arabicAnswer(el('entry').value,solution)}
 checked=true
+if(kind==='choice'||kind==='pick'||kind==='tag'){
+ const answers=kind==='choice'?[a]:a
+ el('task').querySelectorAll(kind==='tag'?'.annotate button':'.opt').forEach((b,i)=>{
+  const row=Math.floor(i/3)
+  const right=kind==='tag'?answers[row]===i%3:answers.includes(i)
+  const selected=kind==='tag'?picks[row]===i%3:picks.includes(i)
+  if(right||selected)b.dataset.verdict=right?'right':'wrong'
+ })
+}
+if(kind==='match')el('task').querySelectorAll('.afpairs button').forEach((b,i)=>{
+ const row=Number(b.dataset.pair)-1
+ b.dataset.verdict=picks[row]===row?'right':'wrong'
+})
+if(kind==='build')el('placed').querySelectorAll('button').forEach((b,i)=>{
+ b.dataset.verdict=correct||items[picks[i]]===text.split(' ')[i]?'right':'wrong'
+})
 cue(correct?'correct':'wrong')
 H.log(lesson,queue[0],correct,attempts>=6);if(correct&&attempts<6)score++;if(queue.length>1||!correct)acct.remember(lesson,[...queue.slice(1),...(correct?[]:[queue[0]])],score,attempts+1)
 el('task').querySelectorAll('button,input').forEach(b=>b.disabled=true)
